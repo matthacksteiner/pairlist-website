@@ -1,0 +1,230 @@
+<section id="setup">
+	<div class="wrap">
+		<small>Quick setup</small>
+		<h2>Set up your own server.</h2>
+		<p>
+			Three steps get you running. Invite your household in step four, now or later. Your own inbox stays private.
+		</p>
+		<div class="diagram">
+			<div><b>Browser or Android</b><span>Connect to your domain over HTTPS</span></div>
+			<strong>↓</strong>
+			<fieldset>
+				<legend>Your server · Docker Compose</legend>
+				<div><b>Proxy</b><span>Caddy manages certificates and forwards requests.</span></div>
+				<strong>→</strong>
+				<div><b>App</b><span>Node serves the web app and saves tasks in SQLite.</span></div>
+				<strong>→</strong>
+				<div><b>Backup</b><span>Saves a database snapshot every day and keeps 14.</span></div>
+			</fieldset>
+		</div>
+		<div class="steps">
+			<article>
+				<h3>Prepare your server</h3>
+				<p>
+					Start with Linux, about 1 GiB of RAM, Git, Docker Engine and the Compose plugin. Point a hostname such as
+					tasks.example.org at the server and open ports 80 and 443.
+				</p>
+				<pre><code>git clone https://github.com/matthacksteiner/pairlist.git
+cd pairlist
+cp .env.example .env</code></pre>
+				<p>Set <code>DOMAIN</code> in <code>.env</code> to your hostname without https://.</p>
+			</article>
+			<article>
+				<h3>Start the containers</h3>
+				<pre><code>docker compose up -d --build
+docker compose ps</code></pre>
+				<p>After about a minute, check that app and backup are healthy and proxy is running.</p>
+			</article>
+			<article>
+				<h3>Create your account</h3>
+				<pre><code>docker compose exec -T app node server/index.js invite</code></pre>
+				<p>
+					Open your HTTPS address in a browser. Select <b>Have an invitation? Create account</b> and use the one-time
+					code within 24 hours. Choose a username and a password of at least 10 characters. Save a recovery code
+					from the account menu in your password manager.
+				</p>
+			</article>
+			<article>
+				<h3>Invite your household (optional)</h3>
+				<p>
+					From the first account, select your username → <b>Invite partner</b>. Send each person your URL and a
+					fresh code privately. Once they join, create a project, choose <b>Share</b> and enter their usernames.
+				</p>
+				<a href="https://github.com/matthacksteiner/pairlist/blob/main/docs/troubleshooting.md">Troubleshooting ↗</a>
+			</article>
+		</div>
+	</div>
+</section>
+
+<script>
+	for (const block of document.querySelectorAll("#setup pre")) {
+		const code = block.querySelector("code")!;
+		const button = document.createElement("button");
+		button.type = "button";
+		button.textContent = "Copy";
+		button.addEventListener("click", async () => {
+			try {
+				await navigator.clipboard.writeText(code.textContent ?? "");
+				button.textContent = "Copied";
+			} catch {
+				getSelection()?.selectAllChildren(code);
+				button.textContent = "Selected";
+			}
+			setTimeout(() => (button.textContent = "Copy"), 2000);
+		});
+		block.append(button);
+	}
+</script>
+
+<style>
+	#setup {
+		background: var(--ink);
+		color: white;
+	}
+
+	h2 {
+		max-width: 17em;
+	}
+
+	p {
+		max-width: 69ch;
+		color: #d0d2dd;
+	}
+
+	small,
+	a,
+	legend,
+	.diagram strong {
+		color: var(--yellow);
+	}
+
+	.diagram {
+		margin: 3.75rem 0 0;
+		text-align: center;
+	}
+
+	.diagram b {
+		display: block;
+		font-size: 1.375rem;
+	}
+
+	.diagram span {
+		color: #d0d2dd;
+		font-weight: 420;
+	}
+
+	.diagram strong {
+		font-size: 2.0625rem;
+	}
+
+	fieldset {
+		display: flex;
+		align-items: center;
+		gap: 3%;
+		min-width: 0;
+		padding: 2.25rem 4%;
+		border: 0.0625rem dashed #ffffff70;
+		border-radius: 1.25rem;
+	}
+
+	legend {
+		padding: 0 1.125rem;
+	}
+
+	fieldset div {
+		flex: 1;
+	}
+
+	.steps {
+		max-width: 61.25rem;
+		margin-top: 4.25rem;
+		counter-reset: step;
+	}
+
+	article {
+		position: relative;
+		margin-left: 1.5rem;
+		padding: 0 0 3rem 5rem;
+		border-left: 0.0625rem solid #ffffff50;
+	}
+
+	article:last-child {
+		padding-bottom: 0;
+		border: 0;
+	}
+
+	article::before {
+		counter-increment: step;
+		content: counter(step);
+		position: absolute;
+		left: -1.5rem;
+		width: 3rem;
+		border-radius: 50%;
+		background: var(--yellow);
+		color: var(--ink);
+		font-size: 1.375rem;
+		font-weight: 700;
+		line-height: 3rem;
+		text-align: center;
+	}
+
+	article > a {
+		display: inline-block;
+		margin-top: 1.25rem;
+	}
+
+	pre {
+		position: relative;
+		padding: 1.5rem 5.5rem 1.5rem 1.375rem;
+		border-radius: 0.875rem;
+		background: #242a3b;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		letter-spacing: 0;
+	}
+
+	pre :global(button) {
+		position: absolute;
+		right: 0.75rem;
+		top: 0.9375rem;
+		padding: 0.5rem;
+		border: 0.0625rem solid #ffffff70;
+		border-radius: 0.5625rem;
+		background: transparent;
+		color: white;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	@media (max-width: 53.125rem) {
+		fieldset {
+			flex-direction: column;
+			padding: 1.625rem;
+		}
+
+		fieldset strong {
+			transform: rotate(90deg);
+		}
+
+		article {
+			margin-left: 0.875rem;
+			padding-left: 2.125rem;
+		}
+
+		article::before {
+			left: -1rem;
+			width: 2rem;
+			font-size: 1.0625rem;
+			line-height: 2rem;
+		}
+
+		pre {
+			padding: 3.5rem 0.875rem 1.125rem;
+			font-size: 0.875rem;
+		}
+
+		pre :global(button) {
+			top: 0.625rem;
+		}
+	}
+</style>

@@ -1,0 +1,100 @@
+<section class="more wrap">
+	<h2>Make it yours.</h2>
+	<div class="list">
+		<details>
+			<summary>Projects, subtasks and filters</summary>
+			<p>
+				Star favourites, search and drag projects into place. Nest projects four levels deep and subtasks as deep as
+				you like. Subtasks complete, repeat and delete with their parent. Organise tasks by section, priority or
+				label and use filters to narrow the list.
+			</p>
+		</details>
+		<details>
+			<summary>Shortcuts, bulk edits and activity</summary>
+			<p>
+				Right-click or press the period key for task actions. Move, duplicate, copy, delete or change several tasks
+				together. Press ? for shortcuts or Z to undo edits except deletions. Review completed tasks and filter the
+				daily activity report by person, project, action or date.
+			</p>
+		</details>
+		<details>
+			<summary>Six languages</summary>
+			<p>
+				Use English, German, French, Spanish, Italian or Dutch. Quick input understands English alongside your
+				selected language.
+			</p>
+		</details>
+		<details>
+			<summary>Import from Todoist</summary>
+			<p>
+				Choose Import from Todoist in your account menu. Preview a backup ZIP or project CSVs, check dates and match
+				assignees. Imported projects start private. You can undo the whole import within 15 minutes if the projects
+				are unchanged.
+			</p>
+		</details>
+		<a class="guide" href="https://github.com/matthacksteiner/pairlist/blob/main/docs/user-guide.md"
+			>Read the full user guide ↗</a
+		>
+	</div>
+</section>
+
+<style>
+	.more {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.list {
+		width: 52%;
+	}
+
+	details {
+		margin-top: 1.25rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 0.0625rem solid #12172633;
+	}
+
+	details:first-child {
+		margin-top: 0;
+	}
+
+	summary {
+		font-size: clamp(1.125rem, 1.6vw, 1.5625rem);
+		font-weight: 600;
+		list-style: none;
+		cursor: pointer;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary::after {
+		content: "+";
+		float: right;
+	}
+
+	details[open] summary::after {
+		content: "−";
+	}
+
+	.guide {
+		display: inline-block;
+		margin-top: 1.375rem;
+		font-weight: 650;
+	}
+
+	@media (max-width: 53.125rem) {
+		.more {
+			display: block;
+		}
+
+		.list {
+			width: 100%;
+		}
+
+		h2 {
+			margin-bottom: 2.5rem;
+		}
+	}
+</style>

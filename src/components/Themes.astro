@@ -1,0 +1,191 @@
+---
+import Screen from "./Screen.astro";
+
+const themes = ["Lemon", "Lime", "Neon", "Amethyst", "Brass", "Lagoon", "Coral"];
+const modes = ["Light", "Dark"];
+const sizes = "(max-width: 43.75rem) 225px, 310px";
+---
+
+<section id="themes" class="wrap">
+	<div class="sample">
+		<small>Appearance</small>
+		<h2>Seven themes.<br />Light or dark.</h2>
+		<p>
+			Each theme pairs a colour palette with its own typeface. Pick one in your account menu. Your theme follows you
+			across devices, right down to the Android icon. Set light or dark mode on each device.
+		</p>
+		<div class="swatches" role="group" aria-label="Preview a theme">
+			{
+				themes.map((name) => (
+					<button type="button" title={name} aria-label={name} aria-pressed={String(name === "Lemon")} />
+				))
+			}
+		</div>
+		<div class="controls">
+			<strong aria-live="polite">Lemon</strong>
+			<div role="group" aria-label="Preview mode">
+				{modes.map((mode) => <button type="button" aria-pressed={String(mode === "Light")}>{mode}</button>)}
+			</div>
+		</div>
+	</div>
+	<div class="preview">
+		<Screen name="lemon-light" alt="Lemon theme in light mode" sizes={sizes} />
+		{
+			themes.flatMap((name) =>
+				modes.map((mode) => {
+					const key = (name + "-" + mode).toLowerCase();
+					if (key === "lemon-light") return null;
+					return (
+						<template id={key}>
+							<Screen name={key} alt={name + " theme in " + mode.toLowerCase() + " mode"} sizes={sizes} />
+						</template>
+					);
+				}),
+			)
+		}
+	</div>
+</section>
+
+<script>
+	const section = document.querySelector<HTMLElement>("#themes")!;
+	const preview = section.querySelector<HTMLElement>(".preview")!;
+	const label = section.querySelector<HTMLElement>("strong")!;
+	const first = preview.querySelector("img")!;
+	const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+
+	section.querySelectorAll<HTMLButtonElement>("button").forEach((button) => {
+		button.addEventListener("click", () => {
+			button.parentElement!.querySelectorAll("button").forEach((other) => {
+				other.setAttribute("aria-pressed", String(other === button));
+			});
+			const theme = section.querySelector(".swatches [aria-pressed=true]")!.getAttribute("aria-label")!;
+			const mode = section.querySelector(".controls [aria-pressed=true]")!.textContent;
+			label.textContent = theme;
+			const source = document.getElementById((theme + "-" + mode).toLowerCase()) as HTMLTemplateElement | null;
+			const next = (source?.content.querySelector("img")?.cloneNode() as HTMLImageElement) || first;
+			preview.querySelector("img")!.replaceWith(next);
+			if (motion.matches) next.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 270 });
+		});
+	});
+</script>
+
+<style>
+	#themes {
+		display: flex;
+		align-items: center;
+		justify-content: space-evenly;
+		gap: 6%;
+		border-bottom: 0.0625rem solid #12172622;
+	}
+
+	.sample {
+		max-width: 31.875rem;
+	}
+
+	.preview {
+		flex-shrink: 0;
+		width: min(33%, 19.375rem);
+		overflow: hidden;
+		border: 0.4375rem solid var(--ink);
+		border-radius: 2.25rem;
+		box-shadow: 0 1.5rem 3rem #12172622;
+	}
+
+	.preview :global(img) {
+		display: block;
+		width: 100%;
+	}
+
+	button {
+		border: none;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.swatches,
+	.controls {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		max-width: 23.75rem;
+		margin-top: 1.5rem;
+	}
+
+	.swatches button {
+		width: 12%;
+		aspect-ratio: 1;
+		border: 0.25rem solid var(--paper);
+		border-radius: 50%;
+		background: var(--swatch);
+		transition: transform 0.18s;
+	}
+
+	.swatches button:hover {
+		transform: translateY(-0.1875rem);
+	}
+
+	.swatches button[aria-pressed="true"] {
+		box-shadow: 0 0 0 0.125rem var(--ink);
+	}
+
+	[aria-label="Lemon"] {
+		--swatch: #fff46b;
+	}
+
+	[aria-label="Lime"] {
+		--swatch: #c6ff33;
+	}
+
+	[aria-label="Neon"] {
+		--swatch: #ff2070;
+	}
+
+	[aria-label="Amethyst"] {
+		--swatch: #7e49b3;
+	}
+
+	[aria-label="Brass"] {
+		--swatch: #cac426;
+	}
+
+	[aria-label="Lagoon"] {
+		--swatch: #00bfa6;
+	}
+
+	[aria-label="Coral"] {
+		--swatch: #ff6b5b;
+	}
+
+	.controls strong {
+		font-size: 1.375rem;
+	}
+
+	.controls div {
+		padding: 0.1875rem;
+		border: 0.0625rem solid #12172633;
+		border-radius: 2rem;
+	}
+
+	.controls button {
+		padding: 0.5rem 1.125rem;
+		border-radius: 1.5rem;
+	}
+
+	.controls button[aria-pressed="true"] {
+		background: var(--ink);
+		color: white;
+	}
+
+	@media (max-width: 43.75rem) {
+		#themes {
+			flex-direction: column;
+			gap: 2rem;
+		}
+
+		.preview {
+			width: 14.0625rem;
+		}
+	}
+</style>

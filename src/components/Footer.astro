@@ -1,0 +1,48 @@
+<footer>
+	<a class="brand" href="#top"><img src="icon.svg" width="34" height="34" alt="" />Pairlist</a>
+	<a href="https://github.com/matthacksteiner/pairlist">GitHub ↗</a>
+	<a href="#top">Back to top ↑</a>
+</footer>
+
+<style>
+	footer,
+	.brand {
+		display: flex;
+		align-items: center;
+	}
+
+	footer {
+		gap: 1.875rem;
+		height: var(--header);
+		padding: 0 var(--pad);
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	.brand {
+		gap: 0.625rem;
+		margin-right: auto;
+		font-size: 1.6875rem;
+		font-weight: 760;
+		letter-spacing: -0.045em;
+	}
+
+	@media (max-width: 53.125rem) {
+		footer {
+			gap: 0.875rem;
+			font-size: 0.75rem;
+		}
+
+		.brand {
+			gap: 0.4375rem;
+			font-size: 1.375rem;
+		}
+
+		.brand img {
+			width: 1.9375rem;
+			height: auto;
+		}
+	}
+</style>

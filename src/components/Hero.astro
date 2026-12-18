@@ -1,0 +1,369 @@
+---
+import Screen from "./Screen.astro";
+---
+
+<section class="hero">
+	<div class="intro">
+		<h1>
+			Pairlist<svg viewBox="0 0 400 26" preserveAspectRatio="none">
+				<path d="M5 21 Q162 -2 392 12 Q185 10 119 23" stroke="#ffe943" stroke-width="8"></path>
+			</svg>
+		</h1>
+		<h2>Your tasks, <br />solo or shared.</h2>
+		<p>Plan your day privately or share lists with your household. Free, open source and self-hosted.</p>
+		<div class="actions">
+			<a class="button" href="#setup">Get started <svg><use href="#arrow"></use></svg></a>
+			<a class="tour" href="#features">Explore features <svg><use href="#arrow"></use></svg></a>
+		</div>
+		<div class="free">
+			<img src="icon.svg" width="22" height="22" alt="" /> Free, with no limits on people, projects or tasks.
+		</div>
+	</div>
+	<div class="art">
+		<svg class="drawing" viewBox="0 0 800 700" aria-hidden="true">
+			<path
+				fill="#fff164"
+				stroke="none"
+				d="M64 372C35 209 193 30 398 36C605 42 774 98 785 324C797 550 626 668 388 650C210 636 97 559 64 372Z"
+			></path>
+			<path d="M61 132l-43-13m66-13L52 64m60 29-8-44M631 95c-75-45-24-89-3-39 6-68 80-43 3 39Z"></path>
+			<path d="M16 535q3 35 32 40-30 4-36 35-1-32-31-40 29-2 35-35Z" fill="#fff164"></path>
+			<path d="M54 615v29m-13-15h26M738 136l30-37m-15 58 45-16"></path>
+			<path d="M183 626c56 77 163 66 158 23-5-40-71 33 32 38 48 2 86-19 118-54m-43 12 46-16-9 43"></path>
+		</svg>
+		<div class="desktop">
+			<div class="bar"><i></i><i></i><i></i></div>
+			<Screen name="today" alt="Pairlist desktop showing Alex and Sam’s tasks for today" hero />
+		</div>
+		<div class="phone">
+			<div class="status">9:41 <span>▴ ◒ ▰</span></div>
+			<Screen name="groceries" alt="Shared groceries project in the mobile browser" hero />
+		</div>
+	</div>
+	<a class="scroll" href="#features"><span></span>Scroll to explore</a>
+</section>
+
+<script>
+	const art = document.querySelector<HTMLElement>(".hero .art")!;
+	const desktop = art.querySelector<HTMLElement>(".desktop")!;
+	const phone = art.querySelector<HTMLElement>(".phone")!;
+	const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+
+	function parallax() {
+		if (!motion.matches || scrollY > 2 * innerHeight) return;
+		phone.style.translate = `0 ${scrollY * -0.13}px`;
+		desktop.style.translate = `0 ${scrollY * 0.06}px`;
+	}
+
+	addEventListener("scroll", parallax, { passive: true });
+	parallax();
+</script>
+
+<style>
+	.hero {
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-height: max(39.375rem, calc(100svh - var(--header)));
+		padding: 1.25rem var(--pad) 5.625rem;
+		overflow: hidden;
+	}
+
+	.intro {
+		width: 42%;
+		z-index: 1;
+		animation: enter 0.7s both;
+	}
+
+	h1 {
+		position: relative;
+		width: fit-content;
+		margin-left: -0.055em;
+		font-size: clamp(6.125rem, 10.45vw, 10.1875rem);
+		font-weight: 740;
+		line-height: 1;
+		letter-spacing: -0.042em;
+	}
+
+	h1 svg {
+		position: absolute;
+		left: 3%;
+		bottom: -10%;
+		width: 101%;
+		height: 19%;
+		overflow: visible;
+	}
+
+	h2 {
+		margin-top: clamp(2.1875rem, 3.3vw, 3.375rem);
+		font-size: clamp(2.125rem, 3.18vw, 3.25rem);
+		line-height: 1.08;
+		letter-spacing: -0.04em;
+	}
+
+	p {
+		max-width: 22em;
+		margin-top: 1rem;
+	}
+
+	.actions,
+	.free,
+	.tour,
+	.scroll,
+	.status {
+		display: flex;
+		align-items: center;
+	}
+
+	.actions {
+		gap: 1.75rem;
+		margin: 2rem 0 1.375rem;
+	}
+
+	.actions a {
+		text-decoration: none;
+	}
+
+	.tour {
+		gap: 0.5rem;
+		font-weight: 600;
+	}
+
+	.tour svg {
+		width: 1.125rem;
+		transform: rotate(90deg);
+	}
+
+	.free {
+		gap: 0.5625rem;
+		font-size: 0.875rem;
+	}
+
+	.free img {
+		border-radius: 0.4375rem;
+	}
+
+	.art {
+		position: relative;
+		width: 61%;
+		margin-right: -3%;
+		aspect-ratio: 8 / 7;
+		isolation: isolate;
+		animation: enter 0.85s 0.09s both;
+	}
+
+	.drawing {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		stroke-width: 5.2;
+		overflow: visible;
+	}
+
+	.desktop {
+		left: 4%;
+		top: 18%;
+		width: 80%;
+		transform: rotate(-4deg);
+	}
+
+	.phone {
+		right: 3%;
+		top: 24%;
+		width: 29%;
+		transform: rotate(7deg);
+	}
+
+	.status {
+		justify-content: space-between;
+		height: 12cqw;
+		padding: 0 9%;
+		font-size: 4cqw;
+		font-weight: 700;
+	}
+
+	.status::after {
+		content: "";
+		position: absolute;
+		left: 34%;
+		top: 2cqw;
+		width: 32%;
+		height: 8cqw;
+		border-radius: 12cqw;
+		background: black;
+	}
+
+	.scroll {
+		position: absolute;
+		bottom: 1.75rem;
+		left: 50%;
+		gap: 0.625rem;
+		transform: translateX(-50%);
+		font-size: 0.8125rem;
+		color: #545664;
+		text-decoration: none;
+	}
+
+	.scroll span {
+		width: 1.0625rem;
+		height: 1.5625rem;
+		border: 0.09375rem solid;
+		border-radius: 1rem;
+		text-align: center;
+	}
+
+	.scroll span::before {
+		content: "";
+		display: inline-block;
+		width: 0.1875rem;
+		height: 0.375rem;
+		border-radius: 0.1875rem;
+		background: currentColor;
+		animation: wheel 2s infinite;
+	}
+
+	@keyframes wheel {
+		50% {
+			transform: translateY(0.3125rem);
+		}
+	}
+
+	@keyframes enter {
+		from {
+			opacity: 0;
+			translate: 0 1.75rem;
+		}
+	}
+
+	@media (max-width: 68.75rem) {
+		.actions {
+			gap: 0.9375rem;
+			font-size: 0.875rem;
+		}
+
+		.button {
+			gap: 0.625rem;
+			padding: 0.9375rem 1.25rem;
+			font-size: 1rem;
+		}
+
+		.free {
+			font-size: 0.75rem;
+		}
+
+		.intro {
+			width: 45%;
+		}
+
+		.art {
+			width: 59%;
+		}
+	}
+
+	@media (max-width: 53.125rem) {
+		.hero {
+			flex-direction: column;
+			min-height: 0;
+			padding: 2rem 5% 1.375rem;
+			text-align: center;
+		}
+
+		.intro {
+			width: 100%;
+		}
+
+		h1 {
+			margin: auto;
+			font-size: clamp(4.75rem, 20vw, 7.25rem);
+		}
+
+		h2 {
+			margin-top: 1.625rem;
+			font-size: clamp(1.75rem, 6.8vw, 2.5rem);
+		}
+
+		h2 br {
+			display: none;
+		}
+
+		p {
+			margin: 0.875rem auto 0;
+			font-size: 1rem;
+		}
+
+		.actions,
+		.free {
+			justify-content: center;
+		}
+
+		.actions {
+			gap: 1.25rem;
+			margin: 1.375rem 0 0.9375rem;
+		}
+
+		.free {
+			gap: 0.375rem;
+		}
+
+		.free img {
+			width: 1.125rem;
+		}
+
+		.art {
+			width: min(100%, 33.75rem);
+			margin: 1.125rem auto 0;
+		}
+
+		.scroll {
+			display: none;
+		}
+	}
+
+	@media (max-width: 30rem) {
+		h2 br {
+			display: initial;
+		}
+
+		.art {
+			width: 95%;
+		}
+	}
+
+	@media (max-width: 23.75rem) {
+		.actions {
+			gap: 0.75rem;
+		}
+
+		.free {
+			font-size: 0.6875rem;
+		}
+	}
+
+	@media (min-width: 53.1875rem) and (max-aspect-ratio: 5 / 4) {
+		.hero {
+			min-height: 75svh;
+		}
+	}
+
+	@media (min-width: 68.75rem) and (min-aspect-ratio: 17 / 10) {
+		.hero {
+			min-height: calc(100svh - var(--header));
+			padding-block: 0 3.875rem;
+		}
+
+		.art {
+			min-width: 51%;
+			max-width: calc((100svh - 10.5rem) * 1.14);
+			margin-left: auto;
+		}
+
+		h1 {
+			font-size: min(10.45vw, 17svh);
+		}
+
+		h2 {
+			margin-top: 2rem;
+		}
+	}
+</style>

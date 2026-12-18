@@ -1,0 +1,64 @@
+---
+import Screen from "./Screen.astro";
+---
+
+<section id="android" class="wrap">
+	<div class="text">
+		<small>Android 8 and up</small>
+		<h2>Take your list with you.</h2>
+		<p>
+			Download the APK from GitHub Releases. Install it, enter your server’s full HTTPS address and sign in. Choose
+			Enable reminders in your account menu to receive alerts.
+		</p>
+		<a class="button" href="https://github.com/matthacksteiner/pairlist/releases">Get the APK on GitHub ↗</a>
+	</div>
+	<div class="phone">
+		<Screen
+			name="mobile"
+			alt="Preview of Today in dark mode in the mobile browser"
+			sizes="(max-width: 53.125rem) 210px, 320px"
+		/>
+	</div>
+</section>
+
+<style>
+	#android {
+		position: relative;
+		display: flex;
+		justify-content: space-between;
+		min-height: 31.25rem;
+		overflow: hidden;
+	}
+
+	.text {
+		width: 55%;
+	}
+
+	.button {
+		margin-top: 1.875rem;
+	}
+
+	.phone {
+		right: 17%;
+		top: 16%;
+		width: min(25%, 20rem);
+	}
+
+	@media (max-width: 53.125rem) {
+		#android {
+			display: block;
+			padding-bottom: 0;
+		}
+
+		.text {
+			width: 100%;
+		}
+
+		.phone {
+			position: relative;
+			right: auto;
+			width: 13.125rem;
+			margin: 3.125rem auto -11.25rem;
+		}
+	}
+</style>

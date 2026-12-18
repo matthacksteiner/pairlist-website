@@ -1,0 +1,110 @@
+<header>
+	<a class="brand" href="#top"><img src="icon.svg" width="38" height="38" alt="" />Pairlist</a>
+	<nav>
+		<a href="#features">Features</a>
+		<a href="#themes">Themes</a>
+		<a href="#setup">Quick setup</a>
+		<a href="#android">Android</a>
+	</nav>
+	<a class="github" href="https://github.com/matthacksteiner/pairlist">
+		<svg><use href="#git"></use></svg>GitHub
+		<svg class="external"><use href="#arrow"></use></svg>
+	</a>
+</header>
+
+<style>
+	header,
+	.brand,
+	nav,
+	.github {
+		display: flex;
+		align-items: center;
+	}
+
+	header {
+		justify-content: space-between;
+		height: var(--header);
+		padding: 0 var(--pad);
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	.brand {
+		gap: 0.625rem;
+		font-size: 1.6875rem;
+		font-weight: 760;
+		letter-spacing: -0.045em;
+	}
+
+	nav {
+		gap: 2.5rem;
+	}
+
+	.github {
+		gap: 0.625rem;
+		padding: 0.625rem 1.1875rem;
+		border: 0.0875rem solid;
+		border-radius: 6.25rem;
+		font-weight: 620;
+		transition: 0.25s;
+	}
+
+	.github:hover {
+		transform: translateY(-0.1875rem);
+		box-shadow: 0 0.25rem var(--ink);
+		background: var(--yellow);
+	}
+
+	.external {
+		width: 1rem;
+		transform: rotate(-45deg);
+	}
+
+	@media (max-width: 68.75rem) {
+		nav {
+			gap: 1.375rem;
+		}
+	}
+
+	@media (max-width: 53.125rem) {
+		header {
+			font-size: 0.875rem;
+		}
+
+		.brand {
+			gap: 0.4375rem;
+			font-size: 1.375rem;
+		}
+
+		.brand img {
+			width: 1.9375rem;
+			height: auto;
+		}
+
+		nav {
+			margin-left: auto;
+			margin-right: 1.125rem;
+		}
+
+		nav a:not(:last-child) {
+			display: none;
+		}
+
+		.github {
+			gap: 0.4375rem;
+			padding: 0.5rem 0.8125rem;
+		}
+	}
+
+	@media (max-width: 21.875rem) {
+		nav {
+			margin-right: 0.625rem;
+		}
+
+		.external {
+			display: none;
+		}
+	}
+</style>
