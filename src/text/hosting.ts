@@ -71,6 +71,12 @@ docker compose up -d --build</code></pre>
 			title: "What Pairlist does not do",
 			html: `<ul><li>No boards, no Gantt charts, no time tracking.</li><li>No CalDAV and no calendar sync with other apps.</li><li>No native iPhone app, but you can add Pairlist to the Home Screen in Safari.</li><li>No single sign-on and no password reset by email.</li><li>No files larger than 5 MiB.</li></ul><p>If you need these, another tool will suit you better.</p>`,
 		},
+		{
+			id: "questions",
+			title: "Common questions",
+			html: `<h3>Does Pairlist support CalDAV?</h3><p>No. Apps such as Tasks.org or Thunderbird cannot connect to it. Tasks with a date appear in the calendar inside Pairlist. If you need CalDAV, choose a different server.</p>
+<h3>What happens to our data if the project ends?</h3><p>Your server keeps running, because it does not depend on a server of the project. Only updates and security fixes would stop. The code is under the MIT License, so anyone may continue it.</p><p>With Docker, everything is in one SQLite file that you can copy and open with standard tools. On Cloudflare, the data is in your own account, but Pairlist has no export for it yet.</p>`,
+		},
 	],
 	end: { title: "Look around before you install.", body: "The demo runs the real server code in your browser, with an example household. Nothing to install, nothing to clean up." },
 };
@@ -146,6 +152,12 @@ docker compose up -d --build</code></pre>
 			id: "limits",
 			title: "Was Pairlist nicht kann",
 			html: `<ul><li>Boards, Gantt-Diagramme und Zeiterfassung</li><li>CalDAV oder Kalenderabgleich mit anderen Apps</li><li>Eine native iPhone-App (über Safari kannst du Pairlist aber auf den Home-Bildschirm legen)</li><li>Single Sign-on und Passwort-Reset per E-Mail</li><li>Dateien über 5 MiB</li></ul><p>Brauchst du etwas davon, bist du mit einem anderen Programm besser dran.</p>`,
+		},
+		{
+			id: "questions",
+			title: "Häufige Fragen",
+			html: `<h3>Unterstützt Pairlist CalDAV?</h3><p>Nein. Apps wie Tasks.org oder Thunderbird können sich nicht damit verbinden. Aufgaben mit Datum stehen im Kalender von Pairlist. Wenn du CalDAV brauchst, nimm einen anderen Server.</p>
+<h3>Was passiert mit unseren Daten, wenn das Projekt endet?</h3><p>Euer Server läuft weiter, denn er hängt an keinem Server des Projekts. Nur Updates und Sicherheitskorrekturen kämen dann nicht mehr. Der Code steht unter der MIT-Lizenz, jeder darf ihn also weiterführen.</p><p>Mit Docker liegt alles in einer SQLite-Datei, die du kopieren und mit gängigen Programmen öffnen kannst. Bei Cloudflare liegen die Daten in deinem eigenen Konto, einen Export dafür hat Pairlist aber noch nicht.</p>`,
 		},
 	],
 	end: { title: "Erst umsehen, dann installieren.", body: "Die Demo führt den echten Server-Code in deinem Browser aus, mit einem Beispielhaushalt. Du musst nichts installieren und nichts aufräumen." },

@@ -39,7 +39,10 @@ const en = {
 			html: `<h3>Does it cost anything?</h3><p>No. There is no paid plan and no limit on people, projects or tasks. On Cloudflare the free plan with its daily limits is usually enough for a household. If you run your own server, you only pay for hosting.</p>
 <h3>Does everyone need an account?</h3><p>Yes, a username and password on your server. If you use Cloudflare, only the person setting it up needs Cloudflare and GitHub accounts.</p>
 <h3>Can I try it first?</h3><p>Yes. The demo opens an example household in your browser, without an account.</p>
-<h3>Who can see our lists?</h3><p>The members of a project see its tasks. Whoever runs the server can technically access everything stored on it, so that should be someone you trust.</p>`,
+<h3>Who can see our lists?</h3><p>The members of a project see its tasks. Whoever runs the server can technically access everything stored on it, so that should be someone you trust.</p>
+<h3>Does it work if one of us has an iPhone?</h3><p>Yes, in Safari and with reminders. An iPhone app may follow one day, but nothing is promised yet.</p>
+<h3>Does the list work without internet?</h3><p>Yes. Open Pairlist once while you are online. After that you can add, edit and tick off tasks without a connection. In the browser, changes sync the next time Pairlist is open and online.</p>
+<h3>What if someone forgets their password?</h3><p>Everyone can create a recovery code in the account menu beforehand. It is valid for a year. Without one, whoever runs the server can issue a new code. Nothing is sent by email.</p>`,
 		},
 	],
 	end: { title: "See it before you set it up.", body: "Open Alex and Sam’s example household, tick something off and add your own tasks. It all stays in your browser." },
@@ -85,7 +88,10 @@ const de: typeof en = {
 			html: `<h3>Kostet das etwas?</h3><p>Nein. Es gibt keinen Bezahltarif und kein Limit für Personen, Projekte oder Aufgaben. Bei Cloudflare reicht für einen Haushalt meist der Gratis-Tarif mit seinen Tageslimits. Beim eigenen Server zahlst du nur dein Hosting.</p>
 <h3>Braucht jeder ein eigenes Konto?</h3><p>Ja, einen Benutzernamen und ein Passwort auf eurem Server. Läuft Pairlist bei Cloudflare, braucht nur die Person, die es einrichtet, auch Konten bei Cloudflare und GitHub.</p>
 <h3>Kann ich es vorher ausprobieren?</h3><p>Ja. Die Demo öffnet einen Beispielhaushalt in deinem Browser, ohne Konto.</p>
-<h3>Wer kann unsere Listen sehen?</h3><p>Die Mitglieder eines Projekts sehen dessen Aufgaben. Wer den Server betreibt, kommt technisch an alles, was darauf gespeichert ist. Das sollte also jemand sein, dem ihr vertraut.</p>`,
+<h3>Wer kann unsere Listen sehen?</h3><p>Die Mitglieder eines Projekts sehen dessen Aufgaben. Wer den Server betreibt, kommt technisch an alles, was darauf gespeichert ist. Das sollte also jemand sein, dem ihr vertraut.</p>
+<h3>Geht das auch, wenn jemand ein iPhone hat?</h3><p>Ja, über Safari und mit Erinnerungen. Eine eigene iPhone-App kommt vielleicht später, versprochen ist sie noch nicht.</p>
+<h3>Funktioniert die Liste ohne Internet?</h3><p>Ja. Öffne Pairlist einmal, solange du online bist. Danach kannst du auch ohne Netz Aufgaben eintragen, ändern und abhaken. Im Browser werden die Änderungen abgeglichen, sobald Pairlist wieder offen und online ist.</p>
+<h3>Was, wenn jemand sein Passwort vergisst?</h3><p>Im Kontomenü kann sich jeder vorab einen Wiederherstellungscode erstellen, der ein Jahr lang gilt. Fehlt der Code, stellt die Person, die den Server betreibt, einen neuen aus. Per E-Mail kommt nichts.</p>`,
 		},
 	],
 	end: { title: "Erst ansehen, dann einrichten.", body: "Öffne den Beispielhaushalt von Alex und Sam, hak etwas ab und trag eigene Aufgaben ein. Alles bleibt in deinem Browser." },
@@ -131,7 +137,10 @@ const fr: typeof en = {
 			html: `<h3>Est-ce payant ?</h3><p>Non. Il n’y a pas d’offre payante ni de limite de personnes, de projets ou de tâches. Sur Cloudflare, l’offre gratuite suffit en général pour un foyer, malgré ses limites quotidiennes. Si vous avez votre propre serveur, vous ne payez que l’hébergement.</p>
 <h3>Chacun a-t-il besoin d’un compte ?</h3><p>Oui, un nom d’utilisateur et un mot de passe sur votre serveur. Si vous choisissez Cloudflare, seule la personne qui configure le serveur a besoin de comptes Cloudflare et GitHub.</p>
 <h3>Peut-on l’essayer avant ?</h3><p>Oui. La démo affiche les listes d’un foyer fictif dans votre navigateur, sans compte.</p>
-<h3>Qui peut voir nos listes ?</h3><p>Les membres d’un projet voient ses tâches. La personne qui gère le serveur a techniquement accès à tout ce qui s’y trouve : choisissez quelqu’un de confiance.</p>`,
+<h3>Qui peut voir nos listes ?</h3><p>Les membres d’un projet voient ses tâches. La personne qui gère le serveur a techniquement accès à tout ce qui s’y trouve : choisissez quelqu’un de confiance.</p>
+<h3>Est-ce possible si l’un de nous a un iPhone ?</h3><p>Oui, dans Safari et avec des rappels. Une application iPhone verra peut-être le jour plus tard, mais rien n’est promis pour l’instant.</p>
+<h3>La liste fonctionne-t-elle sans Internet ?</h3><p>Oui. Ouvrez Pairlist une fois en étant connecté. Ensuite, vous pouvez ajouter, modifier et cocher des tâches hors ligne. Dans le navigateur, les changements sont synchronisés dès que Pairlist est de nouveau ouvert et en ligne.</p>
+<h3>Et si quelqu’un oublie son mot de passe ?</h3><p>Chacun peut créer à l’avance un code de récupération dans le menu du compte. Il est valable un an. Sans ce code, la personne qui gère le serveur peut en créer un nouveau. Rien n’est envoyé par e-mail.</p>`,
 		},
 	],
 	end: { title: "Essayez avant d’installer.", body: "Ouvrez les listes d’Alex et de Sam dans la démo, cochez une tâche, ajoutez les vôtres. Tout reste dans votre navigateur." },
@@ -177,7 +186,10 @@ const es: typeof en = {
 			html: `<h3>¿Cuesta algo?</h3><p>No. No hay plan de pago ni límite de personas, proyectos o tareas. En Cloudflare suele bastar el plan gratuito, con sus límites diarios. Si usas tu propio servidor, solo pagas el alojamiento.</p>
 <h3>¿Cada persona necesita una cuenta?</h3><p>Sí, un nombre de usuario y una contraseña en tu servidor. Si eliges Cloudflare, solo quien lo configura necesita cuentas en Cloudflare y GitHub.</p>
 <h3>¿Se puede probar antes?</h3><p>Sí. La demo muestra las listas de una familia de ejemplo en tu navegador, sin cuenta.</p>
-<h3>¿Quién puede ver nuestras listas?</h3><p>Los miembros de un proyecto ven sus tareas. Quien gestiona el servidor puede acceder técnicamente a todo lo que contiene, así que conviene que sea alguien de confianza.</p>`,
+<h3>¿Quién puede ver nuestras listas?</h3><p>Los miembros de un proyecto ven sus tareas. Quien gestiona el servidor puede acceder técnicamente a todo lo que contiene, así que conviene que sea alguien de confianza.</p>
+<h3>¿Funciona si uno de nosotros tiene un iPhone?</h3><p>Sí, en Safari y con recordatorios. Puede que más adelante haya una app para iPhone, pero todavía no hay nada prometido.</p>
+<h3>¿Funciona la lista sin internet?</h3><p>Sí. Abre Pairlist una vez con conexión. Después puedes añadir, editar y completar tareas sin conexión. En el navegador, los cambios se sincronizan cuando Pairlist vuelve a estar abierto y en línea.</p>
+<h3>¿Y si alguien olvida su contraseña?</h3><p>Cada persona puede crear antes un código de recuperación en el menú de su cuenta. Es válido durante un año. Si no lo tiene, quien gestiona el servidor puede generar uno nuevo. No se envía nada por correo electrónico.</p>`,
 		},
 	],
 	end: { title: "Pruébala antes de instalarla.", body: "Abre las listas de ejemplo de Alex y Sam, marca una tarea como completada y añade las tuyas. Todo se queda en tu navegador." },
@@ -223,7 +235,10 @@ const it: typeof en = {
 			html: `<h3>Costa qualcosa?</h3><p>No. Non c’è un piano a pagamento né un limite di persone, progetti o attività. Su Cloudflare di solito basta il piano gratuito, con i suoi limiti giornalieri. Se usi un tuo server, paghi solo l’hosting.</p>
 <h3>Serve un account per ognuno?</h3><p>Sì, un nome utente e una password sul tuo server. Se scegli Cloudflare, solo chi configura il server ha bisogno di un account su Cloudflare e uno su GitHub.</p>
 <h3>Si può provare prima?</h3><p>Sì. La demo mostra nel browser le liste di esempio di Alex e Sam, senza account.</p>
-<h3>Chi può vedere le nostre liste?</h3><p>I membri di un progetto ne vedono le attività. Chi gestisce il server può tecnicamente accedere a tutto quello che contiene: meglio che sia una persona di fiducia.</p>`,
+<h3>Chi può vedere le nostre liste?</h3><p>I membri di un progetto ne vedono le attività. Chi gestisce il server può tecnicamente accedere a tutto quello che contiene: meglio che sia una persona di fiducia.</p>
+<h3>Funziona se uno di noi ha un iPhone?</h3><p>Sì, in Safari e con i promemoria. Forse in futuro arriverà un’app per iPhone, ma per ora non c’è nulla di promesso.</p>
+<h3>La lista funziona senza Internet?</h3><p>Sì. Apri Pairlist una volta mentre sei online. Poi puoi aggiungere, modificare e spuntare attività anche senza connessione. Nel browser le modifiche si sincronizzano quando Pairlist è di nuovo aperta e online.</p>
+<h3>E se qualcuno dimentica la password?</h3><p>Ognuno può creare in anticipo un codice di recupero nel menu dell’account. Vale un anno. Se manca, chi gestisce il server può crearne uno nuovo. Non viene inviato nulla per e-mail.</p>`,
 		},
 	],
 	end: { title: "Provala prima di installarla.", body: "Apri le liste di esempio di Alex e Sam, spunta qualcosa e aggiungi le tue attività. Tutto resta nel tuo browser." },
@@ -269,7 +284,10 @@ const nl: typeof en = {
 			html: `<h3>Kost het iets?</h3><p>Nee. Er is geen betaald abonnement en geen limiet op personen, projecten of taken. Bij Cloudflare is het gratis abonnement met zijn daglimieten meestal genoeg voor een huishouden. Een eigen server kost wat je hosting kost.</p>
 <h3>Heeft iedereen een account nodig?</h3><p>Ja, een gebruikersnaam en een wachtwoord op jullie server. Alleen wie de server bij Cloudflare instelt, heeft accounts bij Cloudflare en GitHub nodig.</p>
 <h3>Kan ik het eerst proberen?</h3><p>Ja. De demo opent een voorbeeldhuishouden in je browser, zonder account.</p>
-<h3>Wie kan onze lijsten zien?</h3><p>De leden van een project zien de taken daarin. Wie de server beheert, heeft technisch gezien toegang tot alles wat erop staat. Kies dus iemand die je vertrouwt.</p>`,
+<h3>Wie kan onze lijsten zien?</h3><p>De leden van een project zien de taken daarin. Wie de server beheert, heeft technisch gezien toegang tot alles wat erop staat. Kies dus iemand die je vertrouwt.</p>
+<h3>Werkt het ook als een van ons een iPhone heeft?</h3><p>Ja, in Safari en met herinneringen. Misschien komt er later een iPhone-app, maar beloofd is die nog niet.</p>
+<h3>Werkt de lijst zonder internet?</h3><p>Ja. Open Pairlist één keer terwijl je online bent. Daarna kun je ook zonder verbinding taken toevoegen, wijzigen en afvinken. In de browser worden wijzigingen gesynchroniseerd zodra Pairlist weer open en online is.</p>
+<h3>Wat als iemand zijn wachtwoord vergeet?</h3><p>Iedereen kan vooraf in het accountmenu een herstelcode maken. Die is een jaar geldig. Zonder code kan degene die de server beheert een nieuwe aanmaken. Er wordt niets per e-mail verstuurd.</p>`,
 		},
 	],
 	end: { title: "Eerst kijken, dan instellen.", body: "Open het voorbeeldhuishouden van Alex en Sam, vink iets af en voeg je eigen taken toe. Alles blijft in je browser." },

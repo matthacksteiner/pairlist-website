@@ -32,6 +32,11 @@ const en = {
 <p>Pairlist is not on Google Play. The app looks for new versions on GitHub once a day and installs one when you tap Update. {releases}All versions and what changed{/}.</p>`,
 		},
 		{
+			title: "Not on Google Play: can you trust the APK?",
+			html: `<p>For now, Pairlist is published only on GitHub. All releases are signed with the same key, and Android refuses an update signed with a different one. Before installing an update, the app also checks that the file arrived unchanged.</p>
+<p>You still have to trust the developer, as with any app. The {repository}source code{/} is public, so you can read it or build the APK yourself.</p>`,
+		},
+		{
 			title: "Backups and moving to a new phone",
 			html: `<p>If Android backup is on, you can transfer up to 25 MiB of task data to a new phone. You can also save everything to a file under <b>Lists → Settings → Export data</b>, attachments included, and import it on another phone.</p>
 <p>Do not uninstall the app before you have a backup: tasks that exist only on the phone would be gone.</p>`,
@@ -71,6 +76,11 @@ const de: typeof en = {
 			title: "In fünf Schritten installiert",
 			html: `<ol><li>Lade die APK über den Button oben herunter.</li><li>Öffne die Datei. Android fragt, ob dein Browser Apps installieren darf: erlaube es.</li><li>Öffne Pairlist und wisch durch die Einführung oder überspring sie.</li><li>Wähle <b>Nur auf diesem Handy</b>. Betreibt schon jemand bei euch einen Server, wähle <b>Mit meinem Server</b> und gib die Adresse ein.</li><li>Erlaube Benachrichtigungen, damit dich Erinnerungen erreichen.</li></ol>
 <p>Bei Google Play gibt es Pairlist nicht. Die App sucht einmal am Tag auf GitHub nach neuen Versionen und installiert sie, wenn du auf „Aktualisieren“ tippst. {releases}Alle Versionen und Änderungen (Englisch){/}.</p>`,
+		},
+		{
+			title: "Nicht bei Google Play: Kannst du der APK trauen?",
+			html: `<p>Pairlist gibt es vorerst nur auf GitHub. Alle Versionen sind mit demselben Schlüssel signiert, und ein Update mit einem anderen Schlüssel lehnt Android ab. Vor jedem Update prüft die App außerdem, ob die Datei unverändert angekommen ist.</p>
+<p>Dem Entwickler musst du trotzdem vertrauen, wie bei jeder App. Der {repository}Quellcode{/} ist öffentlich. Du kannst ihn lesen oder die APK selbst bauen.</p>`,
 		},
 		{
 			title: "Backup und neues Handy",
@@ -114,6 +124,11 @@ const fr: typeof en = {
 <p>Pairlist n’est pas sur Google Play. L’application cherche une nouvelle version sur GitHub une fois par jour et l’installe quand vous le demandez. {releases}Toutes les versions et leurs nouveautés (en anglais){/}.</p>`,
 		},
 		{
+			title: "Pas sur Google Play : peut-on se fier à l’APK ?",
+			html: `<p>Pour l’instant, Pairlist est publié uniquement sur GitHub. Toutes les versions sont signées avec la même clé, et Android refuse une mise à jour signée avec une autre. Avant chaque mise à jour, l’application vérifie aussi que le fichier est arrivé intact.</p>
+<p>Comme pour toute application, vous devez faire confiance au développeur. Le {repository}code source{/} est public : vous pouvez le lire ou compiler l’APK vous-même.</p>`,
+		},
+		{
 			title: "Sauvegarde et nouveau téléphone",
 			html: `<p>Si la sauvegarde Android est activée, vos tâches vous suivent sur un nouveau téléphone, jusqu’à 25 Mio. Vous pouvez aussi tout enregistrer dans un fichier, pièces jointes comprises, avec <b>Listes → Paramètres → Exporter les données</b>, puis l’importer sur un autre téléphone.</p>
 <p>Ne désinstallez pas l’application avant d’avoir une sauvegarde : les tâches qui n’existent que sur le téléphone seraient perdues.</p>`,
@@ -153,6 +168,11 @@ const es: typeof en = {
 			title: "Instálala en cinco pasos",
 			html: `<ol><li>Descarga el APK con el botón de arriba.</li><li>Abre el archivo. Android pregunta si tu navegador puede instalar apps: permítelo.</li><li>Abre Pairlist y desliza para ver la introducción o sáltatela.</li><li>Elige <b>Solo en este teléfono</b>. Si alguien de tu casa ya tiene un servidor, elige <b>Con mi servidor</b> e introduce su dirección.</li><li>Permite las notificaciones para recibir los recordatorios.</li></ol>
 <p>Pairlist no está en Google Play. La app busca versiones nuevas en GitHub una vez al día y las instala cuando pulsas «Actualizar». {releases}Todas las versiones (en inglés){/}.</p>`,
+		},
+		{
+			title: "No está en Google Play: ¿es fiable el APK?",
+			html: `<p>Por ahora, Pairlist solo se publica en GitHub. Todas las versiones están firmadas con la misma clave, y Android rechaza una actualización firmada con otra. Antes de actualizarse, la app también comprueba que el archivo ha llegado sin cambios.</p>
+<p>Aun así, tienes que confiar en quien la desarrolla, como con cualquier app. El {repository}código fuente{/} es público: puedes leerlo o compilar el APK por tu cuenta.</p>`,
 		},
 		{
 			title: "Copia de seguridad y teléfono nuevo",
@@ -196,6 +216,11 @@ const it: typeof en = {
 <p>Pairlist non è su Google Play. L’app cerca nuove versioni su GitHub una volta al giorno e le installa quando tocchi Aggiorna. {releases}Tutte le versioni (in inglese){/}.</p>`,
 		},
 		{
+			title: "Non è su Google Play: ci si può fidare dell’APK?",
+			html: `<p>Per ora Pairlist è pubblicata solo su GitHub. Tutte le versioni sono firmate con la stessa chiave e Android rifiuta un aggiornamento firmato con una chiave diversa. Prima di aggiornarsi, l’app controlla anche che il file sia arrivato intatto.</p>
+<p>Devi comunque fidarti di chi la sviluppa, come per ogni app. Il {repository}codice sorgente{/} è pubblico: puoi leggerlo o compilare l’APK da solo.</p>`,
+		},
+		{
 			title: "Backup e nuovo telefono",
 			html: `<p>Se il backup di Android è attivo, le attività vengono trasferite sul nuovo telefono, fino a un massimo di 25 MiB. Puoi anche salvare tutto in un file, allegati compresi, da <b>Elenchi → Impostazioni → Esporta dati</b> e importarlo su un altro telefono.</p>
 <p>Non disinstallare l’app prima di avere un backup: le attività che esistono solo sul telefono andrebbero perse.</p>`,
@@ -235,6 +260,11 @@ const nl: typeof en = {
 			title: "Installeren in vijf stappen",
 			html: `<ol><li>Download de APK met de knop hierboven.</li><li>Open het bestand. Android vraagt of je browser apps mag installeren: sta dat toe.</li><li>Open Pairlist en bekijk de introductie of sla die over.</li><li>Kies <b>Alleen op deze telefoon</b>. Heeft iemand bij jullie al een server, kies dan <b>Met mijn server</b> en vul het adres in.</li><li>Sta meldingen toe, zodat herinneringen aankomen.</li></ol>
 <p>Pairlist staat niet in Google Play. De app zoekt één keer per dag op GitHub naar een nieuwe versie en installeert die als je dat wilt. {releases}Alle versies (in het Engels){/}.</p>`,
+		},
+		{
+			title: "Niet in Google Play: kun je de APK vertrouwen?",
+			html: `<p>Voorlopig staat Pairlist alleen op GitHub. Alle versies zijn met dezelfde sleutel ondertekend en Android weigert een update met een andere sleutel. Voor elke update controleert de app ook of het bestand ongewijzigd is aangekomen.</p>
+<p>Je moet de ontwikkelaar wel vertrouwen, zoals bij elke app. De {repository}broncode{/} is openbaar, dus je kunt die lezen of de APK zelf bouwen.</p>`,
 		},
 		{
 			title: "Back-up en een nieuwe telefoon",
