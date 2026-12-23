@@ -3,6 +3,7 @@ const en = {
 	preview: "Pairlist on desktop and mobile",
 	nav: { shared: "Shared lists", android: "Android", hosting: "Self-hosting", demo: "Demo" },
 	language: "Language",
+	menu: "Menu",
 	footer: {
 		product: "Product",
 		help: "Help",
@@ -35,6 +36,7 @@ const de: typeof en = {
 	preview: "Pairlist auf Computer und Handy",
 	nav: { shared: "Gemeinsame Listen", android: "Android", hosting: "Self-Hosting", demo: "Demo" },
 	language: "Sprache",
+	menu: "Menü",
 	footer: {
 		product: "Produkt",
 		help: "Hilfe",
@@ -67,6 +69,7 @@ const fr: typeof en = {
 	preview: "Pairlist sur ordinateur et sur téléphone",
 	nav: { shared: "Listes partagées", android: "Android", hosting: "Auto-hébergement", demo: "Démo" },
 	language: "Langue",
+	menu: "Menu",
 	footer: {
 		product: "Produit",
 		help: "Aide",
@@ -99,6 +102,7 @@ const es: typeof en = {
 	preview: "Pairlist en el ordenador y en el móvil",
 	nav: { shared: "Listas compartidas", android: "Android", hosting: "Servidor propio", demo: "Demo" },
 	language: "Idioma",
+	menu: "Menú",
 	footer: {
 		product: "Producto",
 		help: "Ayuda",
@@ -131,6 +135,7 @@ const it: typeof en = {
 	preview: "Pairlist su computer e telefono",
 	nav: { shared: "Liste condivise", android: "Android", hosting: "Il tuo server", demo: "Demo" },
 	language: "Lingua",
+	menu: "Menu",
 	footer: {
 		product: "Prodotto",
 		help: "Aiuto",
@@ -163,6 +168,7 @@ const nl: typeof en = {
 	preview: "Pairlist op computer en telefoon",
 	nav: { shared: "Gedeelde lijsten", android: "Android", hosting: "Eigen server", demo: "Demo" },
 	language: "Taal",
+	menu: "Menu",
 	footer: {
 		product: "Product",
 		help: "Hulp",

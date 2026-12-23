@@ -10,6 +10,7 @@ const links: [Page, string][] = [
 	["android", t.nav.android],
 	["hosting", t.nav.hosting],
 	["demo", t.nav.demo],
+	["docs", t.footer.docs],
 ];
 const version = (code: Lang) => to(page ?? "home", code);
 ---
@@ -17,51 +18,73 @@ const version = (code: Lang) => to(page ?? "home", code);
 <header>
 	<a class="brand" href={to("home", lang)}><img src="/icon.svg" width="38" height="38" alt="" />Pairlist</a>
 	<nav>
-		{
-			links.map(([target, label]) => (
-				<a class={target} href={to(target, lang)} aria-current={target === page ? "page" : undefined}>
-					{label}
-				</a>
-			))
-		}
-	</nav>
-	<details class="language">
-		<summary><span class="visually-hidden">{t.language}: {languages[lang]}</span><span aria-hidden="true">{lang.toUpperCase()}</span></summary>
-		<ul>
+		<ul class="menu" id="menu" popover>
 			{
-				(Object.entries(languages) as [Lang, string][]).map(([code, name]) => (
-					<li>
-						<a href={version(code)} hreflang={code} lang={code} aria-current={code === lang ? "true" : undefined}>
-							{name}
+				links.map(([target, label]) => (
+					<li class={target}>
+						<a href={to(target, lang)} aria-current={target === page ? "page" : undefined}>
+							{label}
 						</a>
 					</li>
 				))
 			}
+			<li class="code"><a href={repository}>GitHub</a></li>
 		</ul>
-	</details>
-	<a class="github" href={repository}>
-		<svg aria-hidden="true"><use href="#git"></use></svg><span>GitHub</span>
-		<svg class="external" aria-hidden="true"><use href="#arrow"></use></svg>
-	</a>
+		<details class="language">
+			<summary><span class="visually-hidden">{t.language}: {languages[lang]}</span><span aria-hidden="true">{lang.toUpperCase()}</span></summary>
+			<ul>
+				{
+					(Object.entries(languages) as [Lang, string][]).map(([code, name]) => (
+						<li>
+							<a href={version(code)} hreflang={code} lang={code} aria-current={code === lang ? "true" : undefined}>
+								{name}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</details>
+		<a class="github" href={repository}>
+			<svg aria-hidden="true"><use href="#git"></use></svg><span>GitHub</span>
+			<svg class="external" aria-hidden="true"><use href="#arrow"></use></svg>
+		</a>
+		<button type="button" popovertarget="menu">
+			<span class="visually-hidden">{t.menu}</span>
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M4 6h16"></path>
+				<path d="M4 12h16"></path>
+				<path d="M4 18h16"></path>
+			</svg>
+		</button>
+	</nav>
 </header>
 
 <script>
 	// The open list closes on a click elsewhere and on Escape, like any menu.
-	const menu = document.querySelector<HTMLDetailsElement>(".language")!;
+	const language = document.querySelector<HTMLDetailsElement>(".language")!;
 	addEventListener("click", ({ target }) => {
-		if (!menu.contains(target as Node)) menu.open = false;
+		if (!language.contains(target as Node)) language.open = false;
 	});
-	menu.addEventListener("keydown", ({ key }) => {
-		if (key !== "Escape" || !menu.open) return;
-		menu.open = false;
-		menu.querySelector("summary")!.focus();
+	language.addEventListener("keydown", ({ key }) => {
+		if (key !== "Escape" || !language.open) return;
+		language.open = false;
+		language.querySelector("summary")!.focus();
 	});
+
+	// The page menu does that on its own. It covers everything below the header, so the header has to be in
+	// view. It must not stay open in the wide layout or when somebody comes back with the back button.
+	const menu = document.getElementById("menu")!;
+	const close = () => menu.hidePopover?.();
+	menu.addEventListener("beforetoggle", () => scrollTo({ top: 0, behavior: "instant" }));
+	matchMedia("(max-width: 60rem)").addEventListener("change", close);
+	menu.addEventListener("click", close);
 </script>
 
 <style>
 	header,
 	.brand,
 	nav,
+	.menu,
 	.github,
 	summary {
 		display: flex;
@@ -88,11 +111,30 @@ const version = (code: Lang) => to(page ?? "home", code);
 	}
 
 	nav {
-		gap: 2.25rem;
-		margin-inline: auto;
+		flex: 1;
+		gap: 1.25rem;
 	}
 
-	nav [aria-current] {
+	/* A plain row of links here, a popover on small screens. */
+	.menu {
+		position: static;
+		gap: 2.25rem;
+		width: auto;
+		margin: 0 auto;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		list-style: none;
+	}
+
+	.docs,
+	.code,
+	button {
+		display: none;
+	}
+
+	.menu [aria-current] {
 		text-decoration: underline;
 		text-decoration-color: var(--yellow);
 		text-decoration-thickness: 0.25rem;
@@ -173,7 +215,7 @@ const version = (code: Lang) => to(page ?? "home", code);
 	}
 
 	@media (max-width: 71.25rem) {
-		nav {
+		.menu {
 			gap: 1.375rem;
 		}
 
@@ -182,7 +224,7 @@ const version = (code: Lang) => to(page ?? "home", code);
 		}
 	}
 
-	@media (max-width: 53.125rem) {
+	@media (max-width: 60rem) {
 		header {
 			gap: 0.5rem;
 			font-size: 0.875rem;
@@ -199,26 +241,122 @@ const version = (code: Lang) => to(page ?? "home", code);
 		}
 
 		nav {
-			margin-right: 0;
+			gap: 0.5rem;
+			justify-content: flex-end;
 		}
 
-		/* One link fits here, the footer has them all. */
-		nav a:not(.demo) {
+		/* A sheet that rolls down from the header and fills the rest of the screen. */
+		.menu {
+			position: fixed;
+			inset: var(--header) 0 0;
 			display: none;
+			width: 100%;
+			height: auto;
+			padding: 1.5rem var(--pad) 2rem;
+			background: var(--ink);
+			color: white;
+			font-size: clamp(1.75rem, 9vw, 3rem);
+			font-weight: 690;
+			letter-spacing: -0.047em;
+			line-height: 1.1;
+			clip-path: inset(0 0 100%);
+			transition:
+				clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+				display 0.35s,
+				overlay 0.35s;
+			transition-behavior: allow-discrete;
 		}
 
-		nav a {
-			padding: 0.75rem 0.375rem;
-			font-weight: 620;
+		.menu:popover-open {
+			display: block;
+			clip-path: inset(0);
+		}
+
+		.menu li {
+			transition:
+				opacity 0.4s,
+				translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+			transition-delay: calc(0.05s * sibling-index());
+		}
+
+		@starting-style {
+			.menu:popover-open {
+				clip-path: inset(0 0 100%);
+			}
+
+			.menu:popover-open li {
+				opacity: 0;
+				translate: 0 1rem;
+			}
+		}
+
+		.menu a {
+			display: block;
+			padding: 0.3em 0;
+		}
+
+		.menu [aria-current] {
+			color: var(--yellow);
+			text-decoration-thickness: 0.125rem;
+		}
+
+		.docs,
+		.code {
+			display: block;
+			font-size: 1.125rem;
+			font-weight: 560;
+			letter-spacing: -0.02em;
+		}
+
+		.docs {
+			margin-top: 1.25rem;
+			padding-top: 1.25rem;
+			border-top: 0.0625rem solid #ffffff40;
+		}
+
+		.docs a,
+		.code a {
+			padding: 0.75rem 0;
 		}
 
 		.github {
-			padding: 0.625rem;
+			display: none;
 		}
 
-		.github span {
-			position: absolute;
-			clip-path: inset(50%);
+		button {
+			display: grid;
+			place-items: center;
+			width: 2.75rem;
+			height: 2.75rem;
+			padding: 0;
+			border: 0.0875rem solid;
+			border-radius: 50%;
+			background: none;
+			color: inherit;
+			cursor: pointer;
+		}
+
+		path {
+			transform-origin: center;
+			transition:
+				transform 0.3s,
+				opacity 0.15s;
+		}
+
+		:popover-open ~ button path:first-child {
+			transform: rotate(45deg) translateY(25%);
+		}
+
+		:popover-open ~ button path:nth-child(2) {
+			opacity: 0;
+		}
+
+		:popover-open ~ button path:last-child {
+			transform: rotate(-45deg) translateY(-25%);
+		}
+
+		:global(html:has(#menu:popover-open)) {
+			overflow: hidden;
 		}
 	}
 </style>
