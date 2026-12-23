@@ -1,37 +1,37 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import Header from "../../components/Header.astro";
-import Prose from "../../components/Prose.astro";
-import Footer from "../../components/Footer.astro";
-import hosting from "../../text/hosting";
-import { docs, render, type Doc } from "../../docs";
-import { repository } from "../../release";
-import { to } from "../../routes";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Prose from "../components/Prose.astro";
+import Footer from "../components/Footer.astro";
+import hosting from "../text/hosting";
+import texts from "../text/docs";
+import { docs, render, type Doc } from "../docs";
+import { paths, to, type Lang } from "../routes";
 
-export const getStaticPaths = () => (Object.keys(docs) as Doc[]).map((page) => ({ params: { page } }));
+export const getStaticPaths = () => paths("doc", [...docs]);
 
-const page = Astro.params.page as Doc;
-const { title, description } = docs[page];
-const { heading, chapters, html } = render(page);
+const { page, lang } = Astro.props as { page: Doc; lang: Lang };
+const t = texts[lang];
+const { heading, chapters, html, file, outdated } = render(page, lang);
 ---
 
-<Layout page={page} title={title} description={description}>
-	<Header page={page} lang="en" />
+<Layout page={page} lang={lang} title={t.pages[page].title} description={t.pages[page].description}>
+	<Header page={page} lang={lang} />
 	<main id="content">
 		<aside>
-			<nav aria-label="Documentation">
-				<a href={to("docs", "en")}>Documentation</a>
+			<nav aria-label={t.h1}>
+				<a href={to("docs", lang)}>{t.h1}</a>
 				{
-					(Object.keys(docs) as Doc[]).map((name) => (
-						<a href={to(name, "en")} aria-current={name === page ? "page" : undefined}>
-							{docs[name].name}
+					docs.map((doc) => (
+						<a href={to(doc, lang)} aria-current={doc === page ? "page" : undefined}>
+							{t.pages[doc].name}
 						</a>
 					))
 				}
 			</nav>
 			<details open>
-				<summary>On this page</summary>
-				<nav aria-label="On this page">
+				<summary>{t.chapters}</summary>
+				<nav aria-label={t.chapters}>
 					{chapters.map(({ id, title }) => <a href={"#" + id}>{title}</a>)}
 				</nav>
 			</details>
@@ -42,11 +42,12 @@ const { heading, chapters, html } = render(page);
 		</aside>
 		<article>
 			<h1>{heading}</h1>
-			<Prose copy={hosting.en.copy}><Fragment set:html={html} /></Prose>
-			<p><a href={`${repository}/blob/main/docs/${page}.md`}>Improve this page on GitHub</a></p>
+			{outdated && <p class="outdated">{t.outdated} <a href={to(page, "en")} hreflang="en">{t.original}</a></p>}
+			<Prose copy={hosting[lang].copy}><Fragment set:html={html} /></Prose>
+			<p class="improve"><a href={file}>{t.improve}</a></p>
 		</article>
 	</main>
-	<Footer page={page} lang="en" />
+	<Footer page={page} lang={lang} />
 </Layout>
 
 <style>
@@ -140,7 +141,14 @@ const { heading, chapters, html } = render(page);
 		overflow-wrap: normal;
 	}
 
-	article > p {
+	.outdated {
+		margin-bottom: 2rem;
+		padding: 0.875rem 1.25rem;
+		border-radius: 0.75rem;
+		background: var(--cream);
+	}
+
+	.improve {
 		margin-top: 4rem;
 		font-size: 1rem;
 	}

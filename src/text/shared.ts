@@ -130,7 +130,7 @@ const fr: typeof en = {
 			title: "Ce qu’il faut pour partager une liste",
 			html: `<p>Pairlist n’est pas un service auquel on s’inscrit. Vos listes sont sur votre propre serveur, qu’une personne installe une seule fois :</p>
 <ul><li><b>Sur Cloudflare :</b> avec deux comptes gratuits, dans le navigateur, sans terminal.</li><li><b>Sur votre serveur :</b> avec Docker, si vous en avez déjà un.</li></ul>
-<p>Ensuite, vous envoyez un code à chaque personne. Elle choisit un nom d’utilisateur et un mot de passe, puis vous partagez un projet avec elle. {hosting}Voir les deux méthodes pas à pas (en anglais){/}.</p>`,
+<p>Ensuite, vous envoyez un code à chaque personne. Elle choisit un nom d’utilisateur et un mot de passe, puis vous partagez un projet avec elle. {hosting}Voir les deux méthodes pas à pas{/}.</p>`,
 		},
 		{
 			title: "Questions fréquentes",
@@ -179,7 +179,7 @@ const es: typeof en = {
 			title: "Qué hace falta para compartir",
 			html: `<p>Pairlist no es un servicio en el que te registres. Las listas están en un servidor propio, que una persona configura una sola vez:</p>
 <ul><li><b>En Cloudflare:</b> con dos cuentas gratuitas, desde el navegador y sin terminal.</li><li><b>En tu servidor:</b> con Docker, si ya tienes uno.</li></ul>
-<p>Después envías un código a cada persona, cada una elige su nombre y su contraseña, y compartes un proyecto. {hosting}Las dos formas paso a paso (en inglés){/}.</p>`,
+<p>Después envías un código a cada persona, cada una elige su nombre y su contraseña, y compartes un proyecto. {hosting}Las dos formas paso a paso{/}.</p>`,
 		},
 		{
 			title: "Preguntas frecuentes",
@@ -228,7 +228,7 @@ const it: typeof en = {
 			title: "Che cosa serve per condividere",
 			html: `<p>Pairlist non è un servizio a cui iscriversi. Le liste stanno sul tuo server, che una persona configura una volta sola:</p>
 <ul><li><b>Su Cloudflare:</b> con due account gratuiti, nel browser, senza terminale.</li><li><b>Sul tuo server:</b> con Docker, se ne hai già uno.</li></ul>
-<p>Poi invii un codice a ogni persona. Quando ciascuna ha scelto un nome utente e una password, puoi condividere un progetto. {hosting}Le due procedure passo per passo (in inglese){/}.</p>`,
+<p>Poi invii un codice a ogni persona. Quando ciascuna ha scelto un nome utente e una password, puoi condividere un progetto. {hosting}Le due procedure passo per passo{/}.</p>`,
 		},
 		{
 			title: "Domande frequenti",
@@ -277,7 +277,7 @@ const nl: typeof en = {
 			title: "Wat je nodig hebt om te delen",
 			html: `<p>Pairlist is geen dienst waarvoor je je aanmeldt. Jullie lijsten staan op een eigen server, en die stelt één persoon één keer in:</p>
 <ul><li><b>Bij Cloudflare:</b> met twee gratis accounts, in de browser, zonder terminal.</li><li><b>Op je eigen server:</b> met Docker, als je er al een hebt.</li></ul>
-<p>Daarna stuur je iedereen een code, kiest iedereen een naam en wachtwoord en deel je een project. {hosting}Beide manieren stap voor stap (in het Engels){/}.</p>`,
+<p>Daarna stuur je iedereen een code, kiest iedereen een naam en wachtwoord en deel je een project. {hosting}Beide manieren stap voor stap{/}.</p>`,
 		},
 		{
 			title: "Veelgestelde vragen",

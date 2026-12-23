@@ -1,13 +1,13 @@
 ---
 import home from "../text/home";
-import { foreign, to, type Lang } from "../routes";
+import { to, type Lang } from "../routes";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = home[lang].setup;
 const targets = [
 	{ href: to("android", lang) + "#install" },
-	{ href: to("hosting", lang) + "#cloudflare", hreflang: foreign("hosting", lang) },
-	{ href: to("hosting", lang) + "#docker", hreflang: foreign("hosting", lang) },
+	{ href: to("hosting", lang) + "#cloudflare" },
+	{ href: to("hosting", lang) + "#docker" },
 ];
 ---
 

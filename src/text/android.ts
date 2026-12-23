@@ -107,7 +107,7 @@ const fr: typeof en = {
 		{
 			title: "Des rappels selon l’heure ou le lieu",
 			html: `<p>Indiquez une heure dans la tâche pour créer un rappel. Il sonne à l’heure, comme un réveil, et vous pouvez terminer ou planifier la tâche, ou reporter le rappel depuis la notification.</p>
-<p>Vous pouvez aussi choisir un lieu : l’application vous prévient quand vous y arrivez ou quand vous en partez. Votre téléphone détecte lui-même vos arrivées et vos départs. Votre position n’est jamais envoyée au serveur Pairlist. Il faut les services Google Play et un accès permanent à votre position. {places}Comment fonctionnent ces rappels et pourquoi certains n’arrivent pas (en anglais){/}.</p>`,
+<p>Vous pouvez aussi choisir un lieu : l’application vous prévient quand vous y arrivez ou quand vous en partez. Votre téléphone détecte lui-même vos arrivées et vos départs. Votre position n’est jamais envoyée au serveur Pairlist. Il faut les services Google Play et un accès permanent à votre position. {places}Comment fonctionnent ces rappels et pourquoi certains n’arrivent pas{/}.</p>`,
 		},
 		{
 			title: "Widgets et ajout rapide",
@@ -153,7 +153,7 @@ const es: typeof en = {
 		{
 			title: "Recordatorios a una hora o en un lugar",
 			html: `<p>Si indicas una hora en la tarea, se crea un recordatorio. Suena puntual, como un despertador, y desde la notificación puedes completar, programar o posponer la tarea.</p>
-<p>También puedes elegir un lugar: la app te avisa cuando llegas o cuando te vas. Lo comprueba el propio teléfono y tu posición nunca se envía al servidor de Pairlist. Necesita los servicios de Google Play y acceso permanente a tu ubicación. {places}Cómo funcionan estos recordatorios y por qué a veces no llegan (en inglés){/}.</p>`,
+<p>También puedes elegir un lugar: la app te avisa cuando llegas o cuando te vas. Lo comprueba el propio teléfono y tu posición nunca se envía al servidor de Pairlist. Necesita los servicios de Google Play y acceso permanente a tu ubicación. {places}Cómo funcionan estos recordatorios y por qué a veces no llegan{/}.</p>`,
 		},
 		{
 			title: "Widgets y entrada rápida",
@@ -194,7 +194,7 @@ const it: typeof en = {
 		{
 			title: "Promemoria in base all’ora o al luogo",
 			html: `<p>Scrivi “Chiamare Luca domani alle 15” e il promemoria è pronto. Suona puntuale, come una sveglia, e dalla notifica puoi completare, pianificare o posticipare l’attività. I promemoria possono ripetersi ogni giorno, ogni settimana o l’ultimo venerdì del mese.</p>
-<p>Puoi anche scegliere un luogo: l’app ti avvisa quando arrivi o quando te ne vai. Il controllo avviene sul telefono. La tua posizione non viene mai inviata al server di Pairlist. Servono Google Play Services e l’accesso continuo alla posizione. {places}Come funzionano questi promemoria (in inglese){/}.</p>`,
+<p>Puoi anche scegliere un luogo: l’app ti avvisa quando arrivi o quando te ne vai. Il controllo avviene sul telefono. La tua posizione non viene mai inviata al server di Pairlist. Servono Google Play Services e l’accesso continuo alla posizione. {places}Come funzionano questi promemoria{/}.</p>`,
 		},
 		{
 			title: "Funziona senza account e senza server",
@@ -245,7 +245,7 @@ const nl: typeof en = {
 		{
 			title: "Herinneringen op basis van tijd of locatie",
 			html: `<p>Geef je een taak een tijdstip, dan stelt Pairlist een herinnering in. Die gaat op tijd af, als een wekker, en in de melding kun je de taak direct voltooien, plannen of uitstellen.</p>
-<p>Of kies een locatie: de app herinnert je eraan als je daar aankomt of vertrekt. Je telefoon controleert dat zelf. Je locatie wordt nooit naar de Pairlist-server gestuurd. Je hebt er Google Play-services voor nodig en moet de app altijd toegang geven tot je locatie. {places}Hoe deze herinneringen werken en waarom je ze soms niet krijgt (in het Engels){/}.</p>`,
+<p>Of kies een locatie: de app herinnert je eraan als je daar aankomt of vertrekt. Je telefoon controleert dat zelf. Je locatie wordt nooit naar de Pairlist-server gestuurd. Je hebt er Google Play-services voor nodig en moet de app altijd toegang geven tot je locatie. {places}Hoe deze herinneringen werken en waarom je ze soms niet krijgt{/}.</p>`,
 		},
 		{
 			title: "Widgets en snel toevoegen",

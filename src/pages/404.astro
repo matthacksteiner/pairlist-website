@@ -1,34 +1,12 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import Top from "../components/Top.astro";
-import Footer from "../components/Footer.astro";
-import { to } from "../routes";
+import { env } from "cloudflare:workers";
+import { languages } from "../routes";
+
+// Runs on the server, because only the address tells which language the visitor was reading.
+export const prerender = false;
+
+const prefix = Astro.url.pathname.split("/")[1];
+const lang = prefix in languages ? prefix : "en";
+const { body } = await env.ASSETS.fetch(new URL(`/${lang}/not-found/`, Astro.url));
+return new Response(body, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
 ---
-
-<Layout title="Page not found | Pairlist">
-	<Header lang="en" />
-	<main id="content">
-		<Top title="Nothing on this list." lead="This page does not exist, or it has moved.">
-			<div>
-				<a class="button" href={to("home", "en")}>
-					Go to the start page <svg aria-hidden="true"><use href="#arrow"></use></svg>
-				</a>
-				<a href={to("docs", "en")}>Documentation</a>
-				<a href={to("demo", "en")}>Demo</a>
-			</div>
-		</Top>
-	</main>
-	<Footer lang="en" />
-</Layout>
-
-<style>
-	div {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 1rem 1.75rem;
-		margin-top: 1.875rem;
-		font-weight: 650;
-	}
-</style>

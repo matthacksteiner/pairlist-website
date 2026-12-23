@@ -1,4 +1,4 @@
-import { foreign, routes, to, type Lang, type Page } from "./routes";
+import { routes, to, type Lang, type Page } from "./routes";
 import { releases, repository } from "./release";
 
 const external: Record<string, string> = {
@@ -16,7 +16,6 @@ export function links(html: string, lang: Lang) {
 		if (external[name]) return `<a href="${external[name]}">${label}</a>`;
 		const page = short[name] ?? (name as Page);
 		if (!(page in routes)) throw new Error("Unknown link in a text: " + name);
-		const hreflang = foreign(page, lang);
-		return `<a href="${to(page, lang)}"${hreflang ? ` hreflang="${hreflang}"` : ""}>${label}</a>`;
+		return `<a href="${to(page, lang)}">${label}</a>`;
 	});
 }

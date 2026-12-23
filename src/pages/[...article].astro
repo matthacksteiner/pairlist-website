@@ -53,7 +53,7 @@ const text = (texts[page] as Partial<Record<Lang, Text>>)[lang]!;
 			) : page === "android" ? (
 				<Top title={text.h1} lead={text.lead}>
 					<Download lang={lang} />
-					<PhoneArt slot="art" name="android" alt={text.image} />
+					<PhoneArt slot="art" name={`android-${lang}`} alt={text.image} />
 				</Top>
 			) : page === "places" ? (
 				<Top title={text.h1} lead={text.lead}>

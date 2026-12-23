@@ -1,0 +1,43 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Top from "../components/Top.astro";
+import Footer from "../components/Footer.astro";
+import common from "../text/common";
+import missing from "../text/missing";
+import { languages, to, type Lang } from "../routes";
+
+// What 404.astro shows for addresses that do not exist, in each language.
+export const getStaticPaths = () =>
+	(Object.keys(languages) as Lang[]).map((lang) => ({ params: { missing: lang + "/not-found" }, props: { lang } }));
+
+const { lang } = Astro.props as { lang: Lang };
+const t = missing[lang];
+---
+
+<Layout lang={lang} title={t.title}>
+	<Header lang={lang} />
+	<main id="content">
+		<Top title={t.h1} lead={t.lead}>
+			<div>
+				<a class="button" href={to("home", lang)}>
+					{t.home} <svg aria-hidden="true"><use href="#arrow"></use></svg>
+				</a>
+				<a href={to("docs", lang)}>{common[lang].footer.docs}</a>
+				<a href={to("demo", lang)}>{common[lang].nav.demo}</a>
+			</div>
+		</Top>
+	</main>
+	<Footer lang={lang} />
+</Layout>
+
+<style>
+	div {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.75rem;
+		margin-top: 1.875rem;
+		font-weight: 650;
+	}
+</style>

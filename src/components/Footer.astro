@@ -1,11 +1,11 @@
 ---
-import { foreign, languages, routes, to, type Lang, type Page } from "../routes";
+import { languages, to, type Lang, type Page } from "../routes";
 import { release, releases, repository } from "../release";
 import common from "../text/common";
 
 const { page, lang } = Astro.props as { page?: Page; lang: Lang };
 const t = common[lang];
-const internal = (target: Page, label: string) => ({ label, href: to(target, lang), hreflang: foreign(target, lang) });
+const internal = (target: Page, label: string) => ({ label, href: to(target, lang) });
 const columns = [
 	{
 		title: t.footer.product,
@@ -13,7 +13,7 @@ const columns = [
 			internal("home", t.footer.home),
 			internal("shared", t.nav.shared),
 			internal("android", t.nav.android),
-			internal("hosting", t.nav.hosting + (foreign("hosting", lang) ? t.inEnglish : "")),
+			internal("hosting", t.nav.hosting),
 			internal("demo", t.nav.demo),
 		],
 	},
@@ -38,7 +38,7 @@ const columns = [
 		],
 	},
 ];
-const version = (code: Lang) => (page && code in routes[page] ? to(page, code) : routes.home[code]);
+const version = (code: Lang) => to(page ?? "home", code);
 const [before, after] = t.release.split("{date}");
 ---
 

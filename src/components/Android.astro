@@ -12,12 +12,13 @@ const t = home[lang].android;
 	<div class="text">
 		<h2><small>{t.topic}</small> {t.title}</h2>
 		<p set:html={t.body} />
-		<Download lang={lang} />
-		<a class="all" href={to("android", lang)}>{t.more} →</a>
+		<Download lang={lang}>
+			<a class="all" href={to("android", lang)}>{t.more} →</a>
+		</Download>
 		<p class="ios" set:html={t.ios} />
 	</div>
 	<div class="phone">
-		<Screen name="android" alt={t.alt} sizes="(max-width: 53.125rem) 210px, 320px" />
+		<Screen name={`android-${lang}`} alt={t.alt} sizes="(max-width: 53.125rem) 210px, 320px" />
 	</div>
 </section>
 
@@ -35,8 +36,6 @@ const t = home[lang].android;
 	}
 
 	.all {
-		display: inline-block;
-		margin-top: 1.5rem;
 		font-weight: 650;
 	}
 

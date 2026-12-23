@@ -34,7 +34,7 @@ const sizes = "(max-width: 43.75rem) 225px, 310px";
 		</div>
 	</div>
 	<div class="preview">
-		<Screen name="lemon-light" alt={alt("Lemon", t.light)} sizes={sizes} />
+		<Screen name={`lemon-light-${lang}`} alt={alt("Lemon", t.light)} sizes={sizes} />
 		{
 			themes.flatMap((name) =>
 				modes.map(([mode, label]) => {
@@ -42,7 +42,7 @@ const sizes = "(max-width: 43.75rem) 225px, 310px";
 					if (key === "lemon-light") return null;
 					return (
 						<template id={key}>
-							<Screen name={key} alt={alt(name, label)} sizes={sizes} />
+							<Screen name={`${key}-${lang}`} alt={alt(name, label)} sizes={sizes} />
 						</template>
 					);
 				}),

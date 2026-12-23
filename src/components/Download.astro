@@ -3,6 +3,7 @@ import common from "../text/common";
 import { apk, release } from "../release";
 import type { Lang } from "../routes";
 
+// The slot takes a link beside the button.
 const { lang } = Astro.props as { lang: Lang };
 const t = common[lang];
 const locale = lang === "en" ? "en-GB" : lang;
@@ -15,6 +16,7 @@ const details =
 
 <div>
 	<a class="button" href={apk}>{t.getApk} <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+	<slot />
 	{details && <span>{details}</span>}
 </div>
 
@@ -32,6 +34,7 @@ const details =
 	}
 
 	span {
+		flex-basis: 100%;
 		color: var(--muted);
 		font-size: 0.9375rem;
 	}

@@ -1,6 +1,6 @@
 ---
 import home from "../text/home";
-import { foreign, to, type Lang } from "../routes";
+import { to, type Lang } from "../routes";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = home[lang].more;
@@ -15,14 +15,12 @@ const t = home[lang].more;
 					<summary>{title}</summary>
 					<p>{body}</p>
 					{i === 3 && (
-						<a href={to("import", lang)} hreflang={foreign("import", lang)}>
-							{t.importLink} →
-						</a>
+						<a href={to("import", lang)}>{t.importLink} →</a>
 					)}
 				</details>
 			))
 		}
-		<a class="guide" href={to("user-guide", lang)} hreflang={foreign("user-guide", lang)}>{t.guide} →</a>
+		<a class="guide" href={to("user-guide", lang)}>{t.guide} →</a>
 	</div>
 </section>
 

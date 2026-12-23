@@ -28,7 +28,7 @@ const noindex = !page || hidden.includes(page);
 		{noindex && <meta name="robots" content="noindex" />}
 		{canonical && <link rel="canonical" href={canonical} />}
 		{
-			versions.length > 1 && !noindex && (
+			!noindex && (
 				<>
 					{versions.map(([code, path]) => (
 						<link rel="alternate" hreflang={code} href={absolute(path)} />
@@ -44,7 +44,7 @@ const noindex = !page || hidden.includes(page);
 		<meta property="og:locale" content={lang} />
 		{canonical && <meta property="og:url" content={canonical} />}
 		<meta property="og:image" content={social} />
-		<meta property="og:image:alt" content="Pairlist on desktop and mobile" />
+		<meta property="og:image:alt" content={common[lang].preview} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="theme-color" content="#fbfaf5" />
 		{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}

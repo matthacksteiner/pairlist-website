@@ -1,0 +1,115 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Top from "../components/Top.astro";
+import Footer from "../components/Footer.astro";
+import texts from "../text/docs";
+import { docs } from "../docs";
+import { repository } from "../release";
+import { paths, to, type Lang } from "../routes";
+
+export const getStaticPaths = () => paths("docs", ["docs"]);
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+const files = { architecture: "docs/architecture.md", offline: "docs/offline.md", android: "docs/android.md", contributing: "CONTRIBUTING.md" };
+---
+
+<Layout page="docs" lang={lang} title={t.title} description={t.description}>
+	<Header page="docs" lang={lang} />
+	<main id="content">
+		<Top title={t.h1} lead={t.lead} />
+		<ul class="pages">
+			{
+				docs.map((doc) => (
+					<li>
+						<h2><a href={to(doc, lang)}>{t.pages[doc].name}</a></h2>
+						<p>{t.pages[doc].description}</p>
+					</li>
+				))
+			}
+		</ul>
+		<section>
+			<h2>{t.developers}</h2>
+			<ul>
+				{
+					(Object.keys(files) as (keyof typeof files)[]).map((file) => (
+						<li>
+							<a href={`${repository}/blob/main/${files[file]}`} hreflang="en">{t.code[file][0]}</a> {t.code[file][1]}
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</main>
+	<Footer page="docs" lang={lang} />
+</Layout>
+
+<style>
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.pages {
+		padding: 0 var(--pad);
+	}
+
+	.pages li {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 0.5rem clamp(2rem, 6vw, 6rem);
+		padding: 2rem 0;
+		border-top: 0.0625rem solid #12172626;
+	}
+
+	h2 {
+		font-size: clamp(1.75rem, 2.9vw, 3rem);
+		letter-spacing: -0.04em;
+	}
+
+	h2 a {
+		text-decoration: none;
+	}
+
+	/* The whole row leads to the page. */
+	h2 a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	li p {
+		margin: 0;
+	}
+
+	section {
+		margin: 0 var(--pad) 3rem;
+		padding: 3rem 0;
+		border-top: 0.0625rem solid #12172626;
+	}
+
+	section h2 {
+		font-size: 1.375rem;
+	}
+
+	section ul {
+		display: grid;
+		gap: 0.5rem;
+		margin-top: 1rem;
+		color: var(--muted);
+	}
+
+	section a {
+		color: var(--ink);
+		font-weight: 650;
+	}
+
+	@media (max-width: 53.125rem) {
+		.pages li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

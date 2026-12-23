@@ -1,5 +1,5 @@
 ---
-import { foreign, languages, routes, to, type Lang, type Page } from "../routes";
+import { languages, to, type Lang, type Page } from "../routes";
 import { repository } from "../release";
 import common from "../text/common";
 
@@ -11,8 +11,7 @@ const links: [Page, string][] = [
 	["hosting", t.nav.hosting],
 	["demo", t.nav.demo],
 ];
-// A language this page does not exist in leads to the homepage in that language.
-const version = (code: Lang) => (page && code in routes[page] ? to(page, code) : routes.home[code]);
+const version = (code: Lang) => to(page ?? "home", code);
 ---
 
 <header>
@@ -20,12 +19,7 @@ const version = (code: Lang) => (page && code in routes[page] ? to(page, code) :
 	<nav>
 		{
 			links.map(([target, label]) => (
-				<a
-					class={target}
-					href={to(target, lang)}
-					hreflang={foreign(target, lang)}
-					aria-current={target === page ? "page" : undefined}
-				>
+				<a class={target} href={to(target, lang)} aria-current={target === page ? "page" : undefined}>
 					{label}
 				</a>
 			))
