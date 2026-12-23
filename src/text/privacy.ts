@@ -2,9 +2,9 @@
 const en = {
 	title: "Privacy: what this website and Pairlist store | Pairlist",
 	description:
-		"This website sets no cookies and has no analytics. Your tasks stay on your phone, your server or in your Cloudflare account. The details in plain words.",
+		"This website sets no cookies and has no analytics. Your tasks stay on your phone, your server or in your Cloudflare account. The details in plain English.",
 	h1: "Privacy",
-	lead: "This website sets no cookies and counts no visitors. Your tasks never reach the makers of Pairlist.",
+	lead: "This website sets no cookies and does not count visitors. Your tasks never reach the makers of Pairlist.",
 	sections: [
 		{
 			title: "This website",
@@ -13,12 +13,12 @@ const en = {
 		},
 		{
 			title: "The demo",
-			html: `<p>The demo runs entirely in your browser. What you type is kept in the memory of the tab and in its session storage, and is not sent anywhere. Reloading starts over; closing the tab removes everything. If you enter a speech service there, recordings go to that service.</p>`,
+			html: `<p>The demo runs entirely in your browser. What you type is kept in the memory of the tab and in its session storage, and is not sent anywhere. Reloading the page resets the demo; closing the tab removes everything. If you set up a speech service in the demo, recordings go to that service.</p>`,
 		},
 		{
 			title: "The app on your phone",
-			html: `<p>Without a server, your tasks are stored on the phone. If Android backup is on, Android can save them to your Google account. The app contacts others only for these things:</p>
-<ul><li><b>GitHub</b>, at most once a day, to look for a new version. You can turn it off.</li><li><b>Google Play services</b>, if you set reminders at places. Your position is not sent to the Pairlist server.</li><li><b>Android’s address search</b>, usually Google’s, when you search for a place.</li><li><b>Your speech service</b>, if you set one up for voice input.</li></ul>`,
+			html: `<p>Without a server, your tasks are stored on the phone. If Android backup is on, Android can save them to your Google account. The app contacts external services only in the following cases:</p>
+<ul><li><b>GitHub</b>, at most once a day, to look for a new version. You can turn it off.</li><li><b>Google Play services</b>, if you set location reminders. Your position is not sent to the Pairlist server.</li><li><b>Android’s address search</b>, usually Google’s, when you search for a place.</li><li><b>Your speech service</b>, if you set one up for voice input.</li></ul>`,
 		},
 		{
 			title: "A Pairlist server",
@@ -26,8 +26,8 @@ const en = {
 		},
 		{
 			title: "Who is responsible, and your rights",
-			html: `<p>Responsible for this website is Matthias Hacksteiner, address and email are in the {imprint}imprint{/}. The basis for processing the connection data is the legitimate interest in delivering the site and keeping it secure (Art. 6(1)(f) GDPR).</p>
-<p>You can ask for access to your data, for correction, deletion or restriction, and object to the processing. You can also complain to a data protection authority, in Austria the <a href="https://www.dsb.gv.at/">Datenschutzbehörde</a>.</p>`,
+			html: `<p>Matthias Hacksteiner is responsible for this website. The postal and email addresses are in the {imprint}imprint{/}. The basis for processing the connection data is the legitimate interest in delivering the site and keeping it secure (Art. 6(1)(f) GDPR).</p>
+<p>You can ask to access, correct or delete your data, request that its processing be restricted, or object to its processing. You can also complain to a data protection authority. In Austria, this is the <a href="https://www.dsb.gv.at/">Datenschutzbehörde</a>.</p>`,
 		},
 	],
 };
@@ -37,12 +37,12 @@ const de: typeof en = {
 	description:
 		"Diese Website setzt keine Cookies und zählt keine Besuche. Deine Aufgaben bleiben auf deinem Handy, deinem Server oder in deinem Cloudflare-Konto.",
 	h1: "Datenschutz",
-	lead: "Diese Website setzt keine Cookies und zählt keine Besuche. Deine Aufgaben erreichen die Entwickler von Pairlist nie.",
+	lead: "Diese Website setzt keine Cookies und zählt keine Besuche. Deine Aufgaben bekommt der Entwickler von Pairlist nie zu sehen.",
 	sections: [
 		{
 			title: "Diese Website",
 			html: `<p>pairlist.app liegt bei Cloudflare. Rufst du eine Seite auf, verarbeitet Cloudflare deine IP-Adresse, die Adresse der Seite und Angaben zu deinem Browser, um die Seite auszuliefern und Angriffe abzuwehren. Das ist technisch notwendig. <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a></p>
-<p>Es gibt keine Statistik, keine Werbung und keine eingebetteten Inhalte anderer Firmen. Schriften und Bilder kommen von dieser Website. Links zu GitHub und Cloudflare führen auf deren Seiten, dort gelten deren Regeln.</p>`,
+<p>Statistik und Werbung gibt es hier nicht, und auch Inhalte anderer Firmen sind nicht eingebettet. Schriften und Bilder kommen von dieser Website. Links zu GitHub und Cloudflare führen auf andere Websites, und dort gelten deren Regeln.</p>`,
 		},
 		{
 			title: "Die Demo",
@@ -50,7 +50,7 @@ const de: typeof en = {
 		},
 		{
 			title: "Die App auf deinem Handy",
-			html: `<p>Ohne Server liegen deine Aufgaben auf dem Handy. Ist das Android-Backup eingeschaltet, kann Android sie in deinem Google-Konto sichern. Mit anderen Diensten spricht die App nur in diesen Fällen:</p>
+			html: `<p>Ohne Server liegen deine Aufgaben auf dem Handy. Ist das Android-Backup eingeschaltet, kann Android sie in deinem Google-Konto sichern. Verbindungen zu anderen Diensten baut die App nur in diesen Fällen auf:</p>
 <ul><li><b>GitHub</b>, höchstens einmal am Tag, um nach einer neuen Version zu suchen. Das lässt sich abschalten.</li><li><b>Google-Play-Dienste</b>, wenn du Erinnerungen an Orten einrichtest. Deine Position geht nicht an den Pairlist-Server.</li><li><b>Die Adresssuche von Android</b>, meist von Google, wenn du einen Ort suchst.</li><li><b>Dein Sprachdienst</b>, falls du einen für die Spracheingabe einrichtest.</li></ul>`,
 		},
 		{

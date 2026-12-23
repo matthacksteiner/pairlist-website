@@ -9,31 +9,31 @@ const en = {
 	sections: [
 		{
 			title: "Works without an account or a server",
-			html: `<p>Tasks, projects, subtasks, repetitions, the calendar, filters, reminders, comments and attachments all work on the phone alone. There are no ads and no paid version.</p>
+			html: `<p>Tasks, projects, subtasks, recurring tasks, the calendar, filters, reminders, comments and attachments all work on the phone alone. There are no ads and no paid version.</p>
 <p>Sharing lists and syncing with other devices need a server. You can {shared}connect one later{/}; tasks you created before stay on the phone.</p>`,
 		},
 		{
 			title: "Reminders at a time or a place",
-			html: `<p>A time in the task sets a reminder. It rings like an alarm clock, on time, and offers Complete, Schedule and Snooze right in the notification.</p>
-<p>Or pick a place: the app reminds you when you arrive there or leave. Your phone checks this itself, your position is never sent to the Pairlist server. It needs Google Play services and access to your location all the time. {places}How place reminders work, and why some do not arrive{/}.</p>`,
+			html: `<p>Adding a time to a task sets a reminder. It rings like an alarm clock, on time, and offers Complete, Schedule and Snooze right in the notification.</p>
+<p>Or pick a place: the app reminds you when you arrive there or leave. Your phone checks this itself. Your location is never sent to the Pairlist server. Location reminders need Google Play services and access to your location all the time. {places}How location reminders work and why some do not arrive{/}.</p>`,
 		},
 		{
-			title: "Widgets and a quick way in",
+			title: "Widgets and quick task entry",
 			html: `<ul><li>The list widget shows your next tasks on the home screen.</li><li>The small widget is a button for a new task.</li><li>Share a link or text from any app to Pairlist and it becomes a task.</li></ul>`,
 		},
 		{
-			title: "Speak your tasks",
-			html: `<p>Hold the plus button and say everything at once. Pairlist writes one line per task, with date and priority, and adds nothing before you have checked it. For this you enter the API key of a speech service once. The app has no speech service of its own.</p>`,
+			title: "Add tasks by voice",
+			html: `<p>Hold the plus button and say everything at once. Pairlist writes one line per task, with a date and priority, and adds nothing before you have checked it. To set this up, enter your speech service’s API key once. The app has no speech service of its own.</p>`,
 		},
 		{
 			id: "install",
 			title: "Install it in five steps",
-			html: `<ol><li>Download the APK with the button above.</li><li>Open the file. Android asks whether your browser may install apps: allow it.</li><li>Open Pairlist and swipe through or skip the introduction.</li><li>Choose <b>Only on this phone</b>. If someone in your household already runs a server, choose <b>With my server</b> and enter its address.</li><li>Allow notifications, so reminders reach you.</li></ol>
+			html: `<ol><li>Download the APK with the button above.</li><li>Open the file. Android asks whether your browser may install apps: allow it.</li><li>Open Pairlist and swipe through or skip the introduction.</li><li>Choose <b>Only on this phone</b>. If someone in your household already runs a server, choose <b>With my server</b> and enter its address.</li><li>Allow notifications so reminders reach you.</li></ol>
 <p>Pairlist is not on Google Play. The app looks for new versions on GitHub once a day and installs one when you tap Update. {releases}All versions and what changed{/}.</p>`,
 		},
 		{
-			title: "Backup and a new phone",
-			html: `<p>If Android backup is on, your tasks move to a new phone with it, up to 25 MiB. You can also save everything to a file under <b>Lists → Settings → Export data</b>, attachments included, and import it on another phone.</p>
+			title: "Backups and moving to a new phone",
+			html: `<p>If Android backup is on, you can transfer up to 25 MiB of task data to a new phone. You can also save everything to a file under <b>Lists → Settings → Export data</b>, attachments included, and import it on another phone.</p>
 <p>Do not uninstall the app before you have a backup: tasks that exist only on the phone would be gone.</p>`,
 		},
 	],
@@ -55,8 +55,8 @@ const de: typeof en = {
 		},
 		{
 			title: "Erinnerungen nach Uhrzeit oder Ort",
-			html: `<p>Eine Uhrzeit in der Aufgabe setzt eine Erinnerung. Sie klingelt pünktlich wie ein Wecker, und du kannst sie direkt in der Benachrichtigung erledigen, planen oder schlummern lassen.</p>
-<p>Oder du wählst einen Ort: Die App erinnert dich, wenn du dort ankommst oder ihn verlässt. Das prüft dein Handy selbst, deine Position geht nie an den Pairlist-Server. Dafür brauchst du Google-Play-Dienste und musst den Standort dauerhaft freigeben. {places}So funktionieren Orts-Erinnerungen, und darum kommen manche nicht an{/}.</p>`,
+			html: `<p>Steht in der Aufgabe eine Uhrzeit, erinnert dich die App daran. Das Handy klingelt pünktlich wie ein Wecker, und in der Benachrichtigung kannst du die Aufgabe gleich erledigen, planen oder schlummern lassen.</p>
+<p>Oder du wählst einen Ort: Die App erinnert dich, wenn du dort ankommst oder ihn verlässt. Das prüft dein Handy selbst, deine Position geht nie an den Pairlist-Server. Dafür brauchst du Google-Play-Dienste und musst den Standort dauerhaft freigeben. {places}So funktionieren Standort-Erinnerungen, und darum kommen manche nicht an{/}.</p>`,
 		},
 		{
 			title: "Widgets und schnelle Eingabe",
@@ -64,7 +64,7 @@ const de: typeof en = {
 		},
 		{
 			title: "Aufgaben einsprechen",
-			html: `<p>Halte den Plus-Button und sag alles auf einmal. Pairlist schreibt pro Aufgabe eine Zeile, mit Datum und Priorität, und speichert erst, wenn du sie geprüft hast. Dafür trägst du einmal den API-Key eines Sprachdienstes ein. Einen eigenen Sprachdienst hat die App nicht.</p>`,
+			html: `<p>Halte den Plus-Button gedrückt und sag alles auf einmal. Pairlist schreibt pro Aufgabe eine Zeile, mit Datum und Priorität, und speichert erst, wenn du sie geprüft hast. Dafür trägst du einmal den API-Key eines Sprachdienstes ein. Einen eigenen Sprachdienst hat die App nicht.</p>`,
 		},
 		{
 			id: "install",
@@ -74,7 +74,7 @@ const de: typeof en = {
 		},
 		{
 			title: "Backup und neues Handy",
-			html: `<p>Ist das Android-Backup eingeschaltet, ziehen deine Aufgaben auf ein neues Handy mit um, bis 25 MiB. Unter <b>Listen → Einstellungen → Daten exportieren</b> speicherst du außerdem alles samt Anhängen in eine Datei und importierst sie auf einem anderen Handy.</p>
+			html: `<p>Ist das Android-Backup eingeschaltet, ziehen deine Aufgaben auf ein neues Handy mit um (bis 25 MiB). Unter <b>Listen → Einstellungen → Daten exportieren</b> speicherst du außerdem alles samt Anhängen in eine Datei und importierst sie auf einem anderen Handy.</p>
 <p>Deinstalliere die App nicht, bevor du ein Backup hast: Aufgaben, die nur auf dem Handy liegen, wären dann weg.</p>`,
 		},
 	],
@@ -86,18 +86,18 @@ const fr: typeof en = {
 	description:
 		"Tâches, widgets, saisie vocale et rappels à l’arrivée dans un lieu. Tout reste sur votre téléphone, sans compte, ou sur votre propre serveur.",
 	h1: "Une to-do list Android, sans créer de compte",
-	lead: "Installez-la, choisissez « Seulement sur ce téléphone » et commencez. Vos tâches restent sur votre téléphone. Envie de partager des listes plus tard ? Connectez l’application à votre propre serveur.",
+	lead: "Installez-la, choisissez « Seulement sur ce téléphone » et saisissez votre première tâche. Vos tâches restent sur votre téléphone. Envie de partager des listes plus tard ? Connectez l’application à votre propre serveur.",
 	image: "Les tâches du jour dans l’application Android de Pairlist en mode sombre",
 	sections: [
 		{
 			title: "Fonctionne sans compte ni serveur",
 			html: `<p>Tâches, projets, sous-tâches, répétitions, calendrier, filtres, rappels, commentaires et pièces jointes fonctionnent sur le téléphone seul. Il n’y a ni publicité ni version payante.</p>
-<p>Pour partager des listes ou synchroniser d’autres appareils, il faut un serveur. Vous pouvez {shared}en connecter un plus tard{/}. Les tâches créées avant restent sur le téléphone.</p>`,
+<p>Pour partager des listes ou synchroniser vos tâches avec d’autres appareils, il faut un serveur. Vous pouvez {shared}en connecter un plus tard{/}. Les tâches créées avant restent sur le téléphone.</p>`,
 		},
 		{
 			title: "Des rappels selon l’heure ou le lieu",
-			html: `<p>Une heure dans la tâche crée un rappel. Il sonne à l’heure, comme un réveil, et vous pouvez terminer, planifier ou reporter la tâche depuis la notification.</p>
-<p>Vous pouvez aussi choisir un lieu : l’application vous prévient quand vous y arrivez ou quand vous en partez. Le téléphone le vérifie lui-même, votre position n’est jamais envoyée au serveur Pairlist. Il faut les services Google Play et un accès permanent à votre position. {places}Comment marchent ces rappels (en anglais){/}.</p>`,
+			html: `<p>Indiquez une heure dans la tâche pour créer un rappel. Il sonne à l’heure, comme un réveil, et vous pouvez terminer ou planifier la tâche, ou reporter le rappel depuis la notification.</p>
+<p>Vous pouvez aussi choisir un lieu : l’application vous prévient quand vous y arrivez ou quand vous en partez. Votre téléphone détecte lui-même vos arrivées et vos départs. Votre position n’est jamais envoyée au serveur Pairlist. Il faut les services Google Play et un accès permanent à votre position. {places}Comment fonctionnent ces rappels et pourquoi certains n’arrivent pas (en anglais){/}.</p>`,
 		},
 		{
 			title: "Widgets et ajout rapide",
@@ -105,13 +105,13 @@ const fr: typeof en = {
 		},
 		{
 			title: "Dictez vos tâches",
-			html: `<p>Maintenez le bouton plus et dites tout d’un coup. Pairlist écrit une ligne par tâche, avec la date et la priorité, et n’ajoute rien avant votre validation. Il suffit d’entrer une fois la clé API d’un service vocal. L’application n’a pas de service vocal à elle.</p>`,
+			html: `<p>Maintenez le bouton plus enfoncé et dictez toutes vos tâches d’un coup. Pairlist écrit une ligne par tâche, avec la date et la priorité, et n’ajoute rien avant votre validation. Il suffit d’entrer une fois la clé API d’un service vocal. L’application n’a pas de service vocal intégré.</p>`,
 		},
 		{
 			id: "install",
 			title: "Installation en cinq étapes",
-			html: `<ol><li>Téléchargez l’APK avec le bouton ci-dessus.</li><li>Ouvrez le fichier. Android demande si votre navigateur peut installer des applications : autorisez-le.</li><li>Ouvrez Pairlist et parcourez ou passez l’introduction.</li><li>Choisissez <b>Seulement sur ce téléphone</b>. Si quelqu’un chez vous gère déjà un serveur, choisissez <b>Avec mon serveur</b> et entrez son adresse.</li><li>Autorisez les notifications pour recevoir vos rappels.</li></ol>
-<p>Pairlist n’est pas sur Google Play. L’application cherche une nouvelle version sur GitHub une fois par jour et l’installe quand vous le demandez. {releases}Toutes les versions (en anglais){/}.</p>`,
+			html: `<ol><li>Téléchargez l’APK avec le bouton ci-dessus.</li><li>Ouvrez le fichier. Android demande si votre navigateur peut installer des applications : autorisez-le.</li><li>Ouvrez Pairlist et faites défiler les écrans de présentation ou passez directement à la suite.</li><li>Choisissez <b>Seulement sur ce téléphone</b>. Si quelqu’un chez vous gère déjà un serveur, choisissez <b>Avec mon serveur</b> et entrez son adresse.</li><li>Autorisez les notifications pour recevoir vos rappels.</li></ol>
+<p>Pairlist n’est pas sur Google Play. L’application cherche une nouvelle version sur GitHub une fois par jour et l’installe quand vous le demandez. {releases}Toutes les versions et leurs nouveautés (en anglais){/}.</p>`,
 		},
 		{
 			title: "Sauvegarde et nouveau téléphone",
@@ -125,20 +125,20 @@ const fr: typeof en = {
 const es: typeof en = {
 	title: "App de tareas y recordatorios para Android | Pairlist",
 	description:
-		"Tareas, widgets, entrada por voz y recordatorios al llegar a un lugar. Todo se queda en tu teléfono, sin cuenta, o en tu propio servidor.",
+		"Tareas, widgets, entrada por voz y recordatorios al llegar a un lugar. Guarda todo en tu teléfono sin cuenta o conecta la app a tu propio servidor.",
 	h1: "Tareas y recordatorios en Android, sin cuenta",
-	lead: "Instálala, elige “Solo en este teléfono” y empieza a escribir. Tus tareas se quedan en el teléfono. ¿Quieres compartir listas más adelante? Conecta la app a tu propio servidor.",
+	lead: "Instálala, elige «Solo en este teléfono» y empieza a escribir. Tus tareas se quedan en el teléfono. ¿Quieres compartir listas más adelante? Conecta la app a tu propio servidor.",
 	image: "Las tareas de hoy en la app de Pairlist para Android en modo oscuro",
 	sections: [
 		{
 			title: "Funciona sin cuenta y sin servidor",
 			html: `<p>Tareas, proyectos, subtareas, repeticiones, calendario, filtros, recordatorios, comentarios y archivos adjuntos funcionan solo con el teléfono. No hay anuncios ni versión de pago.</p>
-<p>Para compartir listas o sincronizar otros dispositivos hace falta un servidor. Puedes {shared}conectar uno más tarde{/}. Las tareas que ya tenías se quedan en el teléfono.</p>`,
+<p>Para compartir listas o sincronizar con otros dispositivos hace falta un servidor. Puedes {shared}conectar uno más tarde{/}. Las tareas que ya tenías se quedan en el teléfono.</p>`,
 		},
 		{
-			title: "Recordatorios por hora o por lugar",
-			html: `<p>Si la tarea tiene una hora, tienes un recordatorio. Suena puntual, como un despertador, y desde la notificación puedes completar, programar o posponer la tarea.</p>
-<p>También puedes elegir un lugar: la app te avisa cuando llegas o cuando te vas. Lo comprueba el propio teléfono y tu posición nunca se envía al servidor de Pairlist. Necesita los servicios de Google Play y acceso permanente a tu ubicación. {places}Cómo funcionan estos recordatorios (en inglés){/}.</p>`,
+			title: "Recordatorios a una hora o en un lugar",
+			html: `<p>Si indicas una hora en la tarea, se crea un recordatorio. Suena puntual, como un despertador, y desde la notificación puedes completar, programar o posponer la tarea.</p>
+<p>También puedes elegir un lugar: la app te avisa cuando llegas o cuando te vas. Lo comprueba el propio teléfono y tu posición nunca se envía al servidor de Pairlist. Necesita los servicios de Google Play y acceso permanente a tu ubicación. {places}Cómo funcionan estos recordatorios y por qué a veces no llegan (en inglés){/}.</p>`,
 		},
 		{
 			title: "Widgets y entrada rápida",
@@ -146,17 +146,17 @@ const es: typeof en = {
 		},
 		{
 			title: "Dicta tus tareas",
-			html: `<p>Mantén pulsado el botón de añadir y dilo todo de una vez. Pairlist escribe una línea por tarea, con fecha y prioridad, y no guarda nada hasta que lo revisas. Para ello introduces una vez la clave de API de un servicio de voz. La app no tiene un servicio de voz propio.</p>`,
+			html: `<p>Mantén pulsado el botón de añadir y dilo todo de una vez. Pairlist escribe una línea por tarea, con fecha y prioridad, y no guarda nada hasta que lo revisas. Para ello, solo tienes que introducir una vez la clave de API de un servicio de voz. La app no tiene un servicio de voz propio.</p>`,
 		},
 		{
 			id: "install",
 			title: "Instálala en cinco pasos",
-			html: `<ol><li>Descarga el APK con el botón de arriba.</li><li>Abre el archivo. Android pregunta si tu navegador puede instalar apps: permítelo.</li><li>Abre Pairlist y mira u omite la introducción.</li><li>Elige <b>Solo en este teléfono</b>. Si alguien de tu casa ya tiene un servidor, elige <b>Con mi servidor</b> e introduce su dirección.</li><li>Permite las notificaciones para recibir los recordatorios.</li></ol>
-<p>Pairlist no está en Google Play. La app busca versiones nuevas en GitHub una vez al día y las instala cuando se lo pides. {releases}Todas las versiones (en inglés){/}.</p>`,
+			html: `<ol><li>Descarga el APK con el botón de arriba.</li><li>Abre el archivo. Android pregunta si tu navegador puede instalar apps: permítelo.</li><li>Abre Pairlist y desliza para ver la introducción o sáltatela.</li><li>Elige <b>Solo en este teléfono</b>. Si alguien de tu casa ya tiene un servidor, elige <b>Con mi servidor</b> e introduce su dirección.</li><li>Permite las notificaciones para recibir los recordatorios.</li></ol>
+<p>Pairlist no está en Google Play. La app busca versiones nuevas en GitHub una vez al día y las instala cuando pulsas «Actualizar». {releases}Todas las versiones (en inglés){/}.</p>`,
 		},
 		{
 			title: "Copia de seguridad y teléfono nuevo",
-			html: `<p>Si la copia de seguridad de Android está activada, tus tareas pasan al teléfono nuevo, hasta 25 MiB. También puedes guardarlo todo en un archivo, adjuntos incluidos, en <b>Listas → Ajustes → Exportar datos</b> e importarlo en otro teléfono.</p>
+			html: `<p>Si la copia de seguridad de Android está activada, tus tareas pasan al teléfono nuevo (hasta 25 MiB). También puedes guardarlo todo en un archivo, adjuntos incluidos, en <b>Listas → Ajustes → Exportar datos</b> e importarlo en otro teléfono.</p>
 <p>No desinstales la app sin tener una copia: las tareas que solo están en el teléfono se perderían.</p>`,
 		},
 	],
@@ -166,20 +166,20 @@ const es: typeof en = {
 const it: typeof en = {
 	title: "App promemoria e to-do list per Android | Pairlist",
 	description:
-		"Promemoria per ora o luogo, widget, input vocale e liste di cose da fare. Tutto resta sul telefono, senza account, oppure sul tuo server.",
+		"Promemoria in base all’ora o al luogo, widget, input vocale e liste di cose da fare. Usa l’app sul telefono senza account o collegala al tuo server.",
 	h1: "Promemoria e to-do list su Android, senza account",
 	lead: "Installala, scegli “Solo su questo telefono” e comincia a scrivere. Le tue attività restano sul telefono. Vuoi condividere le liste più avanti? Collega l’app al tuo server.",
 	image: "Le attività di oggi nell’app Android di Pairlist in modalità scura",
 	sections: [
 		{
-			title: "Promemoria per ora o per luogo",
+			title: "Promemoria in base all’ora o al luogo",
 			html: `<p>Scrivi “Chiamare Luca domani alle 15” e il promemoria è pronto. Suona puntuale, come una sveglia, e dalla notifica puoi completare, pianificare o posticipare l’attività. I promemoria possono ripetersi ogni giorno, ogni settimana o l’ultimo venerdì del mese.</p>
-<p>Puoi anche scegliere un luogo: l’app ti avvisa quando arrivi o quando te ne vai. Lo controlla il telefono, la tua posizione non viene mai inviata al server di Pairlist. Servono Google Play Services e l’accesso continuo alla posizione. {places}Come funzionano questi promemoria (in inglese){/}.</p>`,
+<p>Puoi anche scegliere un luogo: l’app ti avvisa quando arrivi o quando te ne vai. Il controllo avviene sul telefono. La tua posizione non viene mai inviata al server di Pairlist. Servono Google Play Services e l’accesso continuo alla posizione. {places}Come funzionano questi promemoria (in inglese){/}.</p>`,
 		},
 		{
 			title: "Funziona senza account e senza server",
 			html: `<p>Attività, progetti, sottoattività, ripetizioni, calendario, filtri, promemoria, commenti e allegati funzionano con il solo telefono. Non ci sono pubblicità né versioni a pagamento.</p>
-<p>Per condividere le liste o sincronizzare altri dispositivi serve un server. Puoi {shared}collegarne uno più avanti{/}. Le attività create prima restano sul telefono.</p>`,
+<p>Per condividere le liste o sincronizzare le attività con altri dispositivi serve un server. Puoi {shared}collegarne uno più avanti{/}. Le attività create prima restano sul telefono.</p>`,
 		},
 		{
 			title: "Widget e inserimento rapido",
@@ -187,17 +187,17 @@ const it: typeof en = {
 		},
 		{
 			title: "Detta le cose da fare",
-			html: `<p>Tieni premuto il pulsante più e di’ tutto in una volta. Pairlist scrive una riga per ogni attività, con data e priorità, e non aggiunge nulla prima del tuo controllo. Per farlo inserisci una volta la chiave API di un servizio vocale. L’app non ne ha uno suo.</p>`,
+			html: `<p>Tieni premuto il pulsante più e di’ tutto in una volta. Pairlist scrive una riga per ogni attività, con data e priorità, e non aggiunge nulla finché non hai controllato tutto. Per farlo inserisci una volta la chiave API di un servizio vocale. L’app non ne ha uno suo.</p>`,
 		},
 		{
 			id: "install",
 			title: "Installazione in cinque passi",
-			html: `<ol><li>Scarica l’APK con il pulsante qui sopra.</li><li>Apri il file. Android chiede se il browser può installare app: consentilo.</li><li>Apri Pairlist e scorri o salta l’introduzione.</li><li>Scegli <b>Solo su questo telefono</b>. Se a casa qualcuno gestisce già un server, scegli <b>Con il mio server</b> e inserisci l’indirizzo.</li><li>Consenti le notifiche per ricevere i promemoria.</li></ol>
-<p>Pairlist non è su Google Play. L’app cerca nuove versioni su GitHub una volta al giorno e le installa quando lo chiedi. {releases}Tutte le versioni (in inglese){/}.</p>`,
+			html: `<ol><li>Scarica l’APK con il pulsante qui sopra.</li><li>Apri il file. Quando Android te lo chiede, autorizza il browser a installare app.</li><li>Apri Pairlist e scorri o salta l’introduzione.</li><li>Scegli <b>Solo su questo telefono</b>. Se a casa qualcuno gestisce già un server, scegli <b>Con il mio server</b> e inserisci l’indirizzo.</li><li>Consenti le notifiche per ricevere i promemoria.</li></ol>
+<p>Pairlist non è su Google Play. L’app cerca nuove versioni su GitHub una volta al giorno e le installa quando tocchi Aggiorna. {releases}Tutte le versioni (in inglese){/}.</p>`,
 		},
 		{
 			title: "Backup e nuovo telefono",
-			html: `<p>Se il backup di Android è attivo, le attività passano al nuovo telefono, fino a 25 MiB. Puoi anche salvare tutto in un file, allegati compresi, da <b>Elenchi → Impostazioni → Esporta dati</b> e importarlo su un altro telefono.</p>
+			html: `<p>Se il backup di Android è attivo, le attività vengono trasferite sul nuovo telefono, fino a un massimo di 25 MiB. Puoi anche salvare tutto in un file, allegati compresi, da <b>Elenchi → Impostazioni → Esporta dati</b> e importarlo su un altro telefono.</p>
 <p>Non disinstallare l’app prima di avere un backup: le attività che esistono solo sul telefono andrebbero perse.</p>`,
 		},
 	],
@@ -207,24 +207,24 @@ const it: typeof en = {
 const nl: typeof en = {
 	title: "Takenlijst-app voor Android zonder account | Pairlist",
 	description:
-		"Taken, widgets, spraakinvoer en herinneringen als je ergens aankomt. Alles blijft op je telefoon, zonder account, of op je eigen server.",
+		"Taken, widgets, spraakinvoer en herinneringen als je ergens aankomt. Bewaar alles zonder account op je telefoon of verbind de app met je eigen server.",
 	h1: "Je takenlijst op Android, zonder account",
 	lead: "Installeer de app, kies ‘Alleen op deze telefoon’ en begin met typen. Je taken blijven op je telefoon. Wil je later lijsten delen? Verbind de app dan met je eigen server.",
 	image: "De taken van vandaag in de Android-app van Pairlist in donkere modus",
 	sections: [
 		{
 			title: "Werkt zonder account en zonder server",
-			html: `<p>Taken, projecten, subtaken, herhalingen, agenda, filters, herinneringen, reacties en bijlagen werken op de telefoon alleen. Er zijn geen advertenties en er is geen betaalde versie.</p>
-<p>Voor het delen van lijsten en het synchroniseren met andere apparaten is een server nodig. Die kun je {shared}later verbinden{/}. Taken die je eerder hebt gemaakt, blijven op de telefoon.</p>`,
+			html: `<p>Taken, projecten, subtaken, herhalingen, agenda, filters, herinneringen, opmerkingen en bijlagen werken allemaal zonder server op je telefoon. Er zijn geen advertenties en er is geen betaalde versie.</p>
+<p>Voor het delen van lijsten en het synchroniseren met andere apparaten is een server nodig. Je kunt de app {shared}later met een server verbinden{/}. Taken die je eerder hebt gemaakt, blijven op de telefoon.</p>`,
 		},
 		{
-			title: "Herinneringen op tijd of locatie",
-			html: `<p>Een tijd in de taak zet een herinnering. Die gaat op tijd af, als een wekker, en in de melding kun je de taak direct voltooien, plannen of uitstellen.</p>
-<p>Of kies een locatie: de app herinnert je als je daar aankomt of vertrekt. Je telefoon controleert dat zelf, je positie gaat nooit naar de Pairlist-server. Je hebt er Google Play-services voor nodig en moet altijd toegang tot je locatie geven. {places}Hoe deze herinneringen werken (in het Engels){/}.</p>`,
+			title: "Herinneringen op basis van tijd of locatie",
+			html: `<p>Geef je een taak een tijdstip, dan stelt Pairlist een herinnering in. Die gaat op tijd af, als een wekker, en in de melding kun je de taak direct voltooien, plannen of uitstellen.</p>
+<p>Of kies een locatie: de app herinnert je eraan als je daar aankomt of vertrekt. Je telefoon controleert dat zelf. Je locatie wordt nooit naar de Pairlist-server gestuurd. Je hebt er Google Play-services voor nodig en moet de app altijd toegang geven tot je locatie. {places}Hoe deze herinneringen werken en waarom je ze soms niet krijgt (in het Engels){/}.</p>`,
 		},
 		{
 			title: "Widgets en snel toevoegen",
-			html: `<ul><li>De lijstwidget toont je volgende taken op het startscherm.</li><li>De kleine widget is een knop voor een nieuwe taak.</li><li>Deel een link of tekst uit een andere app met Pairlist en het wordt een taak.</li></ul>`,
+			html: `<ul><li>De lijstwidget toont je volgende taken op het startscherm.</li><li>De kleine widget is een knop voor een nieuwe taak.</li><li>Deel een link of tekst uit een andere app met Pairlist en Pairlist maakt er een taak van.</li></ul>`,
 		},
 		{
 			title: "Spreek je taken in",

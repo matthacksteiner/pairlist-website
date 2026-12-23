@@ -4,14 +4,14 @@ const en = {
 	description:
 		"Move your projects with a backup ZIP or CSV files. See what carries over, what ends up in notes and how to undo the import within 15 minutes.",
 	h1: "Move your Todoist projects to Pairlist",
-	lead: "Pairlist reads Todoist backups and project exports. You see every project and every date before anything is created, and you can take the import back for 15 minutes.",
+	lead: "Pairlist reads Todoist backups and project exports. You see every project and every date before anything is created, and you can undo the import within 15 minutes.",
 	sections: [
 		{
 			title: "Export your data from Todoist",
 			html: `<p>You need one of these two:</p><ul><li><b>A backup:</b> a ZIP file with all your projects. Todoist lists backups in its settings.</li><li><b>Single projects:</b> export a project as a CSV file from its menu in Todoist. You can select several files in Pairlist.</li></ul>`,
 		},
 		{
-			title: "Import it in Pairlist",
+			title: "Import it into Pairlist",
 			html: `<ol><li>Open your account menu and choose <b>Import from Todoist</b>. In the Android app without a server it is under <b>Lists → Settings</b>.</li><li>Pick the ZIP or the CSV files.</li><li>Select the projects you want and rename those that already exist.</li><li>Check the dates. For repeating tasks Pairlist suggests the next date.</li><li>With a server, match the people from Todoist to accounts in Pairlist, or leave their names in the notes.</li><li>Import. The projects stay private unless you share them.</li></ol>
 <p>The files go to your own Pairlist server only. In the Android app without a server they do not leave the phone.</p>`,
 		},
@@ -23,9 +23,9 @@ const en = {
 					["Projects and sections", "Projects and sections"],
 					["Tasks and nested tasks", "Tasks and subtasks"],
 					["Descriptions, priorities, labels", "The same"],
-					["Dates and repetitions", "Filled in where Pairlist understands them, otherwise in the notes"],
+					["Dates and recurrence", "Imported if recognised, otherwise saved in the notes"],
 					["Time of day", "Becomes a reminder"],
-					["Assigned people", "Matched to an account, otherwise in the notes"],
+					["Assignees", "Matched to an account, otherwise in the notes"],
 					["Reminders", "In the notes"],
 					["Task comments", "In the notes"],
 					["Project comments", "In the project settings"],
@@ -36,8 +36,8 @@ const en = {
 		},
 		{
 			title: "Limits and how to undo it",
-			html: `<p>One import takes up to 5 MiB, 100 CSV files and 15,000 rows. Split larger exports into several imports. Pairlist notices when you import the same project twice.</p>
-<p>Either everything is imported or nothing. For 15 minutes the dialog offers to remove the whole import, as long as nobody has changed the projects.</p>`,
+			html: `<p>Each import is limited to 5 MiB, 100 CSV files and 15,000 rows. Split larger exports into several imports. Pairlist notices when you import the same project twice.</p>
+<p>Either everything is imported or nothing. For 15 minutes you can undo the whole import in the dialog, as long as nobody has changed the projects.</p>`,
 		},
 	],
 	note: "Pairlist is an independent open-source project. It is not affiliated with or endorsed by Doist, the maker of Todoist.",
@@ -47,13 +47,13 @@ const en = {
 const de: typeof en = {
 	title: "Todoist-Projekte in Pairlist importieren (CSV, Backup)",
 	description:
-		"Nimm deine Projekte als Backup-ZIP oder CSV mit. Was übernommen wird, was in den Notizen landet und wie du den Import 15 Minuten lang zurücknimmst.",
+		"Nimm deine Projekte als Backup-ZIP oder CSV mit. Was übernommen wird, was in den Notizen landet und wie du den Import 15 Minuten lang rückgängig machst.",
 	h1: "Mit deinen Todoist-Projekten zu Pairlist umziehen",
-	lead: "Pairlist liest Backups und Projekt-Exporte aus Todoist. Du siehst jedes Projekt und jeden Termin, bevor etwas angelegt wird, und kannst den Import 15 Minuten lang zurücknehmen.",
+	lead: "Pairlist liest Backups und Projekt-Exporte aus Todoist. Du siehst jedes Projekt und jeden Termin, bevor etwas angelegt wird, und kannst den Import 15 Minuten lang rückgängig machen.",
 	sections: [
 		{
 			title: "Daten aus Todoist exportieren",
-			html: `<p>Du brauchst eines von beiden:</p><ul><li><b>Ein Backup:</b> eine ZIP-Datei mit all deinen Projekten. Todoist führt Backups in den Einstellungen auf.</li><li><b>Einzelne Projekte:</b> Exportiere ein Projekt in Todoist über sein Menü als CSV-Datei. In Pairlist kannst du mehrere Dateien auswählen.</li></ul>`,
+			html: `<p>Du brauchst eines von beiden:</p><ul><li><b>Ein Backup:</b> eine ZIP-Datei mit all deinen Projekten. Du findest die Backups in den Einstellungen von Todoist.</li><li><b>Einzelne Projekte:</b> Exportiere ein Projekt in Todoist über sein Menü als CSV-Datei. In Pairlist kannst du mehrere Dateien auswählen.</li></ul>`,
 		},
 		{
 			title: "In Pairlist importieren",
@@ -67,7 +67,7 @@ const de: typeof en = {
 				rows: [
 					["Projekte und Abschnitte", "Projekte und Abschnitte"],
 					["Aufgaben und verschachtelte Aufgaben", "Aufgaben und Unteraufgaben"],
-					["Beschreibungen, Prioritäten, Etiketten", "Genauso"],
+					["Beschreibungen, Prioritäten, Etiketten", "Unverändert"],
 					["Termine und Wiederholungen", "Eingetragen, wenn Pairlist sie versteht, sonst in den Notizen"],
 					["Uhrzeit", "Wird zur Erinnerung"],
 					["Zugewiesene Personen", "Einem Konto zugeordnet, sonst in den Notizen"],
@@ -80,7 +80,7 @@ const de: typeof en = {
 			html: `<p>Lade Anhänge, die du noch brauchst, aus Todoist herunter, bevor du dort etwas löschst.</p>`,
 		},
 		{
-			title: "Grenzen und Rückgängig",
+			title: "Limits und Rückgängigmachen",
 			html: `<p>Ein Import fasst bis zu 5 MiB, 100 CSV-Dateien und 15.000 Zeilen. Größere Exporte teilst du auf mehrere Importe auf. Importierst du ein Projekt doppelt, merkt Pairlist das.</p>
 <p>Es wird entweder alles importiert oder nichts. 15 Minuten lang kannst du den ganzen Import im selben Dialog wieder entfernen, solange niemand die Projekte geändert hat.</p>`,
 		},

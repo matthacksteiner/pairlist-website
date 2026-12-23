@@ -26,6 +26,8 @@ const words = t.entry.words.map((text, i) => ({
 }));
 // The line through the finished task, as wide as its title.
 const strike = { en: 95, de: 141, fr: 161, es: 161, it: 182, nl: 128 }[lang];
+// The button under the spoken tasks, as wide as its label needs.
+const add = { en: 154, de: 230, fr: 184, es: 172, it: 196, nl: 194 }[lang];
 ---
 
 <div class:list={["visual", { flip }]}>
@@ -100,8 +102,8 @@ const strike = { en: 95, de: 141, fr: 161, es: 161, it: 182, nl: 128 }[lang];
 		<text data-at="3510" x="446" y="129" text-anchor="end" fill="#965400" font-size="18">{t.voice.date}</text>
 		<g data-at="3700">
 			<g data-until="4670" opacity="0">
-				<rect x="295" y="156" width="154" height="44" rx="22"/>
-				<text x="372" y="185" text-anchor="middle" fill="#fff574" font-size="18">{t.voice.add}</text>
+				<rect x={449 - add} y="156" width={add} height="44" rx="22"/>
+				<text x={449 - add / 2} y="185" text-anchor="middle" fill="#fff574" font-size="18">{t.voice.add}</text>
 				<circle data-tap cx="416" cy="182" r="16" fill="white" opacity="0"/>
 			</g>
 			<g data-at="4820" fill="#237147">

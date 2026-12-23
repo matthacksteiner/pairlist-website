@@ -8,7 +8,7 @@ const en = {
 		note: "One person sets it up. Everyone else just signs in.",
 		scroll: "Scroll to explore",
 		desktop: "Pairlist in a desktop browser with Alex and Sam’s tasks for today",
-		phone: "Shared groceries list in Pairlist on a phone",
+		phone: "Shared grocery list in Pairlist on a phone",
 	},
 	features: [
 		{
@@ -39,7 +39,7 @@ const en = {
 			topic: "Reminders by time and place",
 			title: "Remind me at the shop.",
 			body: [
-				"Get a reminder when you arrive somewhere or leave. Complete, reschedule or snooze it right from the notification. Reminders at places need the Android app and Google Play services.",
+				"Get a reminder when you arrive somewhere or leave. Complete, reschedule or snooze it right from the notification. Location reminders need the Android app and Google Play services.",
 				"The browser sends notifications at the time you set. Chores can repeat, even on the last Friday of each month.",
 			],
 		},
@@ -47,7 +47,7 @@ const en = {
 			topic: "Works offline",
 			title: "Even in aisle five.",
 			body: [
-				"Check things off without a signal. The browser and the Android app sync when you reconnect and flag conflicting edits.",
+				"Tick things off without a signal. The browser and the Android app sync when you reconnect and flag conflicting edits.",
 				"Two widgets put your list and a quick-add button on your Android home screen.",
 			],
 			link: "What the Android app can do",
@@ -93,15 +93,15 @@ const en = {
 			],
 			[
 				"Shortcuts, bulk edits and activity",
-				"Right-click or press the period key for task actions. Move, duplicate, copy, delete or change several tasks together. Press ? for shortcuts or Z to undo. The activity report shows who did what and when.",
+				"Right-click or press the full stop key for task actions. Move, duplicate, copy, delete or change several tasks together. Press ? for shortcuts or Z to undo. The activity report shows who did what and when.",
 			],
 			[
 				"Six languages",
-				"Use English, German, French, Spanish, Italian or Dutch. Quick input understands English alongside your language.",
+				"Use English, German, French, Spanish, Italian or Dutch. Quick input understands English as well as your selected language.",
 			],
 			[
 				"Import from Todoist",
-				"Bring your projects along as a backup ZIP or CSV files. You check the dates first and can undo the import for 15 minutes.",
+				"Import your projects from a backup ZIP or CSV files. You check the dates first and can undo the import for 15 minutes.",
 			],
 		],
 		importLink: "How the import works",
@@ -133,7 +133,7 @@ const en = {
 				name: "Your own server",
 				share: "With everyone you invite",
 				need: "Linux, Docker and a domain name",
-				cost: "Your hosting",
+				cost: "Only your hosting",
 				data: "On your server",
 				link: "Set up with Docker",
 			},
@@ -144,7 +144,7 @@ const en = {
 		title: "Take your list with you.",
 		body: "Download the app, open it and choose <b>Only on this phone</b> or <b>With my server</b>. It tells you about new versions and installs them when you ask.",
 		more: "Everything about the Android app",
-		ios: "<b>On iPhone?</b> Open your server in Safari, tap Share and choose Add to Home Screen. Pairlist then opens like an app. Reminders at places work only on Android.",
+		ios: "<b>On iPhone?</b> Open your server’s address in Safari, tap Share and choose Add to Home Screen. Pairlist then opens like an app. Location reminders work only on Android.",
 		alt: "Today in the Pairlist Android app in dark mode",
 	},
 	end: {
@@ -170,14 +170,14 @@ const de: typeof en = {
 			topic: "Datum, Projekt und Priorität eintippen",
 			title: "Eine Zeile reicht.",
 			body: [
-				"Tipp „Milch kaufen morgen 8 Uhr p1 #Einkauf“ und Pairlist setzt Datum, Erinnerung, Priorität und Projekt. Etiketten und Abschnitte ergänzt du mit @ und /.",
+				"Tipp „Milch kaufen morgen 8 Uhr p1 #Einkauf“ ein, und Pairlist setzt Datum, Erinnerung, Priorität und Projekt. Etiketten und Abschnitte ergänzt du mit @ und /.",
 			],
 		},
 		{
 			topic: "To-dos per Sprache",
 			title: "Sag es einfach.",
 			body: [
-				"Halte den Plus-Button und sag: „Milch kaufen, Hemden abholen und morgen Mama anrufen.“ Pairlist macht aus einer Aufnahme drei Aufgaben. Du prüfst jede Zeile und fügst alle auf einmal hinzu.",
+				"Halte den Plus-Button gedrückt und sag: „Milch kaufen, Hemden abholen und morgen Mama anrufen.“ Pairlist macht aus einer Aufnahme drei Aufgaben. Du prüfst jede Zeile und fügst alle auf einmal hinzu.",
 				"Die Spracheingabe nutzt deinen eigenen API-Key bei {voice}einem Sprachdienst deiner Wahl{/}, etwa OpenRouter oder OpenAI. Pairlist verdient daran nichts.",
 			],
 		},
@@ -186,7 +186,7 @@ const de: typeof en = {
 			title: "Wer bucht den Zug?",
 			body: [
 				"Teile eine To-do-Liste mit Partner, Familie oder WG. Dein eigener Eingang bleibt privat. Eine Aufgabe gehört einer Person oder bleibt für alle offen.",
-				"Alle können Aufgaben bearbeiten, verschieben und abhaken. Dazu kommen Kommentare, Screenshots und Anhänge, zum Beispiel die Tickets.",
+				"Alle können Aufgaben bearbeiten, verschieben und abhaken. Schreib einen Kommentar dazu, füg einen Screenshot ein oder häng die Tickets an.",
 			],
 			link: "So funktionieren gemeinsame Listen",
 		},
@@ -194,7 +194,7 @@ const de: typeof en = {
 			topic: "Erinnerungen nach Zeit und Ort",
 			title: "Erinner mich im Laden.",
 			body: [
-				"Pairlist erinnert dich, wenn du an einem Ort ankommst oder ihn verlässt. Erledigen, verschieben oder schlummern geht direkt in der Benachrichtigung. Erinnerungen an Orten brauchen die Android-App und Google-Play-Dienste.",
+				"Pairlist erinnert dich, wenn du an einem Ort ankommst oder ihn verlässt. In der Benachrichtigung kannst du die Aufgabe gleich erledigen, verschieben oder schlummern lassen. Für Erinnerungen an Orten brauchst du die Android-App und Google-Play-Dienste.",
 				"Der Browser meldet sich zur eingestellten Zeit. Aufgaben im Haushalt können sich wiederholen, auch am letzten Freitag im Monat.",
 			],
 		},
@@ -214,7 +214,7 @@ const de: typeof en = {
 			lines: ["„Milch kaufen,", "Hemden abholen", "und morgen Mama anrufen.“"],
 			tasks: ["Milch kaufen", "Hemden abholen", "Mama anrufen"],
 			date: "Morgen",
-			add: "3 hinzufügen",
+			add: "3 Aufgaben hinzufügen",
 			added: "3 Aufgaben hinzugefügt",
 		},
 		share: { project: "Sommerurlaub", task: "Zugtickets buchen", assign: "Zuweisen an" },
@@ -229,7 +229,7 @@ const de: typeof en = {
 		replay: "Animation wiederholen",
 	},
 	themes: {
-		topic: "Aussehen",
+		topic: "Darstellung",
 		title: ["Sieben Designs.", "Hell oder dunkel."],
 		body: "Jedes Design hat eigene Farben und eine eigene Schrift. Du wählst es im Kontomenü, und es gilt auf all deinen Geräten, bis hin zum Android-Icon. Hell oder dunkel stellst du pro Gerät ein.",
 		pick: "Design ansehen",
@@ -240,7 +240,7 @@ const de: typeof en = {
 	},
 	more: {
 		topic: "Projekte, Unteraufgaben und Filter",
-		title: "Mach es zu deinem.",
+		title: "So, wie du es brauchst.",
 		items: [
 			[
 				"Projekte, Unteraufgaben und Filter",
@@ -248,7 +248,7 @@ const de: typeof en = {
 			],
 			[
 				"Kurzbefehle, Mehrfachauswahl und Verlauf",
-				"Ein Rechtsklick oder die Punkt-Taste öffnet das Menü einer Aufgabe. Du kannst mehrere Aufgaben zusammen verschieben, duplizieren, löschen oder ändern. ? zeigt alle Kurzbefehle, Z macht rückgängig. Im Verlauf steht, wer wann was erledigt hat.",
+				"Ein Rechtsklick oder die Punkt-Taste öffnet das Menü einer Aufgabe. Du kannst mehrere Aufgaben zusammen verschieben, duplizieren, löschen oder ändern. Mit ? siehst du alle Kurzbefehle, mit Z machst du den letzten Schritt rückgängig. Im Verlauf steht, wer wann was erledigt hat.",
 			],
 			[
 				"Sechs Sprachen",
@@ -311,13 +311,13 @@ const de: typeof en = {
 const fr: typeof en = {
 	title: "Pairlist : application to-do list gratuite et open source",
 	description:
-		"Organisez vos journées ou partagez vos listes à la maison. Gratuit et open source, avec rappels. Sur votre téléphone ou votre propre serveur.",
+		"Organisez vos journées ou partagez vos listes à la maison. Gratuit et open source, avec rappels et saisie vocale. Sur votre téléphone ou votre serveur.",
 	hero: {
 		tagline: ["Votre to-do list,", "en solo ou à plusieurs."],
 		lead: "Gardez votre liste personnelle pour vous et partagez courses, ménage et projets en couple, en famille ou en coloc. <mark>Gratuit et open source</mark>, sur votre téléphone ou votre propre serveur.",
 		note: "Une personne l’installe. Les autres n’ont qu’à se connecter.",
 		scroll: "Faites défiler",
-		desktop: "Pairlist dans un navigateur avec les tâches du jour d’Alex et Sam",
+		desktop: "Pairlist dans un navigateur avec les tâches du jour d’Alex et de Sam",
 		phone: "Liste de courses partagée dans Pairlist sur un téléphone",
 	},
 	features: [
@@ -332,15 +332,15 @@ const fr: typeof en = {
 			topic: "Dicter ses tâches",
 			title: "Dites-le, tout simplement.",
 			body: [
-				"Maintenez le bouton plus et dites « Acheter du lait, passer au pressing et appeler maman demain ». Pairlist transforme un seul enregistrement en trois tâches. Relisez chaque ligne, puis ajoutez le tout.",
-				"La saisie vocale utilise votre propre clé API auprès {voice}du service vocal de votre choix{/}, par exemple OpenRouter ou OpenAI. Pairlist ne prend aucune commission.",
+				"Maintenez le bouton plus enfoncé et dites « Acheter du lait, passer au pressing et appeler maman demain ». Pairlist transforme un seul enregistrement en trois tâches. Relisez chaque ligne, puis ajoutez le tout.",
+				"La saisie vocale utilise votre propre clé API pour {voice}le service vocal de votre choix{/}, par exemple OpenRouter ou OpenAI. Pairlist ne prend aucune commission.",
 			],
 		},
 		{
 			topic: "To-do lists partagées",
 			title: "Qui réserve le train ?",
 			body: [
-				"Partagez une to-do list en couple, en famille ou en coloc et gardez votre boîte de réception privée. Assignez une tâche à une personne ou laissez-la ouverte à tous.",
+				"Partagez une to-do list en couple, en famille ou en coloc et gardez votre boîte de réception privée. Assignez une tâche à une personne ou laissez-la non assignée.",
 				"Chacun peut modifier, déplacer et terminer les tâches. Ajoutez un commentaire, collez une capture d’écran ou joignez les billets.",
 			],
 			link: "Comment fonctionne une liste partagée",
@@ -349,7 +349,7 @@ const fr: typeof en = {
 			topic: "Rappels selon l’heure et le lieu",
 			title: "Un rappel devant le magasin.",
 			body: [
-				"Recevez un rappel quand vous arrivez quelque part ou quand vous en partez. Terminez, planifiez ou reportez la tâche depuis la notification. Les rappels selon le lieu demandent l’application Android et les services Google Play.",
+				"Recevez un rappel quand vous arrivez quelque part ou quand vous en partez. Terminez ou replanifiez la tâche, ou reportez le rappel depuis la notification. Les rappels selon le lieu demandent l’application Android et les services Google Play.",
 				"Le navigateur vous prévient à l’heure choisie. Les tâches ménagères peuvent se répéter, même le dernier vendredi du mois.",
 			],
 		},
@@ -369,7 +369,7 @@ const fr: typeof en = {
 			lines: ["« Acheter du lait,", "passer au pressing", "et appeler maman demain. »"],
 			tasks: ["Acheter du lait", "Passer au pressing", "Appeler maman"],
 			date: "Demain",
-			add: "Tout ajouter",
+			add: "Ajouter 3 tâches",
 			added: "3 tâches ajoutées",
 		},
 		share: { project: "Vacances d’été", task: "Réserver les billets", assign: "Assigner à" },
@@ -402,16 +402,16 @@ const fr: typeof en = {
 				"Marquez vos favoris, cherchez un projet, glissez-le à sa place. Les projets s’imbriquent sur quatre niveaux, les sous-tâches sans limite. Classez par section, priorité ou étiquette et affinez la liste avec les filtres.",
 			],
 			[
-				"Raccourcis, sélection multiple et activité",
-				"Un clic droit ou la touche point ouvre le menu d’une tâche. Déplacez, dupliquez, supprimez ou modifiez plusieurs tâches à la fois. ? affiche les raccourcis, Z annule. L’activité montre qui a fait quoi et quand.",
+				"Raccourcis, modification groupée et activité",
+				"Un clic droit ou la touche point ouvre le menu d’une tâche. Déplacez, dupliquez, copiez, supprimez ou modifiez plusieurs tâches à la fois. Appuyez sur « ? » pour afficher les raccourcis ou sur Z pour annuler. L’activité montre qui a fait quoi et quand.",
 			],
 			[
 				"Six langues",
-				"Pairlist existe en français, anglais, allemand, espagnol, italien et néerlandais. La saisie comprend toujours l’anglais en plus de votre langue.",
+				"Pairlist existe en français, anglais, allemand, espagnol, italien et néerlandais. La saisie rapide comprend toujours l’anglais en plus de votre langue.",
 			],
 			[
 				"Importer depuis Todoist",
-				"Récupérez vos projets avec une sauvegarde ZIP ou des fichiers CSV. Vous vérifiez les dates avant et pouvez annuler l’import pendant 15 minutes.",
+				"Récupérez vos projets avec une sauvegarde ZIP ou des fichiers CSV. Vérifiez les dates avant l’import. Vous pouvez ensuite l’annuler pendant 15 minutes.",
 			],
 		],
 		importLink: "Comment fonctionne l’import (en anglais)",
@@ -466,10 +466,10 @@ const fr: typeof en = {
 const es: typeof en = {
 	title: "Pairlist: app para organizar tareas, gratis y open source",
 	description:
-		"Organiza tu día o comparte listas con tu casa. Gratis y open source, con recordatorios. En tu teléfono o en tu propio servidor.",
+		"Organiza tu día o comparte listas con quienes viven contigo. Gratis y open source, con recordatorios. En tu teléfono o en tu propio servidor.",
 	hero: {
 		tagline: ["Tu lista de tareas,", "personal o compartida."],
-		lead: "Guarda tu lista personal para ti y comparte la compra, la limpieza y los planes con tu pareja, tu familia o tu piso. <mark>Gratis y open source</mark>, en tu teléfono o en tu propio servidor.",
+		lead: "Guarda tu lista personal para ti y comparte la compra, la limpieza y los planes con tu pareja, tu familia o tus compañeros de piso. <mark>Gratis y open source</mark>, en tu teléfono o en tu propio servidor.",
 		note: "Una persona lo instala. Los demás solo inician sesión.",
 		scroll: "Desplázate para ver más",
 		desktop: "Pairlist en el navegador con las tareas de hoy de Alex y Sam",
@@ -480,28 +480,28 @@ const es: typeof en = {
 			topic: "Fecha, proyecto y prioridad al escribir",
 			title: "Basta con una línea.",
 			body: [
-				"Escribe “Comprar leche mañana 8:00 p1 #Compra” y Pairlist pone la fecha, el recordatorio, la prioridad y el proyecto. Añade etiquetas y secciones con @ y /.",
+				"Escribe «Comprar leche mañana 8:00 p1 #Compra» y Pairlist pone la fecha, el recordatorio, la prioridad y el proyecto. Añade etiquetas y secciones con @ y /.",
 			],
 		},
 		{
 			topic: "Dictar tareas",
 			title: "Solo dilo.",
 			body: [
-				"Mantén pulsado el botón de añadir y di: “Comprar leche, recoger la ropa y llamar a mamá mañana”. Pairlist convierte una grabación en tres tareas. Revisa cada línea y añádelas todas a la vez.",
-				"La entrada por voz usa tu propia clave de API en {voice}el servicio de voz que elijas{/}, por ejemplo OpenRouter u OpenAI. Pairlist no se lleva nada.",
+				"Mantén pulsado el botón de añadir y di: «Comprar leche, recoger la ropa y llamar a mamá mañana». Pairlist convierte una grabación en tres tareas. Revisa cada línea y añádelas todas a la vez.",
+				"La entrada por voz usa tu propia clave de API en {voice}el servicio de voz que elijas{/}, por ejemplo, OpenRouter u OpenAI. Pairlist no cobra comisión.",
 			],
 		},
 		{
 			topic: "Listas de tareas compartidas",
 			title: "¿Quién reserva el tren?",
 			body: [
-				"Comparte una lista de tareas con tu pareja, tu familia o tu piso y conserva tu bandeja de entrada privada. Asigna una tarea a una persona o déjala abierta para todos.",
+				"Comparte una lista de tareas con tu pareja, tu familia o tus compañeros de piso y mantén privada tu bandeja de entrada. Asigna una tarea a una persona o déjala abierta para todos.",
 				"Todos pueden editar, mover y completar tareas. Añade un comentario, pega una captura o adjunta los billetes.",
 			],
 			link: "Cómo funcionan las listas compartidas",
 		},
 		{
-			topic: "Recordatorios por hora y lugar",
+			topic: "Recordatorios por hora y ubicación",
 			title: "Recuérdamelo en la tienda.",
 			body: [
 				"Recibe un recordatorio al llegar a un lugar o al salir. Completa, programa o pospón la tarea desde la notificación. Los recordatorios por lugar necesitan la app para Android y los servicios de Google Play.",
@@ -512,7 +512,7 @@ const es: typeof en = {
 			topic: "Funciona sin conexión",
 			title: "También sin cobertura en el súper.",
 			body: [
-				"Marca tareas sin conexión. El navegador y la app para Android se sincronizan cuando vuelves a estar en línea y te avisan si hay cambios contradictorios.",
+				"Marca tareas como completadas sin conexión. El navegador y la app para Android se sincronizan cuando vuelves a estar en línea y te avisan si hay cambios contradictorios.",
 				"Dos widgets ponen tu lista y un botón para añadir tareas en la pantalla de inicio de Android.",
 			],
 			link: "Qué hace la app para Android",
@@ -521,10 +521,10 @@ const es: typeof en = {
 	demo: {
 		entry: { words: ["Comprar leche", "mañana", "8:00", "p1", "#Compra"], date: "Mañana", project: "Compra" },
 		voice: {
-			lines: ["“Comprar leche,", "recoger la ropa", "y llamar a mamá mañana”"],
+			lines: ["«Comprar leche,", "recoger la ropa", "y llamar a mamá mañana»"],
 			tasks: ["Comprar leche", "Recoger la ropa", "Llamar a mamá"],
 			date: "Mañana",
-			add: "Añadir 3",
+			add: "Añadir 3 tareas",
 			added: "3 tareas añadidas",
 		},
 		share: { project: "Viaje de verano", task: "Reservar los billetes", assign: "Asignar a" },
@@ -539,9 +539,9 @@ const es: typeof en = {
 		replay: "Repetir la animación",
 	},
 	themes: {
-		topic: "Aspecto",
+		topic: "Apariencia",
 		title: ["Siete temas.", "Claro u oscuro."],
-		body: "Cada tema tiene sus colores y su tipografía. Elígelo en el menú de tu cuenta y te seguirá en todos tus dispositivos, hasta en el icono de Android. El modo claro u oscuro se elige en cada dispositivo.",
+		body: "Cada tema tiene sus colores y su tipografía. Elige uno en el menú de tu cuenta y se aplicará a todos tus dispositivos, incluso al icono de Android. El modo claro u oscuro se elige en cada dispositivo.",
 		pick: "Ver un tema",
 		mode: "Ver el modo",
 		light: "Claro",
@@ -554,11 +554,11 @@ const es: typeof en = {
 		items: [
 			[
 				"Proyectos, subtareas y filtros",
-				"Marca favoritos, busca proyectos y arrástralos a su sitio. Los proyectos admiten cuatro niveles y las subtareas, todos los que quieras. Organiza por sección, prioridad o etiqueta y usa filtros para acotar la lista.",
+				"Marca favoritos, busca proyectos y arrástralos a su sitio. Los proyectos admiten cuatro niveles y las subtareas, todos los que quieras. Organiza las tareas por sección, prioridad o etiqueta y usa filtros para acotar la lista.",
 			],
 			[
-				"Atajos, selección múltiple y actividad",
-				"Haz clic derecho o pulsa la tecla del punto para abrir el menú de una tarea. Mueve, duplica, elimina o cambia varias tareas a la vez. Pulsa ? para ver los atajos y Z para deshacer. La actividad muestra quién hizo qué y cuándo.",
+				"Atajos, edición en bloque y actividad",
+				"Haz clic derecho o pulsa la tecla del punto para abrir el menú de una tarea. Mueve, duplica, copia, elimina o cambia varias tareas a la vez. Pulsa ? para ver los atajos y Z para deshacer. La actividad muestra quién hizo qué y cuándo.",
 			],
 			[
 				"Seis idiomas",
@@ -566,7 +566,7 @@ const es: typeof en = {
 			],
 			[
 				"Importar desde Todoist",
-				"Trae tus proyectos en una copia ZIP o en archivos CSV. Primero revisas las fechas y puedes deshacer la importación durante 15 minutos.",
+				"Importa tus proyectos desde una copia de seguridad ZIP o archivos CSV. Primero revisas las fechas y puedes deshacer la importación durante 15 minutos.",
 			],
 		],
 		importLink: "Cómo funciona la importación (en inglés)",
@@ -609,7 +609,7 @@ const es: typeof en = {
 		title: "Lleva tu lista contigo.",
 		body: "Descarga la app, ábrela y elige <b>Solo en este teléfono</b> o <b>Con mi servidor</b>. Te avisa de las versiones nuevas y las instala cuando se lo pides.",
 		more: "Todo sobre la app para Android",
-		ios: "<b>¿Tienes un iPhone?</b> Abre tu servidor en Safari, toca Compartir y elige “Añadir a pantalla de inicio”. Pairlist se abrirá como una app. Los recordatorios por lugar solo funcionan en Android.",
+		ios: "<b>¿Tienes un iPhone?</b> Abre tu servidor en Safari, toca «Compartir» y elige «Añadir a pantalla de inicio». Pairlist se abrirá como una app. Los recordatorios por lugar solo funcionan en Android.",
 		alt: "Las tareas de hoy en la app de Pairlist para Android en modo oscuro",
 	},
 	end: {
@@ -625,7 +625,7 @@ const it: typeof en = {
 	hero: {
 		tagline: ["La tua to-do list,", "personale o condivisa."],
 		lead: "Tieni per te la tua lista personale e condividi spesa, pulizie e progetti con partner, famiglia o coinquilini. <mark>Gratis e open source</mark>, sul tuo telefono o sul tuo server.",
-		note: "Una persona lo installa. Gli altri devono solo accedere.",
+		note: "Una persona configura il server. Gli altri devono solo accedere.",
 		scroll: "Scorri per scoprire",
 		desktop: "Pairlist nel browser con le attività di oggi di Alex e Sam",
 		phone: "Lista della spesa condivisa in Pairlist sul telefono",
@@ -656,7 +656,7 @@ const it: typeof en = {
 			link: "Come funzionano le liste condivise",
 		},
 		{
-			topic: "Promemoria per ora e luogo",
+			topic: "Promemoria in base a ora e luogo",
 			title: "Ricordamelo al negozio.",
 			body: [
 				"Ricevi un promemoria quando arrivi in un luogo o quando te ne vai. Completa, pianifica o posticipa l’attività dalla notifica. I promemoria legati a un luogo richiedono l’app Android e Google Play Services.",
@@ -679,7 +679,7 @@ const it: typeof en = {
 			lines: ["“Comprare il latte,", "ritirare le camicie", "e chiamare mamma domani”"],
 			tasks: ["Comprare il latte", "Ritirare le camicie", "Chiamare mamma"],
 			date: "Domani",
-			add: "Aggiungi 3",
+			add: "Aggiungi 3 attività",
 			added: "3 attività aggiunte",
 		},
 		share: { project: "Vacanze estive", task: "Prenotare i biglietti", assign: "Assegna a" },
@@ -696,7 +696,7 @@ const it: typeof en = {
 	themes: {
 		topic: "Aspetto",
 		title: ["Sette temi.", "Chiaro o scuro."],
-		body: "Ogni tema ha i suoi colori e il suo carattere. Lo scegli nel menu dell’account e ti segue su tutti i dispositivi, fino all’icona Android. La modalità chiara o scura si imposta su ogni dispositivo.",
+		body: "Ogni tema ha i suoi colori e il suo carattere. Lo scegli nel menu dell’account e ti segue su tutti i dispositivi, anche nell’icona dell’app su Android. La modalità chiara o scura si imposta su ogni dispositivo.",
 		pick: "Anteprima di un tema",
 		mode: "Anteprima della modalità",
 		light: "Chiaro",
@@ -705,15 +705,15 @@ const it: typeof en = {
 	},
 	more: {
 		topic: "Progetti, sottoattività e filtri",
-		title: "Fallo tuo.",
+		title: "Personalizza Pairlist.",
 		items: [
 			[
 				"Progetti, sottoattività e filtri",
-				"Segna i preferiti, cerca i progetti e trascinali al loro posto. I progetti si annidano su quattro livelli, le sottoattività senza limiti. Ordina per sezione, priorità o etichetta e restringi la lista con i filtri.",
+				"Segna i preferiti, cerca i progetti e trascinali al loro posto. Puoi annidare i progetti fino a quattro livelli e le sottoattività senza limiti. Organizza le attività per sezione, priorità o etichetta e usa i filtri per vedere solo quelle che ti interessano.",
 			],
 			[
 				"Scorciatoie, selezione multipla e cronologia",
-				"Fai clic destro o premi il tasto punto per aprire il menu di un’attività. Sposta, duplica, elimina o modifica più attività insieme. Premi ? per le scorciatoie e Z per annullare. La cronologia mostra chi ha fatto cosa e quando.",
+				"Fai clic destro o premi il tasto del punto per aprire il menu di un’attività. Sposta, duplica, copia, elimina o modifica più attività insieme. Premi ? per le scorciatoie e Z per annullare. La cronologia mostra chi ha fatto cosa e quando.",
 			],
 			[
 				"Sei lingue",
@@ -721,17 +721,17 @@ const it: typeof en = {
 			],
 			[
 				"Importa da Todoist",
-				"Porta con te i tuoi progetti con un backup ZIP o file CSV. Prima controlli le date e puoi annullare l’importazione per 15 minuti.",
+				"Importa i tuoi progetti da un backup ZIP o da file CSV. Prima controlli le date e puoi annullare l’importazione per 15 minuti.",
 			],
 		],
 		importLink: "Come funziona l’importazione (in inglese)",
 		guide: "Leggi la guida (in inglese)",
 	},
 	setup: {
-		topic: "Tre modi per usarlo",
+		topic: "Tre modi per usare Pairlist",
 		title: "Il tuo telefono, Cloudflare o il tuo server.",
 		lead: "Solo per te? L’app Android non ha bisogno né di un server né di un account. Per condividere le liste, una persona configura un server. Gli altri devono solo accedere.",
-		labels: { share: "Condivisione", need: "Ti serve", cost: "Costo", data: "I tuoi dati" },
+		labels: { share: "Condivisione", need: "Requisiti", cost: "Costo", data: "I tuoi dati" },
 		ways: [
 			{
 				name: "Solo il telefono",
@@ -744,7 +744,7 @@ const it: typeof en = {
 			{
 				name: "Cloudflare",
 				share: "Con tutte le persone che inviti",
-				need: "Account gratuiti Cloudflare e GitHub, senza terminale",
+				need: "Un account gratuito su Cloudflare e uno su GitHub, niente terminale",
 				cost: "Piano gratuito, con limiti giornalieri",
 				data: "Nel tuo account Cloudflare",
 				link: "Installa su Cloudflare (in inglese)",
@@ -774,9 +774,9 @@ const it: typeof en = {
 };
 
 const nl: typeof en = {
-	title: "Pairlist: gratis open source to-do-lijst voor web & Android",
+	title: "Pairlist: gratis opensource-to-do-lijst voor web & Android",
 	description:
-		"Plan je dag alleen of deel lijsten met je huisgenoten. Gratis en open source, met herinneringen. Op je telefoon of op je eigen server.",
+		"Plan je dag alleen of deel lijsten met je huisgenoten. Gratis en open source, met herinneringen en spraakinvoer. Op je telefoon of op je eigen server.",
 	hero: {
 		tagline: ["Je to-do-lijst,", "alleen of samen."],
 		lead: "Houd je eigen takenlijst voor jezelf en deel boodschappen, klusjes en plannen met je partner, gezin of huisgenoten. <mark>Gratis en open source</mark>, op je telefoon of je eigen server.",
@@ -806,16 +806,16 @@ const nl: typeof en = {
 			title: "Wie boekt de trein?",
 			body: [
 				"Deel een to-do-lijst met je partner, gezin of huisgenoten en houd je eigen inbox privé. Wijs een taak aan één persoon toe of laat hem open voor iedereen.",
-				"Iedereen kan taken bewerken, verplaatsen en afvinken. Voeg een reactie toe, plak een screenshot of voeg de tickets als bijlage toe.",
+				"Iedereen kan taken bewerken, verplaatsen en afvinken. Voeg een opmerking toe, plak een screenshot of voeg de tickets als bijlage toe.",
 			],
 			link: "Zo werken gedeelde lijsten",
 		},
 		{
-			topic: "Herinneringen op tijd en locatie",
-			title: "Herinner me bij de winkel.",
+			topic: "Herinneringen op tijdstip en locatie",
+			title: "Herinner me eraan bij de winkel.",
 			body: [
-				"Krijg een herinnering als je ergens aankomt of vertrekt. Voltooien, plannen of uitstellen doe je direct in de melding. Herinneringen op een locatie werken met de Android-app en Google Play-services.",
-				"De browser stuurt een melding op de tijd die je kiest. Klusjes kunnen zich herhalen, ook op de laatste vrijdag van de maand.",
+				"Krijg een herinnering als je ergens aankomt of vertrekt. Voltooien, plannen of uitstellen doe je direct in de melding. Herinneringen op een locatie vereisen de Android-app en Google Play-services.",
+				"De browser stuurt een melding op het gekozen tijdstip. Klusjes kunnen zich herhalen, ook op de laatste vrijdag van de maand.",
 			],
 		},
 		{
@@ -834,7 +834,7 @@ const nl: typeof en = {
 			lines: ["‘Melk kopen,", "overhemden ophalen", "en morgen mama bellen.’"],
 			tasks: ["Melk kopen", "Overhemden ophalen", "Mama bellen"],
 			date: "Morgen",
-			add: "3 toevoegen",
+			add: "3 taken toevoegen",
 			added: "3 taken toegevoegd",
 		},
 		share: { project: "Zomervakantie", task: "Treintickets boeken", assign: "Toewijzen aan" },
@@ -849,7 +849,7 @@ const nl: typeof en = {
 		replay: "Animatie opnieuw afspelen",
 	},
 	themes: {
-		topic: "Uiterlijk",
+		topic: "Weergave",
 		title: ["Zeven thema’s.", "Licht of donker."],
 		body: "Elk thema heeft eigen kleuren en een eigen lettertype. Je kiest het in je accountmenu en het volgt je op al je apparaten, tot en met het Android-icoon. Licht of donker stel je per apparaat in.",
 		pick: "Thema bekijken",
@@ -860,15 +860,15 @@ const nl: typeof en = {
 	},
 	more: {
 		topic: "Projecten, subtaken en filters",
-		title: "Maak het van jou.",
+		title: "Richt Pairlist in zoals je wilt.",
 		items: [
 			[
 				"Projecten, subtaken en filters",
 				"Markeer favorieten, zoek projecten en sleep ze op hun plek. Projecten kun je vier niveaus diep nesten, subtaken zo diep als je wilt. Orden op sectie, prioriteit of label en gebruik filters om de lijst te beperken.",
 			],
 			[
-				"Sneltoetsen, meerdere taken en activiteit",
-				"Klik met rechts of druk op de punttoets voor het menu van een taak. Verplaats, dupliceer, verwijder of wijzig meerdere taken tegelijk. Druk op ? voor de sneltoetsen en op Z om ongedaan te maken. Bij Activiteit zie je wie wat wanneer deed.",
+				"Sneltoetsen, bulkbewerking en activiteit",
+				"Klik met rechts of druk op de punttoets voor het menu van een taak. Verplaats, dupliceer, kopieer, verwijder of wijzig meerdere taken tegelijk. Druk op ? voor de sneltoetsen en op Z om je laatste actie ongedaan te maken. Bij Activiteit zie je wie wat deed en wanneer.",
 			],
 			[
 				"Zes talen",
@@ -876,7 +876,7 @@ const nl: typeof en = {
 			],
 			[
 				"Importeren uit Todoist",
-				"Neem je projecten mee als back-up-ZIP of CSV-bestanden. Je controleert eerst de datums en kunt de import 15 minuten lang ongedaan maken.",
+				"Importeer je projecten uit een back-up (ZIP) of uit CSV-bestanden. Je controleert eerst de datums en kunt de import 15 minuten lang ongedaan maken.",
 			],
 		],
 		importLink: "Zo werkt de import (in het Engels)",

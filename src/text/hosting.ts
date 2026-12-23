@@ -2,24 +2,24 @@
 const en = {
 	title: "Self-hosted to-do list and task manager | Pairlist",
 	description:
-		"Run a shared to-do list on your own server with Docker, or on Cloudflare without a terminal. MIT licensed, one SQLite file, web and Android app.",
+		"Run a shared to-do list on your own server with Docker, or on Cloudflare without a terminal. MIT licensed, one SQLite file, a web app and an Android app.",
 	h1: "Run your own to-do list server",
 	lead: "Pairlist is a small open-source task manager for a household: one Node process, one SQLite file, a web app and an Android app. Host it with Docker, or let Cloudflare run it.",
 	docker: "Install with Docker",
 	cloudflare: "Deploy to Cloudflare",
 	choose: {
 		title: "Docker or Cloudflare?",
-		html: `<p>Both run the same code with the same features. If you already have a server at home or rent one, take Docker. If not, Cloudflare is the shorter way.</p>`,
+		html: `<p>Both run the same code with the same features. If you already have a server at home or rent one, choose Docker. If not, Cloudflare is the shorter route.</p>`,
 		head: ["", "Docker", "Cloudflare Workers"],
 		rows: [
 			["You need", "Linux server with about 1 GiB of RAM, Docker, a hostname, ports 80 and 443", "Free accounts at Cloudflare and GitHub"],
 			["Terminal", "Yes", "No"],
 			["Where your data is", "SQLite file on your server", "Durable Object in your Cloudflare account"],
 			["HTTPS", "Caddy gets the certificate", "Included"],
-			["Backups", "Verified snapshot every day, the newest 14 are kept", "Restore to any point of the last 30 days"],
+			["Backups", "Daily verified snapshot, with the latest 14 kept", "Restore to any point in the last 30 days"],
 			["Updates", "<code>git pull</code> and rebuild", "Merge the new version into your copy on GitHub"],
-			["Cost", "Your hosting", "Free plan with a daily request limit, or the paid plan"],
-			["Speech service in your local network", "Possible", "Not possible"],
+			["Cost", "Only your hosting", "Free plan with a daily request limit, or the paid plan"],
+			["Speech service on your local network", "Possible", "Not possible"],
 		],
 	},
 	steps: {
@@ -42,8 +42,8 @@ cd pairlist
 cp .env.example .env</code></pre><p>Set <code>DOMAIN</code> in <code>.env</code> to your hostname, without https://.</p>`],
 				["Start the containers", `<pre><code>docker compose up -d --build
 docker compose ps</code></pre><p>After about a minute, <code>app</code> and <code>backup</code> are healthy and <code>proxy</code> is running.</p>`],
-				["Create your account", `<pre><code>docker compose exec -T app node server/index.js invite</code></pre><p>Open your address, select <b>Have an invitation? Create account</b> and enter the code within 24 hours. Then save a recovery code from the account menu.</p>`],
-				["Invite your household", `<p>Select your username, choose <b>Invite partner</b> and send each person the address and a code of their own. Then share a project with their usernames.</p>`],
+				["Create your account", `<pre><code>docker compose exec -T app node server/index.js invite</code></pre><p>Open your server’s address in a browser, select <b>Have an invitation? Create account</b> and enter the code within 24 hours. Then save a recovery code from the account menu.</p>`],
+				["Invite your household", `<p>Select your username, choose <b>Invite partner</b> and send each person the address and a code of their own. Then use their usernames to share a project with them.</p>`],
 			],
 			after: `<p>Does nginx already use ports 80 and 443? {config}Put Pairlist behind it{/}. If something does not start, see {trouble}Troubleshooting{/}.</p>`,
 		},
@@ -58,18 +58,18 @@ docker compose ps</code></pre><p>After about a minute, <code>app</code> and <cod
 <pre><code>docker compose exec -T backup node ops/backup.mjs once &&
 git pull &&
 docker compose up -d --build</code></pre>
-<p>This takes a snapshot, fetches the new version and restarts. Update the server before the Android app. The first account sees a hint in the browser when there is something new; the server never updates itself. {operations}Restoring a backup, step by step{/}.</p>`,
+<p>This takes a snapshot, fetches the new version and restarts. Update the server before the Android app. The first person to create an account sees a notice in the browser when an update is available; the server never updates itself. {operations}Restoring a backup, step by step{/}.</p>`,
 		},
 		{
 			id: "security",
 			title: "How it is secured",
-			html: `<ul><li>New accounts need a one-time code. There is no open registration.</li><li>Passwords are hashed with scrypt, sessions and codes are stored as hashes.</li><li>The containers run with a read-only file system and without Linux capabilities, except the one Caddy needs for its ports.</li><li>Pairlist sends no usage statistics. Once a day, while the first account uses the browser, the server reads the release notes on GitHub. You can turn that off.</li></ul>
+			html: `<ul><li>New accounts need a one-time code. There is no open registration.</li><li>Passwords are hashed with scrypt. Sessions and codes are stored as hashes.</li><li>The containers run with a read-only file system and without Linux capabilities, except the one Caddy needs for its ports.</li><li>Pairlist sends no usage statistics. Once a day, while the first person to create an account is using the web app, the server reads the release notes on GitHub. You can turn that off.</li></ul>
 <p>Pairlist is meant for people who trust each other, not for strangers on one server. Tasks are not end-to-end encrypted: whoever runs the server can read the database. {security}The full security model{/}.</p>`,
 		},
 		{
 			id: "limits",
 			title: "What Pairlist does not do",
-			html: `<ul><li>No boards, no Gantt charts, no time tracking.</li><li>No CalDAV and no calendar sync with other apps.</li><li>No native iPhone app; Safari can put it on the Home Screen.</li><li>No single sign-on and no password reset by email.</li><li>Files up to 5 MiB each.</li></ul><p>If you need these, another tool will suit you better.</p>`,
+			html: `<ul><li>No boards, no Gantt charts, no time tracking.</li><li>No CalDAV and no calendar sync with other apps.</li><li>No native iPhone app, but you can add Pairlist to the Home Screen in Safari.</li><li>No single sign-on and no password reset by email.</li><li>No files larger than 5 MiB.</li></ul><p>If you need these, another tool will suit you better.</p>`,
 		},
 	],
 	end: { title: "Look around before you install.", body: "The demo runs the real server code in your browser, with an example household. Nothing to install, nothing to clean up." },
@@ -101,13 +101,13 @@ const de: typeof en = {
 	steps: {
 		cloudflare: {
 			title: "Bei Cloudflare einrichten",
-			lead: "Alles passiert im Browser.",
+			lead: "Du brauchst dafür nur den Browser.",
 			items: [
-				["Deployen", `<p>Der Button kopiert Pairlist in dein GitHub-Konto und deployt es in dein Cloudflare-Konto. Fragt er nach <code>ADMIN_TOKEN</code>, wähle ein langes Passwort und speichere es im Passwortmanager. Das ist dein Einrichtungspasswort.</p><p>{deploy}Deploy to Cloudflare{/}</p>`],
+				["Deployen", `<p>Der Button kopiert Pairlist in dein GitHub-Konto und deployt es in dein Cloudflare-Konto. Fragt Cloudflare nach <code>ADMIN_TOKEN</code>, wähle ein langes Passwort und speichere es im Passwortmanager. Das ist dein Einrichtungspasswort.</p><p>{deploy}Deploy to Cloudflare{/}</p>`],
 				["Konto anlegen", `<p>Öffne die Adresse, die Cloudflare für deinen Worker anzeigt. Wähle Benutzernamen und Passwort und gib das Einrichtungspasswort ein. Speichere danach im Kontomenü einen Wiederherstellungscode, denn ein Zurücksetzen per E-Mail gibt es nicht.</p>`],
 				["Haushalt einladen", `<p>Klick auf deinen Benutzernamen, wähle <b>Partner einladen</b> und schick jeder Person die Adresse und einen eigenen Code. Sobald alle ein Konto haben, öffnest du ein Projekt, wählst <b>Teilen</b> und gibst ihre Benutzernamen ein.</p>`],
 			],
-			after: `<p>Scheitert die Anmeldung mit Fehler 1102, hat der Gratis-Tarif die Anfrage wegen zu viel CPU-Zeit abgebrochen. Der Bezahltarif hat ein höheres Limit. {config}Tarife, Limits und eigene Domain (Englisch){/}.</p>`,
+			after: `<p>Scheitert die Anmeldung mit Fehler 1102, hat sie mehr CPU-Zeit gebraucht, als der Gratis-Tarif erlaubt. Im Bezahltarif liegt das Limit höher. {config}Tarife, Limits und eigene Domain (Englisch){/}.</p>`,
 		},
 		docker: {
 			title: "Mit Docker Compose installieren",
@@ -121,7 +121,7 @@ docker compose ps</code></pre><p>Nach etwa einer Minute sind <code>app</code> un
 				["Konto anlegen", `<pre><code>docker compose exec -T app node server/index.js invite</code></pre><p>Öffne deine Adresse, wähle <b>Einladung erhalten? Konto erstellen</b> und gib den Code innerhalb von 24 Stunden ein. Speichere danach im Kontomenü einen Wiederherstellungscode.</p>`],
 				["Haushalt einladen", `<p>Klick auf deinen Benutzernamen, wähle <b>Partner einladen</b> und schick jeder Person die Adresse und einen eigenen Code. Danach teilst du ein Projekt mit ihren Benutzernamen.</p>`],
 			],
-			after: `<p>Belegt nginx schon die Ports 80 und 443? {config}So läuft Pairlist dahinter (Englisch){/}. Startet etwas nicht, hilft die {trouble}Fehlerhilfe (Englisch){/}.</p>`,
+			after: `<p>Belegt nginx schon die Ports 80 und 443? {config}So läuft Pairlist dahinter (Englisch){/}. Startet etwas nicht, schau in die {trouble}Fehlerhilfe (Englisch){/}.</p>`,
 		},
 	},
 	copy: { button: "Kopieren", copied: "Kopiert", selected: "Markiert", status: "Befehl kopiert", manual: "Befehl markiert. Kopiere ihn mit Strg+C oder Cmd+C." },
@@ -134,7 +134,7 @@ docker compose ps</code></pre><p>Nach etwa einer Minute sind <code>app</code> un
 <pre><code>docker compose exec -T backup node ops/backup.mjs once &&
 git pull &&
 docker compose up -d --build</code></pre>
-<p>Das erstellt einen Snapshot, holt die neue Version und startet neu. Aktualisiere den Server vor der Android-App. Das erste Konto sieht im Browser einen Hinweis, wenn es etwas Neues gibt. Von selbst aktualisiert sich der Server nie. {operations}Backup zurückspielen, Schritt für Schritt (Englisch){/}.</p>`,
+<p>Die Befehle erstellen einen Snapshot, holen die neue Version und starten Pairlist neu. Aktualisiere den Server vor der Android-App. Das erste Konto sieht im Browser einen Hinweis, wenn es etwas Neues gibt. Von selbst aktualisiert sich der Server nie. {operations}Backup zurückspielen, Schritt für Schritt (Englisch){/}.</p>`,
 		},
 		{
 			id: "security",
@@ -145,7 +145,7 @@ docker compose up -d --build</code></pre>
 		{
 			id: "limits",
 			title: "Was Pairlist nicht kann",
-			html: `<ul><li>Boards, Gantt-Diagramme und Zeiterfassung</li><li>CalDAV oder Kalenderabgleich mit anderen Apps</li><li>Eine native iPhone-App; über Safari lässt es sich auf den Home-Bildschirm legen</li><li>Single Sign-on und Passwort-Reset per E-Mail</li><li>Dateien über 5 MiB</li></ul><p>Brauchst du das, passt ein anderes Werkzeug besser.</p>`,
+			html: `<ul><li>Boards, Gantt-Diagramme und Zeiterfassung</li><li>CalDAV oder Kalenderabgleich mit anderen Apps</li><li>Eine native iPhone-App (über Safari kannst du Pairlist aber auf den Home-Bildschirm legen)</li><li>Single Sign-on und Passwort-Reset per E-Mail</li><li>Dateien über 5 MiB</li></ul><p>Brauchst du etwas davon, bist du mit einem anderen Programm besser dran.</p>`,
 		},
 	],
 	end: { title: "Erst umsehen, dann installieren.", body: "Die Demo führt den echten Server-Code in deinem Browser aus, mit einem Beispielhaushalt. Du musst nichts installieren und nichts aufräumen." },

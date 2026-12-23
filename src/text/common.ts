@@ -8,7 +8,7 @@ const en = {
 		project: "Project",
 		home: "Overview",
 		import: "Import from Todoist",
-		places: "Reminders at places",
+		places: "Location reminders",
 		docs: "Documentation",
 		troubleshooting: "Troubleshooting",
 		contact: "Questions and bugs",
@@ -19,7 +19,7 @@ const en = {
 	},
 	tryDemo: "Try the demo",
 	getApk: "Download the APK",
-	apkDetails: "Version of {date}, {size} MB, Android 8 or later",
+	apkDetails: "Released {date}, {size} MB, Android 8 or later",
 	release: "Latest release: {date}",
 	inEnglish: "",
 	demo: {
@@ -43,7 +43,7 @@ const de: typeof en = {
 		places: "Erinnerungen an Orten",
 		docs: "Dokumentation (Englisch)",
 		troubleshooting: "Fehlerhilfe (Englisch)",
-		contact: "Fragen und Fehler melden",
+		contact: "Fragen und Fehler",
 		about: "Über Pairlist",
 		privacy: "Datenschutz",
 		imprint: "Impressum",
@@ -58,7 +58,7 @@ const de: typeof en = {
 		title: "Pairlist-Demo: die gemeinsame To-do-Liste im Browser testen",
 		description: "Teste Pairlist mit einem Beispielhaushalt. Die Demo läuft in deinem Browser, braucht kein Konto und beginnt beim Neuladen von vorn.",
 		note: "Demo. Alles bleibt in diesem Tab und beginnt beim Neuladen von vorn.",
-		action: "Richtig nutzen",
+		action: "Selbst einrichten",
 	},
 };
 
@@ -88,7 +88,7 @@ const fr: typeof en = {
 	inEnglish: " (en anglais)",
 	demo: {
 		title: "Démo de Pairlist : testez la to-do list partagée",
-		description: "Testez Pairlist avec un foyer d’exemple. La démo fonctionne dans votre navigateur, sans compte, et repart de zéro quand vous rechargez la page.",
+		description: "Testez Pairlist avec les listes d’un foyer fictif. La démo fonctionne dans votre navigateur, sans compte, et repart de zéro quand vous rechargez la page.",
 		note: "Démo. Tout reste dans cet onglet et repart de zéro au rechargement.",
 		action: "L’utiliser pour de vrai",
 	},
@@ -120,7 +120,7 @@ const es: typeof en = {
 	inEnglish: " (en inglés)",
 	demo: {
 		title: "Demo de Pairlist: prueba la lista de tareas compartida",
-		description: "Prueba Pairlist con un hogar de ejemplo. La demo funciona en tu navegador, sin cuenta, y empieza de cero al recargar la página.",
+		description: "Prueba Pairlist con las listas de una familia de ejemplo. La demo funciona en tu navegador, sin cuenta, y empieza de cero al recargar la página.",
 		note: "Demo. Todo se queda en esta pestaña y empieza de cero al recargar.",
 		action: "Usarla de verdad",
 	},
@@ -128,7 +128,7 @@ const es: typeof en = {
 
 const it: typeof en = {
 	skip: "Vai al contenuto",
-	nav: { shared: "Liste condivise", android: "Android", hosting: "Server proprio", demo: "Demo" },
+	nav: { shared: "Liste condivise", android: "Android", hosting: "Il tuo server", demo: "Demo" },
 	language: "Lingua",
 	footer: {
 		product: "Prodotto",
@@ -136,7 +136,7 @@ const it: typeof en = {
 		project: "Progetto",
 		home: "Panoramica",
 		import: "Importa da Todoist (inglese)",
-		places: "Promemoria in un luogo (inglese)",
+		places: "Promemoria per luogo (inglese)",
 		docs: "Documentazione (inglese)",
 		troubleshooting: "Risoluzione dei problemi (inglese)",
 		contact: "Domande e bug",
@@ -152,9 +152,9 @@ const it: typeof en = {
 	inEnglish: " (in inglese)",
 	demo: {
 		title: "Demo di Pairlist: prova la to-do list condivisa",
-		description: "Prova Pairlist con una casa di esempio. La demo funziona nel browser, senza account, e riparte da zero quando ricarichi la pagina.",
+		description: "Prova Pairlist con le liste di esempio di Alex e Sam. La demo funziona nel browser, senza account, e riparte da zero quando ricarichi la pagina.",
 		note: "Demo. Tutto resta in questa scheda e riparte da zero quando ricarichi.",
-		action: "Usala davvero",
+		action: "Usa Pairlist",
 	},
 };
 
@@ -185,7 +185,7 @@ const nl: typeof en = {
 	demo: {
 		title: "Pairlist-demo: probeer de gedeelde to-do-lijst",
 		description: "Probeer Pairlist met een voorbeeldhuishouden. De demo draait in je browser, zonder account, en begint opnieuw als je de pagina herlaadt.",
-		note: "Demo. Alles blijft in dit tabblad en begint opnieuw als je herlaadt.",
+		note: "Demo. Alles blijft in dit tabblad en begint opnieuw als je de pagina herlaadt.",
 		action: "Echt gebruiken",
 	},
 };

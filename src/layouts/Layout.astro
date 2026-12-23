@@ -115,6 +115,13 @@ const noindex = !page || hidden.includes(page);
 		margin: 0;
 	}
 
+	/* No single word left on the last line of a heading. */
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+
 	h2 {
 		font-size: clamp(2.625rem, 4.6vw, 4.875rem);
 		letter-spacing: -0.047em;
@@ -134,6 +141,7 @@ const noindex = !page || hidden.includes(page);
 		color: var(--muted);
 		margin-top: 1.25rem;
 		max-width: 60ch;
+		text-wrap: pretty;
 	}
 
 	/* The topic of a section is part of its heading, so the heading also makes sense on its own. */

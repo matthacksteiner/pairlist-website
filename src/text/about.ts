@@ -8,12 +8,12 @@ const en = {
 	sections: [
 		{
 			title: "What it is for",
-			html: `<p>A household needs a list everyone can write to, and everyone needs a list nobody else sees. Pairlist puts both into one app and keeps the data with the people it belongs to: on their phone, on their server or in their own Cloudflare account.</p>
+			html: `<p>A household needs a list everyone can add to, and everyone needs a list nobody else sees. Pairlist puts both into one app and keeps the data with the people it belongs to: on their phone, on their server or in their own Cloudflare account.</p>
 <p>It is deliberately small and made for a couple, a family or flatmates. For companies and large teams there are better tools.</p>`,
 		},
 		{
 			title: "Who builds it",
-			html: `<p>Pairlist is developed by <a href="https://matthiashacksteiner.net/uber-mich">Matthias Hacksteiner</a>, a designer and developer from Innsbruck in Austria. Every change, every release and every known bug is public in {repository}the repository{/}.</p>`,
+			html: `<p>Pairlist is developed by <a href="https://matthiashacksteiner.net/uber-mich">Matthias Hacksteiner</a>, a designer and developer from Innsbruck in Austria. Every change, every release and every known bug is publicly documented in {repository}the repository{/}.</p>`,
 		},
 		{
 			title: "How it is paid for",
@@ -22,7 +22,7 @@ const en = {
 		},
 		{
 			title: "Contact",
-			html: `<p>Questions, bugs and ideas are welcome as {issues}an issue on GitHub{/}. Please report security problems privately, as described in {security}the security policy{/}. An email address is in the {imprint}imprint{/}.</p>`,
+			html: `<p>For questions, bug reports and ideas, {issues}open an issue on GitHub{/}. Please report security problems privately, as described in {security}the security policy{/}. An email address is in the {imprint}imprint{/}.</p>`,
 		},
 	],
 };
@@ -45,12 +45,12 @@ const de: typeof en = {
 		},
 		{
 			title: "Wie es sich finanziert",
-			html: `<p>Gar nicht. Es gibt keinen Bezahltarif, keine Werbung und keine Daten zu verkaufen, denn das Projekt betreibt keinen Server, auf dem deine Listen liegen. Nutzt du die Spracheingabe, zahlst du direkt an den Sprachdienst, den du gewählt hast.</p>
+			html: `<p>Gar nicht. Pairlist kostet nichts und zeigt keine Werbung. Daten zum Verkaufen fallen nicht an, denn deine Listen liegen nie auf einem Server des Projekts. Nutzt du die Spracheingabe, zahlst du direkt an den Sprachdienst, den du gewählt hast.</p>
 <p>Mit der MIT-Lizenz darfst du den Code nutzen, ändern und weitergeben. Sollte das Projekt einmal enden, läuft deine Installation weiter.</p>`,
 		},
 		{
 			title: "Kontakt",
-			html: `<p>Fragen, Fehler und Ideen sind als {issues}Issue auf GitHub{/} willkommen. Sicherheitslücken melde bitte vertraulich, wie in der {security}Security Policy (Englisch){/} beschrieben. Eine E-Mail-Adresse steht im {imprint}Impressum{/}.</p>`,
+			html: `<p>Fragen, Fehler und Ideen kannst du als {issues}Issue auf GitHub{/} eintragen. Sicherheitslücken melde bitte vertraulich, wie in der {security}Security Policy (Englisch){/} beschrieben. Eine E-Mail-Adresse steht im {imprint}Impressum{/}.</p>`,
 		},
 	],
 };
