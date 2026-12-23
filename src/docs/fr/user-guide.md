@@ -1,4 +1,4 @@
-<!-- 2b4cd8aa2cf6 -->
+<!-- 0e4f8bde3db3 -->
 
 # Guide d’utilisation
 
@@ -82,7 +82,7 @@ Tapez une date, un projet ou une priorité dans le titre de la tâche et Pairlis
 
 Les éléments reconnus sont surlignés pendant la saisie. Après `#`, `/` et `@`, une liste de projets, de sections ou d’étiquettes apparaît. Touchez une entrée ou choisissez-la avec les flèches et Entrée. `#Inbox` (ou le nom de la boîte de réception dans la langue de l’interface) place la tâche dans la boîte de réception.
 
-La reconnaissance repose sur des règles. Les dates comme 31.12.2027 et 2027-12-31 fonctionnent aussi. Elle comprend les formules de date courantes dans ces langues, mais pas les durées comme `pendant 45 min` ni les rappels relatifs comme `!30 min avant`. Un nombre seul comme `3` ou `24.12` n’est lu comme une date qu’à la fin du titre ou après un mot comme `le`. Une heure reconnue crée un rappel. Choisissez un projet existant avec `#` et une section existante de ce projet avec `/`. Ajoutez de nouvelles sections avec le champ **Section**. Les éléments inconnus comme `#123` ou `/lait` restent dans le titre. La recherche trouve les `@étiquettes`. `p1` est la priorité la plus haute, `p4` la plus basse.
+La reconnaissance repose sur des règles. Les dates comme 31.12.2027 et 2027-12-31 fonctionnent aussi. Elle comprend les formules de date courantes dans ces langues, mais pas les durées comme `pendant 45 min` ni les rappels relatifs comme `!30 min avant`. Une indication courte comme `le 3` ou `24.12` n’est lue comme une date qu’à la fin du titre ou après un mot comme `le`. Une heure reconnue crée un rappel. Choisissez un projet existant avec `#` et une section existante de ce projet avec `/`. Ajoutez de nouvelles sections avec le champ **Section**. Les éléments inconnus comme `#123` ou `/lait` restent dans le titre. La recherche trouve les `@étiquettes`. `p1` est la priorité la plus haute, `p4` la plus basse.
 
 Une tâche ouverte et les listes affichent les champs avec les mêmes signes que vous tapez : `#Maison`, `/Cuisine`, `p1`, `@tôt`, `!08:00` pour un rappel et `+Anna` pour la personne à qui la tâche est assignée. Dans la tâche ouverte, cliquez sur l’un d’eux ou touchez-le pour le modifier ; dans le navigateur, vous modifiez le projet, la section et les étiquettes sur place. Le contour du cercle d’une tâche indique aussi la priorité : il prend la couleur de la priorité et s’épaissit pour `p2` et `p1`. Là où vous choisissez une priorité, trois barres montrent son niveau, toutes pleines pour `p1` et aucune pour `p4`.
 

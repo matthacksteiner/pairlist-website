@@ -1,4 +1,4 @@
-<!-- 2b4cd8aa2cf6 -->
+<!-- 0e4f8bde3db3 -->
 
 # Guía de uso
 
@@ -82,7 +82,7 @@ Escribe una fecha, un proyecto o una prioridad en el título de la tarea y Pairl
 
 Las partes reconocidas se resaltan mientras escribes. Después de `#`, `/` y `@` aparece una lista de proyectos, secciones o etiquetas. Toca una entrada o elígela con las flechas y Enter. `#Inbox` (o el nombre de la bandeja de entrada en el idioma de la interfaz) envía la tarea a la bandeja de entrada.
 
-El reconocimiento se basa en reglas. También funcionan fechas como 31.12.2027 y 2027-12-31. Entiende las expresiones de fecha habituales en estos idiomas, salvo duraciones como `durante 45 min` y recordatorios relativos como `!30 min antes`. Un número suelto como `3.` o `24.12` solo cuenta como fecha al final del título o después de una palabra como `el`. Una hora reconocida crea un recordatorio. Elige un proyecto existente con `#` y una sección existente de ese proyecto con `/`. Las secciones nuevas se añaden en el campo **Sección**. Las partes desconocidas, como `#123` o `/milk`, se quedan en el título. La búsqueda encuentra las `@labels`. `p1` es la prioridad más alta y `p4`, la más baja.
+El reconocimiento se basa en reglas. También funcionan fechas como 31.12.2027 y 2027-12-31. Entiende las expresiones de fecha habituales en estos idiomas, salvo duraciones como `durante 45 min` y recordatorios relativos como `!30 min antes`. Una indicación breve como `el 3` o `24.12` solo cuenta como fecha al final del título o después de una palabra como `el`. Una hora reconocida crea un recordatorio. Elige un proyecto existente con `#` y una sección existente de ese proyecto con `/`. Las secciones nuevas se añaden en el campo **Sección**. Las partes desconocidas, como `#123` o `/milk`, se quedan en el título. La búsqueda encuentra las `@labels`. `p1` es la prioridad más alta y `p4`, la más baja.
 
 Una tarea abierta y las listas muestran los campos con los mismos signos que escribes: `#Home`, `/Kitchen`, `p1`, `@early`, `!08:00` para un recordatorio y `+Anna` para la persona asignada. Haz clic o toca uno en la tarea abierta para cambiarlo; en el navegador, el proyecto, la sección y las etiquetas se editan allí mismo. El anillo del círculo de una tarea también muestra la prioridad: toma el color de la prioridad y es más grueso en `p2` y `p1`. Donde se elige la prioridad, tres barras indican el nivel: todas rellenas en `p1` y ninguna en `p4`.
 
