@@ -1,0 +1,38 @@
+---
+import common from "../text/common";
+import { apk, release } from "../release";
+import type { Lang } from "../routes";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = common[lang];
+const locale = lang === "en" ? "en-GB" : lang;
+const details =
+	release &&
+	t.apkDetails
+		.replace("{date}", release.date.toLocaleDateString(locale, { dateStyle: "long" }))
+		.replace("{size}", release.megabytes.toLocaleString(locale, { maximumFractionDigits: 1 }));
+---
+
+<div>
+	<a class="button" href={apk}>{t.getApk} <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+	{details && <span>{details}</span>}
+</div>
+
+<style>
+	div {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.875rem 1.25rem;
+		margin-top: 1.875rem;
+	}
+
+	.button svg {
+		rotate: 90deg;
+	}
+
+	span {
+		color: var(--muted);
+		font-size: 0.9375rem;
+	}
+</style>

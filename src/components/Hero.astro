@@ -1,5 +1,12 @@
 ---
 import Screen from "./Screen.astro";
+import home from "../text/home";
+import common from "../text/common";
+import { apk } from "../release";
+import { to, type Lang } from "../routes";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = home[lang].hero;
 ---
 
 <section class="hero">
@@ -10,19 +17,14 @@ import Screen from "./Screen.astro";
 					<path pathLength="1" d="M5 21 Q162 -2 392 12 Q185 10 119 23" stroke="#ffe943" stroke-width="8"></path>
 				</svg></span
 			><span class="visually-hidden"> – </span>
-			<span class="tagline">Your tasks, <br />solo or shared.</span>
+			<span class="tagline">{t.tagline[0]} <br />{t.tagline[1]}</span>
 		</h1>
-		<p>
-			Plan your day privately or share lists with your household. <mark>Free and open source</mark>, on your own server, on
-			Cloudflare or just on your phone.
-		</p>
+		<p set:html={t.lead} />
 		<div class="actions">
-			<a class="button" href="#setup">Choose how to run it <svg><use href="#arrow"></use></svg></a>
-			<a class="tour" href="#features">Explore features <svg><use href="#arrow"></use></svg></a>
+			<a class="button" href={to("demo", lang)}>{common[lang].tryDemo} <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+			<a class="tour" href={apk}>{common[lang].getApk} <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
 		</div>
-		<div class="free">
-			<img src="icon.svg" width="22" height="22" alt="" /> One person sets it up. Everyone else just signs in.
-		</div>
+		<a class="free" href="#setup"><img src="/icon.svg" width="22" height="22" alt="" /> {t.note}</a>
 	</div>
 	<div class="art">
 		<!-- The same drawing as around the cards in the app's introduction, drawn in the same order. -->
@@ -44,14 +46,14 @@ import Screen from "./Screen.astro";
 		</svg>
 		<div class="desktop">
 			<div class="bar"><i></i><i></i><i></i></div>
-			<Screen name="today" alt="Pairlist desktop showing Alex and Sam’s tasks for today" hero />
+			<Screen name={`today-${lang}`} alt={t.desktop} hero />
 		</div>
 		<div class="phone">
-			<div class="status">9:41 <span>▴ ◒ ▰</span></div>
-			<Screen name="groceries" alt="Shared groceries project in the mobile browser" hero />
+			<div class="status" aria-hidden="true">9:41 <span>▴ ◒ ▰</span></div>
+			<Screen name={`groceries-${lang}`} alt={t.phone} hero />
 		</div>
 	</div>
-	<a class="scroll" href="#features"><span></span>Scroll to explore</a>
+	<a class="scroll" href="#features"><span></span>{t.scroll}</a>
 </section>
 
 <script>
@@ -124,8 +126,12 @@ import Screen from "./Screen.astro";
 		margin-top: 1rem;
 	}
 
+	.free {
+		text-decoration: none;
+	}
+
 	/* A highlighter stroke, drawn in after the hero has settled, so "free and open source" is not skimmed over. */
-	mark {
+	p :global(mark) {
 		padding: 0 0.2em;
 		margin: 0 -0.1em;
 		border-radius: 0.3em 0.15em;

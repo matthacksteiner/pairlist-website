@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Top from "../components/Top.astro";
+import Section from "../components/Section.astro";
+import Guide from "../components/Guide.astro";
+import Diagram from "../components/Diagram.astro";
+import End from "../components/End.astro";
+import Footer from "../components/Footer.astro";
+import hosting from "../text/hosting";
+import { paths } from "../routes";
+
+export const getStaticPaths = () => paths("hosting", ["hosting"]);
+
+const { lang } = Astro.props as { lang: keyof typeof hosting };
+const t = hosting[lang];
+---
+
+<Layout page="hosting" lang={lang} title={t.title} description={t.description}>
+	<Header page="hosting" lang={lang} />
+	<main id="content">
+		<Top title={t.h1} lead={t.lead}>
+			<div class="actions">
+				<a class="button" href="#docker">{t.docker} <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+				<a class="second" href="#cloudflare">{t.cloudflare}</a>
+			</div>
+		</Top>
+		<Section lang={lang} title={t.choose.title} html={t.choose.html} table={{ head: t.choose.head, rows: t.choose.rows }} />
+		<Guide lang={lang} id="docker" {...t.steps.docker} copy={t.copy}>
+			<Diagram {...t.diagram} />
+		</Guide>
+		<Guide lang={lang} id="cloudflare" {...t.steps.cloudflare} copy={t.copy} />
+		<div class="rest">
+			{t.sections.map((section) => <Section lang={lang} {...section} copy={t.copy} />)}
+		</div>
+		<End lang={lang} {...t.end} />
+	</main>
+	<Footer page="hosting" lang={lang} />
+</Layout>
+
+<style>
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.75rem;
+		margin-top: 1.875rem;
+	}
+
+	.button svg {
+		rotate: 90deg;
+	}
+
+	.second {
+		font-weight: 650;
+	}
+
+	.rest > :global(section:first-child) {
+		border-top: 0;
+	}
+</style>

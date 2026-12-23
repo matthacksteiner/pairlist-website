@@ -1,47 +1,58 @@
 ---
-const title = "Pairlist — Free open-source task manager for web and Android";
-const description =
-	"Manage tasks on your own or share projects with your household. Run Pairlist on your own server, on Cloudflare Workers or only on your Android phone. Free and open source, with reminders and unlimited tasks, projects and people.";
-const canonical = Astro.site?.href;
-const social = Astro.site ? new URL("pairlist.png", Astro.site).href : "/pairlist.png";
-const schema = {
-	"@context": "https://schema.org",
-	"@type": "SoftwareApplication",
-	name: "Pairlist",
-	applicationCategory: "ProductivityApplication",
-	operatingSystem: "Web, Android 8+",
-	description,
-	url: canonical,
-	image: social,
-	isAccessibleForFree: true,
-	downloadUrl: "https://github.com/matthacksteiner/pairlist/releases",
-	offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
-	inLanguage: ["en", "de", "fr", "es", "it", "nl"],
-};
+import { hidden, routes, to, type Lang, type Page } from "../routes";
+import common from "../text/common";
+
+interface Props {
+	page?: Page;
+	lang?: Lang;
+	title: string;
+	description?: string;
+	schema?: object;
+}
+
+const { page, lang = "en", title, description, schema } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = page && absolute(to(page, lang));
+const versions = page ? (Object.entries(routes[page]) as [Lang, string][]) : [];
+const social = absolute("/pairlist.png");
+const noindex = !page || hidden.includes(page);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
-		<meta name="description" content={description} />
+		{description && <meta name="description" content={description} />}
+		{noindex && <meta name="robots" content="noindex" />}
 		{canonical && <link rel="canonical" href={canonical} />}
+		{
+			versions.length > 1 && !noindex && (
+				<>
+					{versions.map(([code, path]) => (
+						<link rel="alternate" hreflang={code} href={absolute(path)} />
+					))}
+					<link rel="alternate" hreflang="x-default" href={absolute(routes[page!].en)} />
+				</>
+			)
+		}
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Pairlist" />
 		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
+		{description && <meta property="og:description" content={description} />}
+		<meta property="og:locale" content={lang} />
 		{canonical && <meta property="og:url" content={canonical} />}
 		<meta property="og:image" content={social} />
-		<meta property="og:image:alt" content="Pairlist task manager on desktop and mobile" />
+		<meta property="og:image:alt" content="Pairlist on desktop and mobile" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="theme-color" content="#fbfaf5" />
-		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
-		<link rel="icon" href="icon.svg" />
-		<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
+		{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+		<link rel="icon" href="/icon.svg" />
+		<link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin />
 	</head>
 	<body id="top">
+		<a class="skip" href="#content">{common[lang].skip}</a>
 		<svg class="sprite" xmlns="http://www.w3.org/2000/svg">
 			<symbol id="arrow" viewBox="0 0 24 24">
 				<path d="M3 12h17m-7-7 7 7-7 7"></path>
@@ -125,6 +136,13 @@ const schema = {
 		max-width: 60ch;
 	}
 
+	/* The topic of a section is part of its heading, so the heading also makes sense on its own. */
+	h1 small,
+	h2 small {
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
 	small {
 		display: block;
 		font-weight: 700;
@@ -162,6 +180,26 @@ const schema = {
 
 	.wrap {
 		padding: 6.875rem var(--pad);
+	}
+
+	.skip {
+		position: absolute;
+		left: 1rem;
+		top: -4rem;
+		z-index: 10;
+		padding: 0.75rem 1.25rem;
+		border-radius: 6.25rem;
+		background: var(--ink);
+		color: white;
+	}
+
+	.skip:focus {
+		top: 1rem;
+	}
+
+	:focus-visible {
+		outline: 0.1875rem solid currentColor;
+		outline-offset: 0.1875rem;
 	}
 
 	.button {

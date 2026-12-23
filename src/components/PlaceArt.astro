@@ -1,0 +1,63 @@
+---
+// A geofence, drawn: a way leads into the circle around the shop, and there the phone rings.
+---
+
+<svg viewBox="0 0 560 480" aria-hidden="true">
+	<path
+		class="area"
+		d="M168 236C152 128 246 44 352 52C462 60 540 132 532 244C524 354 436 424 330 414C238 405 182 338 168 236Z"></path>
+	<path class="way" d="M12 442C70 380 40 318 104 296C176 270 214 318 276 292"></path>
+	<path class="ink" d="M302 206v82h104v-82M290 206l18-48h92l18 48M290 206q16 22 32 0 16 22 32 0 16 22 32 0 16 22 32 0M340 288v-46h30v46"></path>
+	<circle class="you" cx="0" cy="0" r="13"></circle>
+	<g class="ring">
+		<path class="ink" d="M326 118q28-22 56 0M340 134q14-10 28 0"></path>
+	</g>
+	<path class="ink radius" d="M420 250l104 10m-16-14 16 14-19 11"></path>
+</svg>
+
+<style>
+	svg {
+		display: block;
+		width: 100%;
+		max-width: 35rem;
+		height: auto;
+		margin: auto;
+		stroke-width: 5;
+		overflow: visible;
+	}
+
+	.area {
+		fill: var(--yellow);
+		stroke: none;
+	}
+
+	.way {
+		stroke-dasharray: 2 14;
+	}
+
+	/* Walks in once and stays, then the bell lines show up. */
+	.you {
+		fill: var(--ink);
+		stroke: var(--paper);
+		offset-path: path("M12 442C70 380 40 318 104 296C176 270 214 318 276 292");
+		offset-distance: 100%;
+		animation: walk 2.2s 0.5s cubic-bezier(0.4, 0, 0.4, 1) both;
+	}
+
+	.ring {
+		animation: ring 0.4s 2.7s ease-out both;
+	}
+
+	@keyframes walk {
+		from {
+			offset-distance: 0%;
+		}
+	}
+
+	@keyframes ring {
+		from {
+			opacity: 0;
+			translate: 0 0.5rem;
+		}
+	}
+</style>

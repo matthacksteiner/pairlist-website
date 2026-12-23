@@ -1,0 +1,62 @@
+---
+const { client, server, parts } = Astro.props as { client: string; server: string; parts: string[][] };
+---
+
+<figure>
+	<b>{client}</b>
+	<span class="arrow" aria-hidden="true">↓</span>
+	<div role="group" aria-label={server}>
+		<small>{server}</small>
+		<ul>
+			{
+				parts.map(([name, detail]) => (
+					<li>
+						<b>{name}</b>
+						{detail}
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</figure>
+
+<style>
+	figure {
+		margin: 0 0 3.5rem;
+		text-align: center;
+	}
+
+	b {
+		display: block;
+		color: white;
+		font-size: 1.25rem;
+		font-weight: 650;
+	}
+
+	.arrow {
+		display: block;
+		margin: 0.25rem 0;
+		color: var(--yellow);
+		font-size: 1.75rem;
+	}
+
+	div {
+		padding: 1.5rem;
+		border: 0.0625rem dashed #ffffff70;
+		border-radius: 1.25rem;
+	}
+
+	small {
+		color: var(--yellow);
+		letter-spacing: 0.08em;
+	}
+
+	ul {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+</style>

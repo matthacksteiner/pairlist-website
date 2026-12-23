@@ -1,28 +1,23 @@
 ---
 import Screen from "./Screen.astro";
+import Download from "./Download.astro";
+import home from "../text/home";
+import { to, type Lang } from "../routes";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = home[lang].android;
 ---
 
 <section id="android" class="wrap">
 	<div class="text">
-		<small>Android 8 and up · iPhone</small>
-		<h2>Take your list with you.</h2>
-		<p>
-			Download the APK from GitHub Releases and allow your browser to install it. On first start, choose{" "}
-			<b>Only on this phone</b> to keep your tasks there without an account. Or choose <b>With my server</b> to sign in,
-			share projects and sync across devices. The app tells you about new versions and installs them when you ask.
-		</p>
-		<a class="button" href="https://github.com/matthacksteiner/pairlist/releases">Get the APK on GitHub ↗</a>
-		<p class="ios">
-			<b>On iPhone?</b> Open your server in Safari, tap Share and choose Add to Home Screen. Pairlist then opens like an
-			app.
-		</p>
+		<h2><small>{t.topic}</small> {t.title}</h2>
+		<p set:html={t.body} />
+		<Download lang={lang} />
+		<a class="all" href={to("android", lang)}>{t.more} →</a>
+		<p class="ios" set:html={t.ios} />
 	</div>
 	<div class="phone">
-		<Screen
-			name="android"
-			alt="Today in the Android app in dark mode"
-			sizes="(max-width: 53.125rem) 210px, 320px"
-		/>
+		<Screen name="android" alt={t.alt} sizes="(max-width: 53.125rem) 210px, 320px" />
 	</div>
 </section>
 
@@ -39,8 +34,10 @@ import Screen from "./Screen.astro";
 		width: 55%;
 	}
 
-	.button {
-		margin-top: 1.875rem;
+	.all {
+		display: inline-block;
+		margin-top: 1.5rem;
+		font-weight: 650;
 	}
 
 	.ios {
@@ -51,7 +48,7 @@ import Screen from "./Screen.astro";
 		font-size: 1rem;
 	}
 
-	.ios b {
+	.ios :global(b) {
 		color: var(--ink);
 		font-weight: 650;
 	}

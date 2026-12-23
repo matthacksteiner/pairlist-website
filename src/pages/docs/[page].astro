@@ -1,0 +1,159 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Prose from "../../components/Prose.astro";
+import Footer from "../../components/Footer.astro";
+import hosting from "../../text/hosting";
+import { docs, render, type Doc } from "../../docs";
+import { repository } from "../../release";
+import { to } from "../../routes";
+
+export const getStaticPaths = () => (Object.keys(docs) as Doc[]).map((page) => ({ params: { page } }));
+
+const page = Astro.params.page as Doc;
+const { title, description } = docs[page];
+const { heading, chapters, html } = render(page);
+---
+
+<Layout page={page} title={title} description={description}>
+	<Header page={page} lang="en" />
+	<main id="content">
+		<aside>
+			<nav aria-label="Documentation">
+				<a href={to("docs", "en")}>Documentation</a>
+				{
+					(Object.keys(docs) as Doc[]).map((name) => (
+						<a href={to(name, "en")} aria-current={name === page ? "page" : undefined}>
+							{docs[name].name}
+						</a>
+					))
+				}
+			</nav>
+			<details open>
+				<summary>On this page</summary>
+				<nav aria-label="On this page">
+					{chapters.map(({ id, title }) => <a href={"#" + id}>{title}</a>)}
+				</nav>
+			</details>
+			<script is:inline>
+				// On a phone the list of chapters would push the text off the screen. Runs before the first paint.
+				if (matchMedia("(max-width: 53.125rem)").matches) document.querySelector("aside details").open = false;
+			</script>
+		</aside>
+		<article>
+			<h1>{heading}</h1>
+			<Prose copy={hosting.en.copy}><Fragment set:html={html} /></Prose>
+			<p><a href={`${repository}/blob/main/docs/${page}.md`}>Improve this page on GitHub</a></p>
+		</article>
+	</main>
+	<Footer page={page} lang="en" />
+</Layout>
+
+<style>
+	main {
+		display: grid;
+		grid-template-columns: 15rem minmax(0, 1fr);
+		gap: 2rem clamp(2rem, 6vw, 6rem);
+		padding: 2rem var(--pad) 5rem;
+	}
+
+	aside {
+		position: sticky;
+		top: 2rem;
+		align-self: start;
+		max-height: calc(100vh - 4rem);
+		overflow-y: auto;
+		font-size: 0.9375rem;
+	}
+
+	nav {
+		display: grid;
+	}
+
+	nav a {
+		padding: 0.3125rem 0;
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	nav [aria-current] {
+		color: var(--ink);
+		font-weight: 690;
+	}
+
+	details {
+		margin-top: 1.5rem;
+		padding-top: 1.5rem;
+		border-top: 0.0625rem solid #12172626;
+	}
+
+	summary {
+		margin-bottom: 0.375rem;
+		font-weight: 690;
+		cursor: pointer;
+	}
+
+	h1 {
+		margin-bottom: 2rem;
+		font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+		font-weight: 720;
+		letter-spacing: -0.045em;
+		line-height: 1.04;
+	}
+
+	article {
+		min-width: 0;
+	}
+
+	article :global(h2) {
+		margin-top: 4rem;
+		font-size: clamp(1.75rem, 2.4vw, 2.375rem);
+		letter-spacing: -0.035em;
+		line-height: 1.12;
+	}
+
+	article :global(:is(h2, h3)) {
+		scroll-margin-top: 1.5rem;
+	}
+
+	article :global(.scroll) {
+		margin-top: 1.25rem;
+		overflow-x: auto;
+	}
+
+	article :global(table) {
+		min-width: 100%;
+		border-collapse: collapse;
+		font-size: 1rem;
+		line-height: 1.45;
+		text-align: left;
+	}
+
+	article :global(:is(th, td)) {
+		min-width: 9rem;
+		padding: 0.75rem 1.25rem 0.75rem 0;
+		border-bottom: 0.0625rem solid #12172626;
+		vertical-align: top;
+	}
+
+	article :global(td code) {
+		overflow-wrap: normal;
+	}
+
+	article > p {
+		margin-top: 4rem;
+		font-size: 1rem;
+	}
+
+	@media (max-width: 53.125rem) {
+		main {
+			grid-template-columns: minmax(0, 1fr);
+			padding-top: 1rem;
+		}
+
+		aside {
+			position: static;
+			max-height: none;
+		}
+	}
+</style>

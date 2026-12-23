@@ -1,42 +1,21 @@
 ---
-const releases = "https://github.com/matthacksteiner/pairlist/releases";
+import common from "../text/common";
+import home from "../text/home";
+import { apk } from "../release";
+import { to, type Lang } from "../routes";
 
-// Read at build time. If GitHub is unreachable or the repository is private, the line is left out.
-async function latestRelease() {
-	try {
-		const response = await fetch("https://api.github.com/repos/matthacksteiner/pairlist/releases/latest", {
-			headers: { Accept: "application/vnd.github+json" },
-			signal: AbortSignal.timeout(4000),
-		});
-		if (!response.ok) return;
-		const { published_at } = await response.json();
-		return new Date(published_at);
-	} catch {
-		return;
-	}
-}
-
-const released = await latestRelease();
+// The closing call of a page. A page can bring its own words, the buttons stay the same.
+const { lang, title, body } = Astro.props as { lang: Lang; title?: string; body?: string };
+const t = common[lang];
 ---
 
 <section class="end">
-	<h2>Free. Without limits.</h2>
-	<p>
-		Unlimited people, projects and tasks. Every feature included, MIT licensed.<br />Your data stays on your server,
-		in your Cloudflare account or on your phone. You pay only for hosting and the speech service you choose.
-	</p>
-	<a href="#setup" class="button">Choose how to run it <svg><use href="#arrow"></use></svg></a>
-	{
-		released && (
-			<a class="release" href={releases}>
-				Latest release on{" "}
-				<time datetime={released.toISOString()}>
-					{released.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
-				</time>{" "}
-				↗
-			</a>
-		)
-	}
+	<h2>{title ?? home[lang].end.title}</h2>
+	<p>{body ?? home[lang].end.body}</p>
+	<div class="actions">
+		<a href={to("demo", lang)} class="button">{t.tryDemo} <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+		<a href={apk} class="second">{t.getApk}</a>
+	</div>
 </section>
 
 <style>
@@ -53,14 +32,17 @@ const released = await latestRelease();
 		max-width: 72ch;
 	}
 
-	.button {
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem 1.75rem;
 		margin-top: 1.875rem;
 	}
 
-	.release {
-		margin-top: 1.25rem;
-		color: var(--muted);
-		font-size: 0.875rem;
+	.second {
+		font-weight: 650;
 	}
 
 	@media (max-width: 53.125rem) {

@@ -1,0 +1,85 @@
+---
+import Screen from "./Screen.astro";
+
+// A phone on the yellow blob of the hero, cut off at the lower edge.
+const { name, alt, status = false } = Astro.props;
+---
+
+<div class="scene">
+	<svg viewBox="0 0 800 700" aria-hidden="true">
+		<path
+			class="blob"
+			d="M64 372C35 209 193 30 398 36C605 42 774 98 785 324C797 550 626 668 388 650C210 636 97 559 64 372Z"></path>
+		<path class="ink" pathLength="1" d="M61 132l-43-13m66-13L52 64m60 29-8-44"></path>
+		<path class="ink" pathLength="1" d="M738 136l30-37m-15 58 45-16"></path>
+	</svg>
+	<div class="phone">
+		{status && <div class="status" aria-hidden="true">9:41</div>}
+		<Screen name={name} alt={alt} hero sizes="(max-width: 53.125rem) 210px, 270px" />
+	</div>
+</div>
+
+<style>
+	.scene {
+		position: relative;
+		max-width: 34rem;
+		height: clamp(22rem, 36vw, 33rem);
+		margin: auto;
+	}
+
+	svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		stroke-width: 5.2;
+		overflow: visible;
+	}
+
+	.blob {
+		fill: var(--yellow);
+		stroke: none;
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: grow 0.35s 0.1s cubic-bezier(0.2, 0, 0, 1) both;
+	}
+
+	.ink {
+		stroke-dasharray: 1 2;
+		animation: draw 0.3s 0.5s linear both;
+	}
+
+	.phone {
+		inset: 4% 0 auto;
+		width: clamp(12.5rem, 18vw, 16.875rem);
+		margin: auto;
+		transform: rotate(5deg);
+		animation: drop 0.6s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+	}
+
+	.status {
+		padding: 3cqw 9%;
+		font-size: 4.5cqw;
+		font-weight: 700;
+	}
+
+	@keyframes grow {
+		from {
+			opacity: 0;
+			scale: 0.85;
+		}
+	}
+
+	@keyframes draw {
+		from {
+			stroke-dashoffset: 1.1;
+		}
+	}
+
+	@keyframes drop {
+		from {
+			opacity: 0;
+			translate: 0 3rem;
+		}
+	}
+</style>

@@ -1,0 +1,97 @@
+---
+// The opening of a subpage. Without a picture in the slot "art" the text takes the whole width.
+interface Props {
+	title: string;
+	lead: string;
+	note?: string;
+}
+const { title, lead, note } = Astro.props;
+const art = Astro.slots.has("art");
+// "To-do" stays in one piece at the end of a line.
+const parts = title.split(/(\S*to-do\S*)/i);
+---
+
+<div class:list={["top", { art }]}>
+	<div class="text">
+		<h1>{parts.map((part, i) => (i % 2 ? <span>{part}</span> : part))}</h1>
+		<p class="lead">{lead}</p>
+		<slot />
+		{note && <p class="note">{note}</p>}
+	</div>
+	{
+		art && (
+			<div class="picture">
+				<slot name="art" />
+			</div>
+		)
+	}
+</div>
+
+<style>
+	.top {
+		padding: clamp(2rem, 5vw, 4.5rem) var(--pad) clamp(3.5rem, 6vw, 6rem);
+		overflow: hidden;
+	}
+
+	.art {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		align-items: center;
+		gap: 2rem clamp(2rem, 5vw, 5rem);
+	}
+
+	h1 {
+		max-width: 16em;
+		font-size: clamp(2.5rem, 5.2vw, 5.25rem);
+		font-weight: 720;
+		letter-spacing: -0.045em;
+		line-height: 1.02;
+		text-wrap: balance;
+	}
+
+	h1 span {
+		white-space: nowrap;
+	}
+
+	.art h1 {
+		font-size: clamp(2.5rem, 4.6vw, 4.625rem);
+	}
+
+	.lead {
+		max-width: 36em;
+		margin-top: 1.75rem;
+	}
+
+	.note {
+		max-width: 36em;
+		margin-top: 2rem;
+		padding-top: 1.25rem;
+		border-top: 0.0625rem solid #12172626;
+		font-size: 1rem;
+	}
+
+	.text > :global(*) {
+		animation: rise 0.45s cubic-bezier(0.2, 0, 0, 1) both;
+	}
+
+	.text > :global(:nth-child(2)) {
+		animation-delay: 0.06s;
+	}
+
+	.text > :global(:nth-child(n + 3)) {
+		animation-delay: 0.12s;
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 1rem;
+		}
+	}
+
+	@media (max-width: 53.125rem) {
+		.art {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

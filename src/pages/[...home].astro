@@ -1,0 +1,44 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Home from "../components/Home.astro";
+import Footer from "../components/Footer.astro";
+import home from "../text/home";
+import { languages, paths, to, type Lang } from "../routes";
+import { apk, repository } from "../release";
+
+export const getStaticPaths = () => paths("home", ["home"]);
+
+const { lang } = Astro.props as { lang: Lang };
+const { title, description } = home[lang];
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const url = absolute(to("home", lang));
+const schema = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{ "@type": "WebSite", name: "Pairlist", url: absolute("/"), sameAs: repository, inLanguage: Object.keys(languages) },
+		{
+			"@type": "SoftwareApplication",
+			name: "Pairlist",
+			applicationCategory: "ProductivityApplication",
+			operatingSystem: "Web, Android 8+",
+			description,
+			url,
+			image: absolute("/pairlist.png"),
+			isAccessibleForFree: true,
+			license: repository + "/blob/main/LICENSE",
+			downloadUrl: apk,
+			offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+			inLanguage: Object.keys(languages),
+		},
+	],
+};
+---
+
+<Layout page="home" lang={lang} title={title} description={description} schema={schema}>
+	<Header page="home" lang={lang} />
+	<main id="content">
+		<Home lang={lang} />
+	</main>
+	<Footer page="home" lang={lang} />
+</Layout>

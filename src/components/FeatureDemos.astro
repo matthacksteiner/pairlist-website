@@ -1,15 +1,31 @@
 ---
-const { demo } = Astro.props;
+import home from "../text/home";
+import type { Lang } from "../routes";
+
+const { demo, lang } = Astro.props as { demo: string; lang: Lang };
 // Like the cards in the app's introduction, every other card leans the other way and its drawing is mirrored.
 const flip = ["task entry", "voice input", "task assignment", "reminder", "offline sync"].indexOf(demo) % 2 === 1;
 
-const words = [
-	{ text: "Buy milk", x: 24, width: 90 },
-	{ text: "tomorrow", x: 124, width: 105 },
-	{ text: "8am", x: 239, width: 46 },
-	{ text: "p1", x: 295, width: 25 },
-	{ text: "#Groceries", x: 330, width: 118 },
-];
+const t = home[lang].demo;
+
+// How wide each word of the typed line is at 22 px, measured in the browser. The line shrinks to fit the card.
+const measured = {
+	en: [91, 102, 47, 23, 114],
+	de: [135, 80, 57, 23, 92],
+	fr: [154, 77, 27, 23, 99],
+	es: [154, 83, 51, 23, 95],
+	it: [174, 78, 58, 23, 78],
+	nl: [123, 80, 55, 23, 170],
+}[lang];
+const gap = 10;
+const scale = Math.min(1, (424 - 4 * gap) / measured.reduce((sum, width) => sum + width));
+const words = t.entry.words.map((text, i) => ({
+	text,
+	width: measured[i] * scale,
+	x: 24 + measured.slice(0, i).reduce((sum, width) => sum + width * scale + gap, 0),
+}));
+// The line through the finished task, as wide as its title.
+const strike = { en: 95, de: 141, fr: 161, es: 161, it: 182, nl: 128 }[lang];
 ---
 
 <div class:list={["visual", { flip }]}>
@@ -22,7 +38,7 @@ const words = [
 {demo === "task entry" && (
 <div data-demo="task entry">
 	<svg viewBox="0 0 472 166" aria-hidden="true">
-		<g font-size="22" font-weight="600">
+		<g font-size={22 * scale} font-weight="600">
 			{words.map(({ text, x, width }, i) => (
 				<g>
 					{i > 0 && <rect data-step={i} x={x-4} y="19" width={width+8} height="32" fill="#fff574" rx="5" />}
@@ -35,7 +51,7 @@ const words = [
 		<g font-size="17" font-weight="550" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 			<g data-step="1" fill="#965400">
 				<path stroke="currentColor" color="#965400" fill="none" d="M25 78h18v17H25zM25 84h18M29 75v6m10-6v6"/>
-				<text x="51" y="93">Tomorrow</text>
+				<text x="51" y="93">{t.entry.date}</text>
 			</g>
 			<g data-step="2">
 				<path stroke="currentColor" fill="none" d="M168 86a9 9 0 1 0 18 0 9 9 0 1 0-18 0M177 81v6l4 2M166 79l4-4m14 0 4 4"/>
@@ -46,12 +62,12 @@ const words = [
 				<text x="301" y="93">p1</text>
 			</g>
 			<path stroke="#eee" d="M0 112H472"/>
-			<text data-step="4" x="24" y="146"># Groceries</text>
+			<text data-step="4" x="24" y="146"># {t.entry.project}</text>
 			<circle cx="430" cy="139" r="20"/>
 			<path stroke="#fff574" d="M430 147v-16m-7 7 7-7 7 7" fill="none"/>
 		</g>
 	</svg>
-	<button type="button" aria-label="Replay task entry" hidden>
+	<button type="button" aria-label={t.replay} hidden>
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 			<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>
 		</svg>
@@ -71,31 +87,30 @@ const words = [
 					<path data-wave d={`M${113+i*8} 32v48`} stroke="currentColor" stroke-width="4"/>
 				))}
 			</g>
-			<text data-at="540" x="25" y="126">“Buy milk,</text>
-			<text data-at="1070" x="128" y="126">pick up the dry cleaning</text>
-			<text data-at="1920" x="25" y="163">and call Mum tomorrow.”</text>
+			<text x="25" y="126"><tspan data-at="540">{t.voice.lines[0]}</tspan>{" "}<tspan data-at="1070">{t.voice.lines[1]}</tspan></text>
+			<text data-at="1920" x="25" y="163">{t.voice.lines[2]}</text>
 		</g>
-		{["Buy milk", "Pick up the dry cleaning", "Call Mum"].map((task,i) => (
+		{t.voice.tasks.map((task,i) => (
 			<g data-at={3190+i*160} transform={`translate(0 ${30+i*46})`}>
 				<circle cx="34" r="10" stroke="#868c96" fill="none"/>
 				<text x="58" y="7">{task}</text>
 				<path d="M24 23h424" stroke="#e6e7ea"/>
 			</g>
 		))}
-		<text data-at="3510" x="446" y="129" text-anchor="end" fill="#965400" font-size="18">Tomorrow</text>
+		<text data-at="3510" x="446" y="129" text-anchor="end" fill="#965400" font-size="18">{t.voice.date}</text>
 		<g data-at="3700">
 			<g data-until="4670" opacity="0">
 				<rect x="295" y="156" width="154" height="44" rx="22"/>
-				<text x="372" y="185" text-anchor="middle" fill="#fff574" font-size="18">Add 3 tasks</text>
+				<text x="372" y="185" text-anchor="middle" fill="#fff574" font-size="18">{t.voice.add}</text>
 				<circle data-tap cx="416" cy="182" r="16" fill="white" opacity="0"/>
 			</g>
 			<g data-at="4820" fill="#237147">
 				<path d="M26 178l7 7 14-16" fill="none" stroke="#237147" stroke-width="3"/>
-				<text x="58" y="184" font-size="18">3 tasks added</text>
+				<text x="58" y="184" font-size="18">{t.voice.added}</text>
 			</g>
 		</g>
 	</svg>
-	<button type="button" aria-label="Replay voice input" hidden>
+	<button type="button" aria-label={t.replay} hidden>
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 			<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>
 		</svg>
@@ -105,11 +120,11 @@ const words = [
 {demo === "task assignment" && (
 <div data-demo="task assignment">
 	<svg viewBox="0 0 472 188" aria-hidden="true">
-		<text x="24" y="38" font-size="17" fill="#59616e"># Summer trip</text>
+		<text x="24" y="38" font-size="17" fill="#59616e"># {t.share.project}</text>
 		<circle cx="34" cy="77" r="10" stroke="#828893" fill="none"/>
-		<text x="56" y="84" font-size="23" font-weight="600">Book the train tickets</text>
+		<text x="56" y="84" font-size="23" font-weight="600">{t.share.task}</text>
 		<path d="M24 106H448" stroke="#e6e7ea"/>
-		<text x="24" y="153" font-size="18">Assign to</text>
+		<text x="24" y="153" font-size="18">{t.share.assign}</text>
 		{["Alex", "Sam"].map((name,i) => (
 			<g transform={`translate(${174+i*140} 123)`}>
 				<rect width="134" height="46" rx="23" fill="#f3f4f6"/>
@@ -126,7 +141,7 @@ const words = [
 		</g>
 		<path data-pointer d="M396 151l3 28 7-8 6 11 6-4-7-10 11-2z" stroke="white" stroke-width="2"/>
 	</svg>
-	<button type="button" aria-label="Replay task assignment" hidden>
+	<button type="button" aria-label={t.replay} hidden>
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 			<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>
 		</svg>
@@ -138,33 +153,33 @@ const words = [
 	<svg viewBox="0 0 472 196" aria-hidden="true">
 		<rect x="24" y="22" width="22" height="22" rx="6"/>
 		<path d="M30 33l4 4 7-8" stroke="#fff574" stroke-width="2.4" fill="none"/>
-		<text x="56" y="39" font-size="16" fill="#59616e">Pairlist · now</text>
+		<text x="56" y="39" font-size="16" fill="#59616e">Pairlist · {t.remind.now}</text>
 		<g data-at="250">
-			<text x="24" y="82" font-size="23" font-weight="600">Buy milk</text>
-			<path data-at="1950" d="M22 74h96" stroke="currentColor" stroke-width="2.4"/>
+			<text x="24" y="82" font-size="23" font-weight="600">{t.remind.task}</text>
+			<path data-at="1950" d={`M22 74h${strike}`} stroke="currentColor" stroke-width="2.4"/>
 		</g>
 		<g data-at="450">
 			<path d="M31 117s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM31 107.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5" stroke="#59616e" stroke-width="1.8" fill="none"/>
-			<text x="46" y="114" font-size="18" fill="#59616e">Arriving: Supermarket</text>
+			<text x="46" y="114" font-size="18" fill="#59616e">{t.remind.place}</text>
 		</g>
 		<path d="M24 138H448" stroke="#e6e7ea"/>
 		<g data-until="1900" opacity="0" font-size="17" font-weight="600">
 			<g data-at="650">
 				<rect data-at="1700" x="14" y="146" width="112" height="38" rx="19" fill="#fff574"/>
-				<text x="30" y="171">Complete</text>
-				<text x="168" y="171">Schedule</text>
-				<text x="308" y="171">Snooze</text>
+				<text x="30" y="171">{t.remind.actions[0]}</text>
+				<text x="168" y="171">{t.remind.actions[1]}</text>
+				<text x="308" y="171">{t.remind.actions[2]}</text>
 			</g>
 		</g>
 		<g data-at="1950" fill="#237147">
 			<path d="M26 166l6 6 12-13" fill="none" stroke="#237147" stroke-width="2.6"/>
-			<text x="54" y="172" font-size="17" font-weight="600">Completed</text>
+			<text x="54" y="172" font-size="17" font-weight="600">{t.remind.done}</text>
 		</g>
 		<g data-until="1900" opacity="0">
 			<circle data-at="1550" cx="76" cy="168" r="15" fill="#121827" fill-opacity=".26" stroke="white" stroke-width="2"/>
 		</g>
 	</svg>
-	<button type="button" aria-label="Replay reminder" hidden>
+	<button type="button" aria-label={t.replay} hidden>
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 			<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>
 		</svg>
@@ -174,16 +189,16 @@ const words = [
 {demo === "offline sync" && (
 <div data-demo="offline sync">
 	<svg viewBox="0 0 472 188" aria-hidden="true">
-		<text x="24" y="37" font-size="18" font-weight="600"># Groceries</text>
-		<text data-until="1750" x="448" y="37" text-anchor="end" fill="#626b78" font-size="17" opacity="0">Offline</text>
-		<text data-at="1800" x="448" y="37" text-anchor="end" fill="#237147" font-size="17">Back online</text>
+		<text x="24" y="37" font-size="18" font-weight="600"># {t.sync.project}</text>
+		<text data-until="1750" x="448" y="37" text-anchor="end" fill="#626b78" font-size="17" opacity="0">{t.sync.offline}</text>
+		<text data-at="1800" x="448" y="37" text-anchor="end" fill="#237147" font-size="17">{t.sync.online}</text>
 		<path d="M24 55H448M24 120H448" stroke="#e5e7eb"/>
-		{["Phone","Browser"].map((label,i) => (
+		{t.sync.devices.map((label,i) => (
 			<g transform={`translate(0 ${88+i*65})`}>
 				<path d={i ? "M24-10h26v18H24zM21 12h32" : "M29-14h16v28H29zM35 10h4"} stroke="currentColor" stroke-width="2" fill="none"/>
 				<text x="66" y="6" font-size="18">{label}</text>
 				<circle cx="202" r="12" fill="none" stroke="#828893"/>
-				<text x="228" y="7" font-size="21" font-weight="550">Oat milk</text>
+				<text x="228" y="7" font-size="21" font-weight="550">{t.sync.task}</text>
 				<g data-at={i ? 2450 : 850}>
 					<circle cx="202" r="13" fill="#fff574"/>
 					<path d="M196 0l4 4 8-9M226 0h86" stroke="currentColor" stroke-width="2" fill="none"/>
@@ -192,7 +207,7 @@ const words = [
 		))}
 		<circle data-flash cx="202" cy="88" r="22" fill="#f6db2870" opacity="0"/>
 	</svg>
-	<button type="button" aria-label="Replay offline sync" hidden>
+	<button type="button" aria-label={t.replay} hidden>
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 			<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>
 		</svg>
@@ -218,7 +233,7 @@ const words = [
 			stop();
 			played = true;
 			let letters = 0;
-			const ends = [0, ...Array.from(panel.querySelectorAll("text:has(tspan)"), text =>
+			const ends = [0, ...Array.from(panel.querySelectorAll("text:has(tspan:not([data-at]))"), text =>
 				letters += text.querySelectorAll("tspan").length)];
 			letters = 0;
 			for (const node of panel.querySelectorAll("tspan, [data-step], [data-at], [data-until]")) {
@@ -227,7 +242,7 @@ const words = [
 				const delay = Number(until || node.getAttribute("data-at")) ||
 					250 + (step ? ends[Number(step)] : ++letters) * 100;
 				node.animate({ opacity: until ? [1, 0] : [0, 1] }, {
-					delay, duration: node.matches("tspan") ? 35 : 180, fill: "backwards",
+					delay, duration: node.matches("tspan:not([data-at])") ? 35 : 180, fill: "backwards",
 				});
 			}
 			panel.querySelectorAll("[data-wave]").forEach((bar, i) => {
@@ -349,13 +364,13 @@ const words = [
 		right: 0;
 		bottom: 0;
 		transform: translateY(115%);
-		width: 44px;
-		height: 44px;
+		width: 2.75rem;
+		height: 2.75rem;
 		border: none;
 		border-radius: 50%;
 		background: white;
 		color: #121827;
-		box-shadow: 0 3px 14px #10162426;
+		box-shadow: 0 0.1875rem 0.875rem #10162426;
 		cursor: pointer;
 	}
 	button svg { margin: auto; display: block; }

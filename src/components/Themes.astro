@@ -1,20 +1,25 @@
 ---
 import Screen from "./Screen.astro";
+import home from "../text/home";
+import type { Lang } from "../routes";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = home[lang].themes;
 
 const themes = ["Lemon", "Lime", "Neon", "Amethyst", "Brass", "Lagoon", "Coral"];
-const modes = ["Light", "Dark"];
+const modes = [
+	["light", t.light],
+	["dark", t.dark],
+];
+const alt = (theme: string, mode: string) => t.alt.replace("{theme}", theme) + ", " + mode;
 const sizes = "(max-width: 43.75rem) 225px, 310px";
 ---
 
 <section id="themes" class="wrap">
 	<div class="sample">
-		<small>Appearance</small>
-		<h2>Seven themes.<br />Light or dark.</h2>
-		<p>
-			Each theme pairs a colour palette with its own typeface. Pick one in your account menu. Your theme follows you
-			across devices, right down to the Android icon. Set light or dark mode on each device.
-		</p>
-		<div class="swatches" role="group" aria-label="Preview a theme">
+		<h2><small>{t.topic}</small> {t.title[0]}<br />{t.title[1]}</h2>
+		<p>{t.body}</p>
+		<div class="swatches" role="group" aria-label={t.pick}>
 			{
 				themes.map((name) => (
 					<button type="button" title={name} aria-label={name} aria-pressed={String(name === "Lemon")} />
@@ -23,21 +28,21 @@ const sizes = "(max-width: 43.75rem) 225px, 310px";
 		</div>
 		<div class="controls">
 			<strong aria-live="polite">Lemon</strong>
-			<div role="group" aria-label="Preview mode">
-				{modes.map((mode) => <button type="button" aria-pressed={String(mode === "Light")}>{mode}</button>)}
+			<div role="group" aria-label={t.mode}>
+				{modes.map(([mode, label]) => <button type="button" data-mode={mode} aria-pressed={String(mode === "light")}>{label}</button>)}
 			</div>
 		</div>
 	</div>
 	<div class="preview">
-		<Screen name="lemon-light" alt="Lemon theme in light mode" sizes={sizes} />
+		<Screen name="lemon-light" alt={alt("Lemon", t.light)} sizes={sizes} />
 		{
 			themes.flatMap((name) =>
-				modes.map((mode) => {
-					const key = (name + "-" + mode).toLowerCase();
+				modes.map(([mode, label]) => {
+					const key = name.toLowerCase() + "-" + mode;
 					if (key === "lemon-light") return null;
 					return (
 						<template id={key}>
-							<Screen name={key} alt={name + " theme in " + mode.toLowerCase() + " mode"} sizes={sizes} />
+							<Screen name={key} alt={alt(name, label)} sizes={sizes} />
 						</template>
 					);
 				}),
@@ -59,9 +64,9 @@ const sizes = "(max-width: 43.75rem) 225px, 310px";
 				other.setAttribute("aria-pressed", String(other === button));
 			});
 			const theme = section.querySelector(".swatches [aria-pressed=true]")!.getAttribute("aria-label")!;
-			const mode = section.querySelector(".controls [aria-pressed=true]")!.textContent;
+			const mode = section.querySelector<HTMLElement>(".controls [aria-pressed=true]")!.dataset.mode;
 			label.textContent = theme;
-			const source = document.getElementById((theme + "-" + mode).toLowerCase()) as HTMLTemplateElement | null;
+			const source = document.getElementById(theme.toLowerCase() + "-" + mode) as HTMLTemplateElement | null;
 			const next = (source?.content.querySelector("img")?.cloneNode() as HTMLImageElement) || first;
 			preview.querySelector("img")!.replaceWith(next);
 			if (motion.matches) next.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 270 });

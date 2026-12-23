@@ -1,0 +1,123 @@
+---
+import home from "../text/home";
+import { foreign, to, type Lang } from "../routes";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = home[lang].setup;
+const targets = [
+	{ href: to("android", lang) + "#install" },
+	{ href: to("hosting", lang) + "#cloudflare", hreflang: foreign("hosting", lang) },
+	{ href: to("hosting", lang) + "#docker", hreflang: foreign("hosting", lang) },
+];
+---
+
+<section id="setup" class="wrap">
+	<h2><small>{t.topic}</small> {t.title}</h2>
+	<p>{t.lead}</p>
+	<div class="ways">
+		{
+			t.ways.map((way, i) => (
+				<article>
+					<h3>{way.name}</h3>
+					<dl>
+						{(["share", "need", "cost", "data"] as const).map((key) => (
+							<div>
+								<dt>{t.labels[key]}</dt>
+								<dd>{way[key]}</dd>
+							</div>
+						))}
+					</dl>
+					<a {...targets[i]}>{way.link} →</a>
+				</article>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	#setup {
+		background: var(--ink);
+		color: white;
+	}
+
+	h2 {
+		max-width: 15em;
+	}
+
+	p {
+		color: #d0d2dd;
+	}
+
+	small,
+	a {
+		color: var(--yellow);
+	}
+
+	/* Three columns of the same rows, so the ways can be compared line by line. */
+	.ways {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-rows: repeat(6, auto);
+		column-gap: 3rem;
+		margin-top: 3.75rem;
+	}
+
+	article,
+	dl {
+		display: grid;
+		grid-row: span 6;
+		grid-template-rows: subgrid;
+	}
+
+	dl {
+		grid-row: span 4;
+		margin: 0;
+	}
+
+	h3 {
+		padding-bottom: 1.5rem;
+		font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+		letter-spacing: -0.045em;
+		line-height: 1.05;
+	}
+
+	dl div {
+		padding: 1rem 0;
+		border-top: 0.0625rem solid #ffffff2e;
+	}
+
+	dt {
+		color: #ffffffa6;
+		font-size: 0.875rem;
+	}
+
+	dd {
+		margin: 0.125rem 0 0;
+		font-size: 1.0625rem;
+	}
+
+	article > a {
+		padding-top: 1.25rem;
+		border-top: 0.0625rem solid #ffffff2e;
+		font-weight: 650;
+	}
+
+	@media (max-width: 53.125rem) {
+		.ways {
+			display: block;
+		}
+
+		article,
+		dl {
+			display: block;
+		}
+
+		article + article {
+			margin-top: 3.5rem;
+		}
+
+		article > a {
+			display: block;
+		}
+	}
+</style>

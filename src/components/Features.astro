@@ -1,83 +1,39 @@
 ---
 import FeatureDemos from "./FeatureDemos.astro";
+import home from "../text/home";
+import { to, type Lang } from "../routes";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = home[lang].features;
+const demos = ["task entry", "voice input", "task assignment", "reminder", "offline sync"];
+// The voice service is explained in the configuration page of the docs.
+const html = (text: string) =>
+	text.replace("{voice}", `<a href="${to("configuration", lang)}#voice-input">`).replace("{/}", "</a>");
+const links = [undefined, undefined, to("shared", lang), undefined, to("android", lang)];
 ---
 
 <section id="features">
-	<article>
-		<FeatureDemos demo="task entry" />
-		<div class="copy">
-			<small>01 / Capture</small>
-			<h2>One line does it.</h2>
-			<p>
-				Type “Buy milk tomorrow 8am p1 #Groceries” and Pairlist sets the date, reminder, priority and project. Add
-				labels and sections with @ and /.
-			</p>
-		</div>
-	</article>
-	<article>
-		<FeatureDemos demo="voice input" />
-		<div class="copy">
-			<small>02 / Voice</small>
-			<h2>Just say it.</h2>
-			<p>
-				Hold the plus button and say “Buy milk, pick up the dry cleaning and call Mum tomorrow.”
-				Pairlist turns one recording into three tasks. Review each line, then add them all at once.
-			</p>
-			<p>
-				Voice input uses your own API key for <a
-					href="https://github.com/matthacksteiner/pairlist/blob/main/docs/configuration.md#voice-input"
-					>a speech service you choose</a
-				>, such as OpenRouter or OpenAI. Pairlist takes no cut.
-			</p>
-		</div>
-	</article>
-	<article>
-		<FeatureDemos demo="task assignment" />
-		<div class="copy">
-			<small>03 / Share</small>
-			<h2>Who’s booking the train?</h2>
-			<p>
-				Keep a private inbox and share each project with the right people. Assign a task to one person or leave it
-				open to everyone.
-			</p>
-			<p>
-				Members can edit, move and finish tasks together. Add a comment, paste a screenshot or attach the tickets.
-				Files can be up to 5 MiB each.
-			</p>
-		</div>
-	</article>
-	<article>
-		<FeatureDemos demo="reminder" />
-		<div class="copy">
-			<small>04 / Remind</small>
-			<h2>Remind me at the shop.</h2>
-			<p>
-				Get a reminder when you arrive somewhere or leave. Complete, reschedule or snooze it right from the
-				notification. Reminders at places need the Android app and Google Play services.
-			</p>
-			<p>
-				The browser sends notifications at the time you set. Chores can repeat, even on the last Friday of each
-				month.
-			</p>
-		</div>
-	</article>
-	<article>
-		<FeatureDemos demo="offline sync" />
-		<div class="copy">
-			<small>05 / Sync</small>
-			<h2>Even in aisle five.</h2>
-			<p>
-				Check things off without a signal. The browser and the Android app sync when you reconnect and flag
-				conflicting edits.
-			</p>
-			<p>
-				Use Android’s live updates or put your list and a quick-add button on your home screen with two widgets.
-			</p>
-			<a class="next" href="#android">Get Pairlist for Android ↓</a>
-		</div>
-	</article>
+	{
+		t.map(({ topic, title, body, link }, i) => (
+			<article>
+				<FeatureDemos demo={demos[i]} lang={lang} />
+				<div class="copy">
+					<h2>
+						<small>{topic}</small> {title}
+					</h2>
+					{body.map((text) => (
+						<p set:html={html(text)} />
+					))}
+					{link && (
+						<a class="next" href={links[i]}>
+							{link} →
+						</a>
+					)}
+				</div>
+			</article>
+		))
+	}
 </section>
-
 
 <style>
 	#features {
@@ -100,6 +56,12 @@ import FeatureDemos from "./FeatureDemos.astro";
 	.copy {
 		display: flex;
 		flex-direction: column;
+	}
+
+	/* The headlines are short sentences here, and some languages need more room for them. */
+	h2 {
+		font-size: clamp(2.375rem, 3.9vw, 4.125rem);
+		overflow-wrap: break-word;
 	}
 
 	.next {

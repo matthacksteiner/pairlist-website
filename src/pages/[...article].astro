@@ -1,0 +1,76 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Top from "../components/Top.astro";
+import Download from "../components/Download.astro";
+import PhoneArt from "../components/PhoneArt.astro";
+import PlaceArt from "../components/PlaceArt.astro";
+import Section from "../components/Section.astro";
+import End from "../components/End.astro";
+import Footer from "../components/Footer.astro";
+import common from "../text/common";
+import shared from "../text/shared";
+import android from "../text/android";
+import importing from "../text/import";
+import places from "../text/places";
+import about from "../text/about";
+import privacy from "../text/privacy";
+import imprint from "../text/imprint";
+import { paths, to, type Lang } from "../routes";
+
+// The pages that are text from top to bottom. Each one is a file in src/text.
+interface Text {
+	title: string;
+	description: string;
+	h1: string;
+	lead: string;
+	note?: string;
+	image?: string;
+	sections: { id?: string; title: string; html?: string; table?: { head: string[]; rows: string[][] } }[];
+	end?: { title: string; body: string };
+}
+
+const texts = { shared, android, import: importing, places, about, privacy, imprint };
+export const getStaticPaths = () =>
+	paths("article", ["shared", "android", "import", "places", "about", "privacy", "imprint"]);
+
+const { page, lang } = Astro.props as { page: keyof typeof texts; lang: Lang };
+const text = (texts[page] as Partial<Record<Lang, Text>>)[lang]!;
+---
+
+<Layout page={page} lang={lang} title={text.title} description={text.description}>
+	<Header page={page} lang={lang} />
+	<main id="content">
+		{
+			page === "shared" ? (
+				<Top title={text.h1} lead={text.lead} note={text.note}>
+					<a class="button try" href={to("demo", lang)}>
+						{common[lang].tryDemo}
+						<svg aria-hidden="true"><use href="#arrow" /></svg>
+					</a>
+					<PhoneArt slot="art" name={`groceries-${lang}`} alt={text.image} status />
+				</Top>
+			) : page === "android" ? (
+				<Top title={text.h1} lead={text.lead}>
+					<Download lang={lang} />
+					<PhoneArt slot="art" name="android" alt={text.image} />
+				</Top>
+			) : page === "places" ? (
+				<Top title={text.h1} lead={text.lead}>
+					<PlaceArt slot="art" />
+				</Top>
+			) : (
+				<Top title={text.h1} lead={text.lead} note={text.note} />
+			)
+		}
+		{text.sections.map((section) => <Section lang={lang} {...section} />)}
+		{text.end && <End lang={lang} {...text.end} />}
+	</main>
+	<Footer page={page} lang={lang} />
+</Layout>
+
+<style>
+	.try {
+		margin-top: 1.875rem;
+	}
+</style>

@@ -1,40 +1,28 @@
+---
+import home from "../text/home";
+import { foreign, to, type Lang } from "../routes";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = home[lang].more;
+---
+
 <section class="more wrap">
-	<h2>Make it yours.</h2>
+	<h2><small>{t.topic}</small> {t.title}</h2>
 	<div class="list">
-		<details>
-			<summary>Projects, subtasks and filters</summary>
-			<p>
-				Star favourites, search and drag projects into place. Nest projects four levels deep and subtasks as deep as
-				you like. Subtasks complete, repeat and delete with their parent. Organise tasks by section, priority or
-				label and use filters to narrow the list.
-			</p>
-		</details>
-		<details>
-			<summary>Shortcuts, bulk edits and activity</summary>
-			<p>
-				Right-click or press the period key for task actions. Move, duplicate, copy, delete or change several tasks
-				together. Press ? for shortcuts or Z to undo edits except deletions. Review completed tasks and filter the
-				daily activity report by person, project, action or date.
-			</p>
-		</details>
-		<details>
-			<summary>Six languages</summary>
-			<p>
-				Use English, German, French, Spanish, Italian or Dutch. Quick input understands English alongside your
-				selected language.
-			</p>
-		</details>
-		<details>
-			<summary>Import from Todoist</summary>
-			<p>
-				Choose Import from Todoist in your account menu. Preview a backup ZIP or project CSVs, check dates and match
-				assignees. Imported projects start private. You can undo the whole import within 15 minutes if the projects
-				are unchanged.
-			</p>
-		</details>
-		<a class="guide" href="https://github.com/matthacksteiner/pairlist/blob/main/docs/user-guide.md"
-			>Read the full user guide ↗</a
-		>
+		{
+			t.items.map(([title, body], i) => (
+				<details>
+					<summary>{title}</summary>
+					<p>{body}</p>
+					{i === 3 && (
+						<a href={to("import", lang)} hreflang={foreign("import", lang)}>
+							{t.importLink} →
+						</a>
+					)}
+				</details>
+			))
+		}
+		<a class="guide" href={to("user-guide", lang)} hreflang={foreign("user-guide", lang)}>{t.guide} →</a>
 	</div>
 </section>
 
@@ -42,6 +30,10 @@
 	.more {
 		display: flex;
 		justify-content: space-between;
+	}
+
+	h2 {
+		max-width: 8em;
 	}
 
 	.list {
@@ -52,6 +44,12 @@
 		margin-top: 1.25rem;
 		padding-bottom: 1.25rem;
 		border-bottom: 0.0625rem solid #12172633;
+	}
+
+	details a {
+		display: inline-block;
+		margin-top: 1rem;
+		font-weight: 650;
 	}
 
 	details:first-child {

@@ -14,6 +14,14 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "cf": "^1.3.0"
+    "@js-temporal/polyfill": "^0.5.1",
+    "@noble/hashes": "^2.5.1",
+    "buffer": "^6.0.3",
+    "cf": "^1.3.0",
+    "csv-parse": "^7.0.3",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "marked": "^18.4.4",
+    "sql.js": "^1.17.0"
   }
 }

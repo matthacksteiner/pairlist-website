@@ -1,0 +1,64 @@
+---
+import Prose from "./Prose.astro";
+import Table from "./Table.astro";
+import { links } from "../links";
+import type { Lang } from "../routes";
+
+// One topic of a subpage: the heading on the left stays in view while its text scrolls past.
+interface Props {
+	lang: Lang;
+	id?: string;
+	title: string;
+	html?: string;
+	table?: { head: string[]; rows: string[][] };
+	copy?: Record<"button" | "copied" | "selected" | "status" | "manual", string>;
+}
+const { lang, id, title, html, table, copy } = Astro.props;
+---
+
+<section id={id}>
+	<h2>{title}</h2>
+	<div>
+		{table && <Table {...table} />}
+		{html && <Prose copy={copy}><Fragment set:html={links(html, lang)} /></Prose>}
+	</div>
+</section>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 1.5rem clamp(2rem, 6vw, 6rem);
+		margin: 0 var(--pad);
+		padding: 4rem 0;
+		border-top: 0.0625rem solid #12172626;
+		scroll-margin-top: 1rem;
+	}
+
+	h2 {
+		position: sticky;
+		top: 2rem;
+		align-self: start;
+		font-size: clamp(1.875rem, 2.9vw, 3rem);
+		letter-spacing: -0.04em;
+		line-height: 1.08;
+		text-wrap: balance;
+	}
+
+	div {
+		display: grid;
+		gap: 1.75rem;
+		min-width: 0;
+	}
+
+	@media (max-width: 53.125rem) {
+		section {
+			grid-template-columns: minmax(0, 1fr);
+			padding: 2.75rem 0;
+		}
+
+		h2 {
+			position: static;
+		}
+	}
+</style>

@@ -1,0 +1,101 @@
+---
+// The first column names the row. On a phone the rows stack, with the column names in front of each value.
+interface Props {
+	head: string[];
+	rows: string[][];
+}
+const { head, rows } = Astro.props;
+---
+
+<table class:list={{ wide: head.length > 2 }}>
+	<thead>
+		<tr>{head.map((cell) => (cell ? <th scope="col">{cell}</th> : <td />))}</tr>
+	</thead>
+	<tbody>
+		{
+			rows.map(([name, ...cells]) => (
+				<tr>
+					<th scope="row">{name}</th>
+					{cells.map((cell, i) => (
+						<td data-label={head[i + 1]} set:html={cell} />
+					))}
+				</tr>
+			))
+		}
+	</tbody>
+</table>
+
+<style>
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 1.0625rem;
+		line-height: 1.45;
+		text-align: left;
+		hyphens: auto;
+		overflow-wrap: anywhere;
+	}
+
+	:is(th, td) {
+		padding: 0.9375rem 1.5rem 0.9375rem 0;
+		border-bottom: 0.0625rem solid #12172626;
+		vertical-align: top;
+		font-weight: 420;
+	}
+
+	th {
+		font-weight: 650;
+	}
+
+	thead :is(th, td) {
+		padding-top: 0;
+		border-bottom: 0.125rem solid var(--ink);
+	}
+
+	@media (min-width: 53.1875rem) {
+		tbody th {
+			width: 38%;
+		}
+
+		.wide tbody th {
+			width: 24%;
+		}
+	}
+
+	@media (max-width: 53.125rem) {
+		.wide thead {
+			position: absolute;
+			clip-path: inset(50%);
+		}
+
+		.wide :is(tbody, tr, tbody th, td) {
+			display: block;
+			width: auto;
+		}
+
+		.wide tr {
+			padding: 1.125rem 0;
+			border-bottom: 0.0625rem solid #12172626;
+		}
+
+		.wide :is(tbody th, td) {
+			padding: 0;
+			border: 0;
+		}
+
+		.wide th {
+			font-size: 1.1875rem;
+		}
+
+		.wide td {
+			margin-top: 0.5rem;
+		}
+
+		.wide td::before {
+			content: attr(data-label);
+			display: block;
+			color: var(--muted);
+			font-size: 0.875rem;
+		}
+	}
+</style>

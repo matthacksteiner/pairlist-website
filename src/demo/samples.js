@@ -1,0 +1,51 @@
+// The example household. Tasks are [title, priority, days from today, person], person 1 is Alex and 2 is Sam.
+export default {
+	en: {
+		home: ["Home", [["Walk Milo", 1, 0, 1], ["Plan Friday dinner", 4, 0, 2], ["Call the plumber", 4, 0, 1], ["Take out the recycling", 4, 1, 2, "weekly"], ["Clean the bathroom", 4, 3, 1, "weekly"]]],
+		groceries: ["Groceries", [["Pick up fresh bread", 2, 0, 2], "Coffee beans", "Lemons", "Fresh basil", "Olive oil", "Cherry tomatoes", "Avocados", "Oat milk"]],
+		trip: ["Summer trip", [["Book the train tickets", 3, 0, 1], ["Reserve the campsite", 4, 4, 2], "Packing list", "Borrow a cool box"]],
+		garden: ["Garden", [["Water the herbs", 4, 0, 2], ["Repot the lemon tree", 4, 6, 1]]],
+		inbox: ["Birthday present for Sam"],
+		comments: ["The 9:12 has a direct connection.", "Perfect, let’s take that one."],
+	},
+	de: {
+		home: ["Zuhause", [["Mit Milo Gassi gehen", 1, 0, 1], ["Abendessen für Freitag planen", 4, 0, 2], ["Installateur anrufen", 4, 0, 1], ["Altpapier rausbringen", 4, 1, 2, "weekly"], ["Bad putzen", 4, 3, 1, "weekly"]]],
+		groceries: ["Einkauf", [["Frisches Brot holen", 2, 0, 2], "Kaffeebohnen", "Zitronen", "Basilikum", "Olivenöl", "Kirschtomaten", "Avocados", "Hafermilch"]],
+		trip: ["Sommerurlaub", [["Zugtickets buchen", 3, 0, 1], ["Campingplatz reservieren", 4, 4, 2], "Packliste", "Kühlbox ausleihen"]],
+		garden: ["Garten", [["Kräuter gießen", 4, 0, 2], ["Zitronenbaum umtopfen", 4, 6, 1]]],
+		inbox: ["Geburtstagsgeschenk für Sam"],
+		comments: ["Der um 9:12 fährt direkt.", "Super, den nehmen wir."],
+	},
+	fr: {
+		home: ["Maison", [["Promener Milo", 1, 0, 1], ["Prévoir le dîner de vendredi", 4, 0, 2], ["Appeler le plombier", 4, 0, 1], ["Sortir le recyclage", 4, 1, 2, "weekly"], ["Nettoyer la salle de bains", 4, 3, 1, "weekly"]]],
+		groceries: ["Courses", [["Acheter du pain frais", 2, 0, 2], "Café en grains", "Citrons", "Basilic", "Huile d’olive", "Tomates cerises", "Avocats", "Lait d’avoine"]],
+		trip: ["Vacances d’été", [["Réserver les billets de train", 3, 0, 1], ["Réserver le camping", 4, 4, 2], "Liste des bagages", "Emprunter une glacière"]],
+		garden: ["Jardin", [["Arroser les herbes", 4, 0, 2], ["Rempoter le citronnier", 4, 6, 1]]],
+		inbox: ["Cadeau d’anniversaire pour Sam"],
+		comments: ["Celui de 9 h 12 est direct.", "Parfait, on prend celui-là."],
+	},
+	es: {
+		home: ["Casa", [["Pasear a Milo", 1, 0, 1], ["Planear la cena del viernes", 4, 0, 2], ["Llamar al fontanero", 4, 0, 1], ["Sacar el reciclaje", 4, 1, 2, "weekly"], ["Limpiar el baño", 4, 3, 1, "weekly"]]],
+		groceries: ["Compra", [["Comprar pan fresco", 2, 0, 2], "Café en grano", "Limones", "Albahaca", "Aceite de oliva", "Tomates cherry", "Aguacates", "Leche de avena"]],
+		trip: ["Viaje de verano", [["Reservar los billetes de tren", 3, 0, 1], ["Reservar el camping", 4, 4, 2], "Lista de equipaje", "Pedir prestada una nevera"]],
+		garden: ["Jardín", [["Regar las hierbas", 4, 0, 2], ["Trasplantar el limonero", 4, 6, 1]]],
+		inbox: ["Regalo de cumpleaños para Sam"],
+		comments: ["El de las 9:12 es directo.", "Perfecto, cogemos ese."],
+	},
+	it: {
+		home: ["Casa", [["Portare fuori Milo", 1, 0, 1], ["Decidere la cena di venerdì", 4, 0, 2], ["Chiamare l’idraulico", 4, 0, 1], ["Portare fuori la carta", 4, 1, 2, "weekly"], ["Pulire il bagno", 4, 3, 1, "weekly"]]],
+		groceries: ["Spesa", [["Comprare il pane fresco", 2, 0, 2], "Caffè in grani", "Limoni", "Basilico", "Olio d’oliva", "Pomodorini", "Avocado", "Latte d’avena"]],
+		trip: ["Vacanze estive", [["Prenotare i biglietti del treno", 3, 0, 1], ["Prenotare il campeggio", 4, 4, 2], "Lista dei bagagli", "Farsi prestare una borsa frigo"]],
+		garden: ["Giardino", [["Annaffiare le erbe", 4, 0, 2], ["Rinvasare il limone", 4, 6, 1]]],
+		inbox: ["Regalo di compleanno per Sam"],
+		comments: ["Quello delle 9:12 è diretto.", "Perfetto, prendiamo quello."],
+	},
+	nl: {
+		home: ["Thuis", [["Milo uitlaten", 1, 0, 1], ["Eten voor vrijdag plannen", 4, 0, 2], ["Loodgieter bellen", 4, 0, 1], ["Oud papier buitenzetten", 4, 1, 2, "weekly"], ["Badkamer schoonmaken", 4, 3, 1, "weekly"]]],
+		groceries: ["Boodschappen", [["Vers brood halen", 2, 0, 2], "Koffiebonen", "Citroenen", "Verse basilicum", "Olijfolie", "Cherrytomaten", "Avocado’s", "Havermelk"]],
+		trip: ["Zomervakantie", [["Treintickets boeken", 3, 0, 1], ["Camping reserveren", 4, 4, 2], "Paklijst", "Koelbox lenen"]],
+		garden: ["Tuin", [["Kruiden water geven", 4, 0, 2], ["Citroenboom verpotten", 4, 6, 1]]],
+		inbox: ["Verjaardagscadeau voor Sam"],
+		comments: ["Die van 9:12 rijdt rechtstreeks.", "Top, die nemen we."],
+	},
+};
