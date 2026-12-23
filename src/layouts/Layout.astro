@@ -1,8 +1,8 @@
 ---
-const title = "Pairlist — Free self-hosted task manager for web and Android";
+const title = "Pairlist — Free open-source task manager for web and Android";
 const description =
-	"Manage tasks on your own or share projects with your household. Pairlist is free and open source, with offline sync, reminders and unlimited tasks, projects and people.";
-const canonical = Astro.site?.href ?? "/";
+	"Manage tasks on your own or share projects with your household. Run Pairlist on your own server, on Cloudflare Workers or only on your Android phone. Free and open source, with reminders and unlimited tasks, projects and people.";
+const canonical = Astro.site?.href;
 const social = Astro.site ? new URL("pairlist.png", Astro.site).href : "/pairlist.png";
 const schema = {
 	"@context": "https://schema.org",
@@ -27,12 +27,12 @@ const schema = {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonical} />
+		{canonical && <link rel="canonical" href={canonical} />}
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Pairlist" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonical} />
+		{canonical && <meta property="og:url" content={canonical} />}
 		<meta property="og:image" content={social} />
 		<meta property="og:image:alt" content="Pairlist task manager on desktop and mobile" />
 		<meta name="twitter:card" content="summary_large_image" />
@@ -151,6 +151,15 @@ const schema = {
 		display: none;
 	}
 
+	.visually-hidden {
+		position: absolute;
+		width: 0.0625rem;
+		height: 0.0625rem;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
 	.wrap {
 		padding: 6.875rem var(--pad);
 	}
@@ -185,7 +194,7 @@ const schema = {
 		color: inherit;
 	}
 
-	/* Device frames, shared by the hero, the feature stage and the Android section */
+	/* Device frames, shared by the hero and the Android section */
 	.desktop,
 	.phone {
 		position: absolute;
@@ -259,7 +268,9 @@ const schema = {
 			scroll-behavior: auto;
 		}
 
-		* {
+		*,
+		*::before,
+		*::after {
 			transition: none !important;
 			animation: none !important;
 		}

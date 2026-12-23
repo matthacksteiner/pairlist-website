@@ -4,13 +4,18 @@ import Screen from "./Screen.astro";
 
 <section id="android" class="wrap">
 	<div class="text">
-		<small>Android 8 and up</small>
+		<small>Android 8 and up · iPhone</small>
 		<h2>Take your list with you.</h2>
 		<p>
-			Download the APK from GitHub Releases. Install it, enter your server’s full HTTPS address and sign in. Choose
-			Enable reminders in your account menu to receive alerts.
+			Download the APK from GitHub Releases and allow your browser to install it. On first start, choose
+			<b>Use on this device</b> to keep your tasks on your phone without an account. Or choose
+			<b>Connect to a server</b> to sign in, share projects and sync across devices.
 		</p>
 		<a class="button" href="https://github.com/matthacksteiner/pairlist/releases">Get the APK on GitHub ↗</a>
+		<p class="ios">
+			<b>On iPhone?</b> Open your server in Safari, tap Share and choose Add to Home Screen. Pairlist then opens like an
+			app.
+		</p>
 	</div>
 	<div class="phone">
 		<Screen
@@ -36,6 +41,19 @@ import Screen from "./Screen.astro";
 
 	.button {
 		margin-top: 1.875rem;
+	}
+
+	.ios {
+		max-width: 36em;
+		margin-top: 2rem;
+		padding-top: 1.25rem;
+		border-top: 0.0625rem solid #12172626;
+		font-size: 1rem;
+	}
+
+	.ios b {
+		color: var(--ink);
+		font-weight: 650;
 	}
 
 	.phone {

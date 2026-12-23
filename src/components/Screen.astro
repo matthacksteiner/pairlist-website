@@ -6,7 +6,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>("../images/*.webp", {
 const { name, alt = "", hero = false, sizes } = Astro.props;
 const src = files["../images/" + name + ".webp"].default;
 const wide = src.width > src.height;
-// Fallback sizes match the device frames in the hero and the feature stage.
+// Fallback sizes match the device frames in the hero.
 const fallback = wide
 	? "(max-width: 600px) 70vw, (max-width: 850px) 440px, (max-width: 1550px) 43vw, 670px"
 	: "(max-width: 600px) 26vw, (max-width: 850px) 160px, (max-width: 1550px) 16vw, 245px";

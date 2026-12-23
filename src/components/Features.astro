@@ -1,42 +1,40 @@
 ---
-import Screen from "./Screen.astro";
-
-const extra = ["trip", "share", "calendar", "mobile", "groceries"];
+import FeatureDemos from "./FeatureDemos.astro";
 ---
 
 <section id="features">
-	<div class="stage">
-		<div class="desktop">
-			<div class="bar"><i></i><i></i><i></i></div>
-			<Screen name="today" />
-		</div>
-		<div class="phone"><Screen name="add" /></div>
-	</div>
-	{
-		extra.map((name) => (
-			<template id={"shot-" + name}>
-				<Screen name={name} />
-			</template>
-		))
-	}
-	<div class="stories">
-		<article data-shots="today add">
+	<article>
+		<FeatureDemos demo="task entry" />
+		<div class="copy">
 			<small>01 / Capture</small>
 			<h2>One line does it.</h2>
 			<p>
 				Type “Buy milk tomorrow 8am p1 #Groceries” and Pairlist sets the date, reminder, priority and project. Add
 				labels and sections with @ and /.
 			</p>
+		</div>
+	</article>
+	<article>
+		<FeatureDemos demo="voice input" />
+		<div class="copy">
+			<small>02 / Voice</small>
+			<h2>Just say it.</h2>
 			<p>
-				Hands full? Hold the plus button and say several tasks at once. Check each line before saving. The first
-				account can connect a local or hosted <a
-					href="https://github.com/matthacksteiner/pairlist/blob/main/docs/configuration.md#voice-input"
-					>speech service</a
-				> for everyone.
+				Hold the plus button and say “Buy milk, pick up the dry cleaning and call Mum tomorrow.”
+				Pairlist turns one recording into three tasks. Review each line, then save them all at once.
 			</p>
-		</article>
-		<article data-shots="trip share">
-			<small>02 / Share</small>
+			<p>
+				Voice input uses your own API key for <a
+					href="https://github.com/matthacksteiner/pairlist/blob/main/docs/configuration.md#voice-input"
+					>a speech service you choose</a
+				>, such as OpenRouter or OpenAI. Pairlist takes no cut.
+			</p>
+		</div>
+	</article>
+	<article>
+		<FeatureDemos demo="task assignment" />
+		<div class="copy">
+			<small>03 / Share</small>
 			<h2>Who’s booking the train?</h2>
 			<p>
 				Keep a private inbox and share each project with the right people. Assign a task to one person or leave it
@@ -46,21 +44,27 @@ const extra = ["trip", "share", "calendar", "mobile", "groceries"];
 				Members can edit, move and finish tasks together. Add a comment, paste a screenshot or attach the tickets.
 				Files can be up to 5 MiB each.
 			</p>
-		</article>
-		<article data-shots="calendar mobile">
-			<small>03 / Plan</small>
-			<h2>See the week ahead.</h2>
+		</div>
+	</article>
+	<article>
+		<FeatureDemos demo="reminder" />
+		<div class="copy">
+			<small>04 / Remind</small>
+			<h2>Remind me at the shop.</h2>
 			<p>
-				Start in Today, look ahead in Upcoming or pick a day on the calendar. Set chores to repeat, even on the last
-				Friday of each month.
+				Get a reminder when you arrive somewhere or leave. Complete, reschedule or snooze it right from the
+				notification. Reminders at places need the Android app.
 			</p>
 			<p>
-				Get browser notifications or Android alarms. On Android, set a reminder for when you arrive or leave, then
-				complete, reschedule or snooze it right from the notification.
+				The browser sends notifications at the time you set. Chores can repeat, even on the last Friday of each
+				month.
 			</p>
-		</article>
-		<article data-shots="today groceries">
-			<small>04 / Sync</small>
+		</div>
+	</article>
+	<article>
+		<FeatureDemos demo="offline sync" />
+		<div class="copy">
+			<small>05 / Sync</small>
 			<h2>Even in aisle five.</h2>
 			<p>
 				Check things off without a signal. Both the browser and Android app sync when you reconnect. The browser
@@ -70,94 +74,32 @@ const extra = ["trip", "share", "calendar", "mobile", "groceries"];
 				Use Android’s live updates or put your list and a quick-add button on your home screen with two widgets.
 			</p>
 			<a class="next" href="#android">Get Pairlist for Android ↓</a>
-		</article>
-	</div>
+		</div>
+	</article>
 </section>
 
-<script>
-	const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-	const narrow = matchMedia("(max-width: 53.125rem)");
-	const stage = document.querySelector<HTMLElement>("#features .stage")!;
-	const stories = [...document.querySelectorAll<HTMLElement>("#features article")];
-	const shots = [...document.querySelectorAll<HTMLImageElement>("#features .stage img")];
-	const originals: Record<string, HTMLImageElement> = { today: shots[0], add: shots[1] };
-	let active: HTMLElement | undefined;
-
-	function shot(name: string) {
-		if (originals[name]) return originals[name];
-		const template = document.getElementById("shot-" + name) as HTMLTemplateElement;
-		return template.content.querySelector("img")!.cloneNode() as HTMLImageElement;
-	}
-
-	function update() {
-		// On narrow screens the sticky stage covers the top, so measure from its bottom edge.
-		const top = narrow.matches ? stage.offsetHeight : 0;
-		const focus = top + (innerHeight - top) * (narrow.matches ? 0.4 : 0.5);
-		const story = stories.filter((item) => item.getBoundingClientRect().top <= focus).pop() || stories[0];
-		if (story === active) return;
-		active = story;
-		story.dataset.shots!.split(" ").forEach((name, i) => {
-			const next = shot(name);
-			if (next === shots[i]) return;
-			shots[i].replaceWith(next);
-			shots[i] = next;
-			if (!motion.matches) return;
-			next.parentElement!.animate(
-				[
-					{ translate: i ? "0 2rem" : "-1.5rem 0", opacity: 0.45 },
-					{ translate: "0 0", opacity: 1 },
-				],
-				{ duration: 500, delay: i * 90, easing: "ease-out", fill: "backwards" },
-			);
-		});
-	}
-
-	addEventListener("scroll", update, { passive: true });
-	addEventListener("resize", update);
-	update();
-</script>
 
 <style>
 	#features {
-		display: flex;
-		align-items: start;
-		gap: 9%;
 		padding: 0 var(--pad);
 		background: var(--cream);
+		/* The tilted cards and their drawings may reach past the edge; they never widen the page. */
+		overflow-x: clip;
 	}
 
-	.stage {
-		position: sticky;
-		top: 0;
-		width: 53%;
-		height: 100svh;
-	}
-
-	.desktop {
-		left: 0;
-		top: 50%;
-		width: 92%;
-		transform: translateY(-52%);
-	}
-
-	.phone {
-		right: 0;
-		top: 54%;
-		width: 31%;
-		border-radius: 14% / 7%;
-		transform: translateY(-45%);
-	}
-
-	.stories {
-		width: 38%;
-	}
-
+	/* Each story pairs its demo with the copy, so the animation always sits beside the text it explains. */
 	article {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
+		display: grid;
+		grid-template-columns: 53% 38%;
+		column-gap: 9%;
+		align-items: center;
 		min-height: 75svh;
 		padding: 3.5rem 0;
+	}
+
+	.copy {
+		display: flex;
+		flex-direction: column;
 	}
 
 	.next {
@@ -167,35 +109,9 @@ const extra = ["trip", "share", "calendar", "mobile", "groceries"];
 	}
 
 	@media (max-width: 53.125rem) {
-		#features {
-			display: block;
-		}
-
-		.stage {
-			z-index: 1;
-			width: 100%;
-			height: min(42svh, 78vw);
-			background: var(--cream);
-		}
-
-		.desktop {
-			left: 50%;
-			width: min(81%, 39svh);
-			transform: translate(-57%, -50%);
-		}
-
-		.phone {
-			left: calc(50% + min(19vw, 10svh));
-			width: min(28%, 14svh);
-			transform: translateY(-52%);
-		}
-
-		.stories {
-			width: 100%;
-		}
-
 		article {
-			justify-content: start;
+			grid-template-columns: 100%;
+			row-gap: 4.5rem;
 			min-height: 0;
 			padding: 2.5rem 0 3.5rem;
 		}

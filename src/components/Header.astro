@@ -3,7 +3,7 @@
 	<nav>
 		<a href="#features">Features</a>
 		<a href="#themes">Themes</a>
-		<a href="#setup">Quick setup</a>
+		<a href="#setup">Setup</a>
 		<a href="#android">Android</a>
 	</nav>
 	<a class="github" href="https://github.com/matthacksteiner/pairlist">
@@ -88,8 +88,13 @@
 			margin-right: 1.125rem;
 		}
 
-		nav a:not(:last-child) {
+		/* One link fits next to the GitHub button: Setup, where the main CTA leads. */
+		nav a:not([href="#setup"]) {
 			display: none;
+		}
+
+		nav a {
+			padding: 0.75rem 0.25rem;
 		}
 
 		.github {
