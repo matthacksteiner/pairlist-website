@@ -12,5 +12,8 @@
     "@astrojs/cloudflare": "^15.0.0",
     "astro": "^7.5.2",
     "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "cf": "^1.3.0"
   }
 }
