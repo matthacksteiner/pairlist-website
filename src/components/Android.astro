@@ -24,11 +24,9 @@ const t = home[lang].android;
 
 <style>
 	#android {
-		position: relative;
 		display: flex;
+		align-items: center;
 		justify-content: space-between;
-		min-height: 31.25rem;
-		overflow: hidden;
 	}
 
 	.text {
@@ -53,15 +51,15 @@ const t = home[lang].android;
 	}
 
 	.phone {
-		right: 17%;
-		top: 16%;
-		width: min(25%, 20rem);
+		position: relative;
+		flex-shrink: 0;
+		width: min(30%, 20rem);
+		margin-inline: auto;
 	}
 
 	@media (max-width: 53.125rem) {
 		#android {
 			display: block;
-			padding-bottom: 0;
 		}
 
 		.text {
@@ -69,10 +67,8 @@ const t = home[lang].android;
 		}
 
 		.phone {
-			position: relative;
-			right: auto;
 			width: 13.125rem;
-			margin: 3.125rem auto -11.25rem;
+			margin-top: 3.125rem;
 		}
 	}
 </style>
