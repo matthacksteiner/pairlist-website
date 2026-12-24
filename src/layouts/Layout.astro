@@ -1,6 +1,7 @@
 ---
 import { hidden, routes, to, type Lang, type Page } from "../routes";
 import common from "../text/common";
+import LanguageBar from "../components/LanguageBar.astro";
 
 interface Props {
 	page?: Page;
@@ -53,6 +54,7 @@ const noindex = !page || hidden.includes(page);
 	</head>
 	<body id="top">
 		<a class="skip" href="#content">{common[lang].skip}</a>
+		{page && <LanguageBar page={page} lang={lang} />}
 		<svg class="sprite" xmlns="http://www.w3.org/2000/svg">
 			<symbol id="arrow" viewBox="0 0 24 24">
 				<path d="M3 12h17m-7-7 7 7-7 7"></path>
@@ -88,6 +90,7 @@ const noindex = !page || hidden.includes(page);
 		--muted: #484c56;
 		--pad: max(6vw, (100vw - 85rem) / 2);
 		--header: 6.5rem;
+		--bar: 0rem;
 		scroll-behavior: smooth;
 	}
 

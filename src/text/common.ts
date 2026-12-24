@@ -3,6 +3,7 @@ const en = {
 	preview: "Pairlist on desktop and mobile",
 	nav: { shared: "Shared lists", android: "Android", hosting: "Self-hosting", demo: "Demo" },
 	language: "Language",
+	suggestion: { text: "This page is also available in English.", action: "Read in English", close: "Close" },
 	menu: "Menu",
 	footer: {
 		product: "Product",
@@ -36,6 +37,7 @@ const de: typeof en = {
 	preview: "Pairlist auf Computer und Handy",
 	nav: { shared: "Gemeinsame Listen", android: "Android", hosting: "Self-Hosting", demo: "Demo" },
 	language: "Sprache",
+	suggestion: { text: "Diese Seite gibt es auch auf Deutsch.", action: "Auf Deutsch lesen", close: "Schließen" },
 	menu: "Menü",
 	footer: {
 		product: "Produkt",
@@ -69,6 +71,7 @@ const fr: typeof en = {
 	preview: "Pairlist sur ordinateur et sur téléphone",
 	nav: { shared: "Listes partagées", android: "Android", hosting: "Auto-hébergement", demo: "Démo" },
 	language: "Langue",
+	suggestion: { text: "Cette page existe aussi en français.", action: "Lire en français", close: "Fermer" },
 	menu: "Menu",
 	footer: {
 		product: "Produit",
@@ -102,6 +105,7 @@ const es: typeof en = {
 	preview: "Pairlist en el ordenador y en el móvil",
 	nav: { shared: "Listas compartidas", android: "Android", hosting: "Servidor propio", demo: "Demo" },
 	language: "Idioma",
+	suggestion: { text: "Esta página también está disponible en español.", action: "Leer en español", close: "Cerrar" },
 	menu: "Menú",
 	footer: {
 		product: "Producto",
@@ -135,6 +139,7 @@ const it: typeof en = {
 	preview: "Pairlist su computer e telefono",
 	nav: { shared: "Liste condivise", android: "Android", hosting: "Il tuo server", demo: "Demo" },
 	language: "Lingua",
+	suggestion: { text: "Questa pagina è disponibile anche in italiano.", action: "Leggi in italiano", close: "Chiudi" },
 	menu: "Menu",
 	footer: {
 		product: "Prodotto",
@@ -168,6 +173,7 @@ const nl: typeof en = {
 	preview: "Pairlist op computer en telefoon",
 	nav: { shared: "Gedeelde lijsten", android: "Android", hosting: "Eigen server", demo: "Demo" },
 	language: "Taal",
+	suggestion: { text: "Deze pagina is er ook in het Nederlands.", action: "Lees in het Nederlands", close: "Sluiten" },
 	menu: "Menu",
 	footer: {
 		product: "Product",

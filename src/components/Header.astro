@@ -248,7 +248,7 @@ const version = (code: Lang) => to(page ?? "home", code);
 		/* A sheet that rolls down from the header and fills the rest of the screen. */
 		.menu {
 			position: fixed;
-			inset: var(--header) 0 0;
+			inset: calc(var(--bar) + var(--header)) 0 0;
 			display: none;
 			width: 100%;
 			height: auto;

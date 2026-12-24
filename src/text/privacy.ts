@@ -9,7 +9,8 @@ const en = {
 		{
 			title: "This website",
 			html: `<p>pairlist.app is hosted by Cloudflare. When you open a page, Cloudflare processes your IP address, the address of the page and details about your browser, to deliver the page and to fend off attacks. That is technically necessary. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a></p>
-<p>There are no analytics, no advertising and no embedded content from other companies. Fonts and images come from this website. Links to GitHub and Cloudflare lead to their websites, where their rules apply.</p>`,
+<p>There are no analytics, no advertising and no embedded content from other companies. Fonts and images come from this website. Links to GitHub and Cloudflare lead to their websites, where their rules apply.</p>
+<p>If your browser is set to a different language than the page, a bar suggests the page in your language. Your browser decides that itself. If you close the bar, your browser remembers it in its local storage. None of this is sent anywhere.</p>`,
 		},
 		{
 			title: "The demo",
@@ -42,7 +43,8 @@ const de: typeof en = {
 		{
 			title: "Diese Website",
 			html: `<p>pairlist.app liegt bei Cloudflare. Rufst du eine Seite auf, verarbeitet Cloudflare deine IP-Adresse, die Adresse der Seite und Angaben zu deinem Browser, um die Seite auszuliefern und Angriffe abzuwehren. Das ist technisch notwendig. <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a></p>
-<p>Statistik und Werbung gibt es hier nicht, und auch Inhalte anderer Firmen sind nicht eingebettet. Schriften und Bilder kommen von dieser Website. Links zu GitHub und Cloudflare führen auf andere Websites, und dort gelten deren Regeln.</p>`,
+<p>Statistik und Werbung gibt es hier nicht, und auch Inhalte anderer Firmen sind nicht eingebettet. Schriften und Bilder kommen von dieser Website. Links zu GitHub und Cloudflare führen auf andere Websites, und dort gelten deren Regeln.</p>
+<p>Ist dein Browser auf eine andere Sprache eingestellt als die Seite, schlägt dir eine Leiste die Seite in deiner Sprache vor. Das entscheidet dein Browser selbst. Schließt du die Leiste, merkt er sich das in seinem Local Storage. Gesendet wird davon nichts.</p>`,
 		},
 		{
 			title: "Die Demo",
@@ -75,7 +77,8 @@ const fr: typeof en = {
 		{
 			title: "Ce site web",
 			html: `<p>pairlist.app est hébergé par Cloudflare. Quand vous ouvrez une page, Cloudflare traite votre adresse IP, l’adresse de la page et des informations sur votre navigateur, afin de vous transmettre la page et de repousser les attaques. Ce traitement est techniquement nécessaire. <a href="https://www.cloudflare.com/fr-fr/privacypolicy/">Politique de confidentialité de Cloudflare</a></p>
-<p>Il n’y a ni mesure d’audience, ni publicité, ni contenu intégré d’autres entreprises. Les polices et les images proviennent de ce site. Les liens vers GitHub et Cloudflare mènent à leurs sites, où leurs règles s’appliquent.</p>`,
+<p>Il n’y a ni mesure d’audience, ni publicité, ni contenu intégré d’autres entreprises. Les polices et les images proviennent de ce site. Les liens vers GitHub et Cloudflare mènent à leurs sites, où leurs règles s’appliquent.</p>
+<p>Si votre navigateur est réglé sur une autre langue que celle de la page, un bandeau vous propose la page dans votre langue. C’est votre navigateur qui en décide. Si vous fermez le bandeau, il le retient dans son stockage local (local storage). Rien de tout cela n’est envoyé.</p>`,
 		},
 		{
 			title: "La démo",
@@ -108,7 +111,8 @@ const es: typeof en = {
 		{
 			title: "Esta web",
 			html: `<p>pairlist.app está alojada en Cloudflare. Cuando abres una página, Cloudflare trata tu dirección IP, la dirección de la página e información sobre tu navegador para mostrarte la página y repeler ataques. Es técnicamente necesario. <a href="https://www.cloudflare.com/privacypolicy/">Política de privacidad de Cloudflare</a></p>
-<p>No hay analítica, publicidad ni contenido incrustado de otras empresas. Las tipografías y las imágenes proceden de esta web. Los enlaces a GitHub y Cloudflare llevan a sus sitios web, donde se aplican sus normas.</p>`,
+<p>No hay analítica, publicidad ni contenido incrustado de otras empresas. Las tipografías y las imágenes proceden de esta web. Los enlaces a GitHub y Cloudflare llevan a sus sitios web, donde se aplican sus normas.</p>
+<p>Si tu navegador está configurado en un idioma distinto al de la página, una barra te sugiere la página en tu idioma. Eso lo decide tu propio navegador. Si cierras la barra, el navegador lo recuerda en su almacenamiento local. Nada de esto se envía a ningún sitio.</p>`,
 		},
 		{
 			title: "La demo",
@@ -141,7 +145,8 @@ const it: typeof en = {
 		{
 			title: "Questo sito",
 			html: `<p>pairlist.app è ospitato da Cloudflare. Quando apri una pagina, Cloudflare tratta il tuo indirizzo IP, l’indirizzo della pagina e informazioni sul tuo browser, per fornire la pagina e respingere gli attacchi. È tecnicamente necessario. <a href="https://www.cloudflare.com/privacypolicy/">Informativa sulla privacy di Cloudflare</a></p>
-<p>Non ci sono strumenti di analisi, pubblicità né contenuti incorporati di altre aziende. Font e immagini provengono da questo sito. I link a GitHub e Cloudflare portano ai loro siti, dove valgono le loro regole.</p>`,
+<p>Non ci sono strumenti di analisi, pubblicità né contenuti incorporati di altre aziende. Font e immagini provengono da questo sito. I link a GitHub e Cloudflare portano ai loro siti, dove valgono le loro regole.</p>
+<p>Se il tuo browser è impostato su una lingua diversa da quella della pagina, una barra ti suggerisce la pagina nella tua lingua. È il browser stesso a deciderlo. Se chiudi la barra, il browser lo ricorda nel suo local storage. Nulla di tutto questo viene inviato.</p>`,
 		},
 		{
 			title: "La demo",
@@ -174,7 +179,8 @@ const nl: typeof en = {
 		{
 			title: "Deze website",
 			html: `<p>pairlist.app wordt gehost door Cloudflare. Open je een pagina, dan verwerkt Cloudflare je IP-adres, het adres van de pagina en gegevens over je browser, om de pagina te leveren en aanvallen af te weren. Dat is technisch noodzakelijk. <a href="https://www.cloudflare.com/privacypolicy/">Privacybeleid van Cloudflare (in het Engels)</a></p>
-<p>Er zijn geen analytics, geen reclame en geen ingesloten inhoud van andere bedrijven. Lettertypen en afbeeldingen komen van deze website. Links naar GitHub en Cloudflare leiden naar hun websites, waar hun regels gelden.</p>`,
+<p>Er zijn geen analytics, geen reclame en geen ingesloten inhoud van andere bedrijven. Lettertypen en afbeeldingen komen van deze website. Links naar GitHub en Cloudflare leiden naar hun websites, waar hun regels gelden.</p>
+<p>Staat je browser ingesteld op een andere taal dan de pagina, dan stelt een balk de pagina in jouw taal voor. Dat bepaalt je browser zelf. Sluit je de balk, dan onthoudt je browser dat in de lokale opslag. Niets hiervan wordt verstuurd.</p>`,
 		},
 		{
 			title: "De demo",

@@ -27,7 +27,7 @@ const app = import.meta.env.DEV ? "/demo-app/index.html" : "/demo-app/";
 		display: grid;
 		grid-template-rows: auto minmax(0, 1fr);
 		position: fixed;
-		inset: 0;
+		inset: var(--bar) 0 0;
 	}
 
 	.notice {

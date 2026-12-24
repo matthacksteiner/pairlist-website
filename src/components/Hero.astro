@@ -80,7 +80,7 @@ const t = home[lang].hero;
 		position: relative;
 		display: flex;
 		align-items: center;
-		min-height: max(39.375rem, calc(100svh - var(--header)));
+		min-height: max(39.375rem, calc(100svh - var(--header) - var(--bar)));
 		padding: 1.25rem var(--pad) 5.625rem;
 		overflow: hidden;
 	}
@@ -551,13 +551,13 @@ const t = home[lang].hero;
 
 	@media (min-width: 68.75rem) and (min-aspect-ratio: 17 / 10) {
 		.hero {
-			min-height: calc(100svh - var(--header));
+			min-height: calc(100svh - var(--header) - var(--bar));
 			padding-block: 0 3.875rem;
 		}
 
 		.art {
 			min-width: 51%;
-			max-width: calc((100svh - 10.5rem) * 1.14);
+			max-width: calc((100svh - 10.5rem - var(--bar)) * 1.14);
 			margin-left: auto;
 		}
 
